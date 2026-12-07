@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /jeu/
+Sitemap: https://equilibrioevents.com/sitemap.xml

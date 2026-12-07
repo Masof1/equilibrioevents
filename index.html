@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equilibrio · Cuisine latino-belge à Namur</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Equilibrio · Cuisine latino-belge à Namur">
+<meta property="og:description" content="Tapas et plats à partager : les saveurs d&#x27;Équateur avec les produits d&#x27;ici, midi et soir, rue du Collège 3 à Namur. Réservez votre table en ligne.">
+<meta property="og:url" content="https://equilibrioevents.com/">
+<link rel="canonical" href="https://equilibrioevents.com/">
+<meta property="og:image" content="https://equilibrioevents.com/og-v2.jpg">
+<meta property="og:image:alt" content="La vitrine d'Equilibrio, rue du Collège à Namur">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Equilibrio, restaurant de cuisine latino-belge (saveurs d'Amérique latine et produits d'ici) au centre de Namur : tapas et plats à partager, ceviche, banane plantain, saveurs d'Équateur. Midi du mercredi au samedi, soir du mardi au samedi.">
+<meta name="theme-color" content="#f6b514">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="img/v2/arche-bol.webp" imagesrcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" imagesizes="(max-width:640px) 62vw, 30vw">
+<link rel="stylesheet" href="_kit/v2.css">
+<!-- v2 du 01/12/2026 : photos du Drive partagé par Equilibrio (photographes du restaurant ; jamais le dossier du 25 janvier). Réglages lus sur le serveur Google Apps Script du site (eq.js). Noms de plats : uniquement ceux que citent les avis Google (cités mot pour mot). « Restaurant · Traiteur » : lu sur la vitrine (photo de la façade). Plan : Google Maps intégré (01/12/2026). -->
+<style>
+:root{--jaune:#f6b514;--jaune-c:#ffd45c;--jaune-f:#d99a00;--magenta:#c8175d;--magenta-f:#9e0f48;--orange:#e8571e;--vert:#1f8a5b;--bleu:#1f4f8f;--indigo:#1c1a37;--creme:#fff7e6;--papier:#fffdf7;--sable:#fbebc6;--doux:#5d5870;--trait:rgba(28,26,55,.13);--r:22px;
+ --k-fond:#fff7e6;--k-carte:#fffdf7;--k-encre:#1c1a37;--k-doux:#5d5870;--k-accent:#c8175d;--k-accent-f:#9e0f48;--k-sur-accent:#fff;--k-trait:rgba(28,26,55,.14);--k-r:16px;--k-titre:"Unbounded",system-ui,sans-serif;--k-ombre:0 40px 80px -46px rgba(158,15,72,.55)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--creme);color:var(--indigo);font:17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--jaune);color:var(--indigo)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+.ub{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.04}
+.se{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.caps{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.env{max-width:1220px;margin:auto;padding:0 28px}
+
+/* ---------- Tissage (signature : les nappes tissées de la salle) ---------- */
+.tissage{height:38px;background:
+ linear-gradient(45deg,transparent 33%,var(--jaune) 33% 67%,transparent 67%) 0 50%/14px 14px repeat-x,
+ linear-gradient(-45deg,transparent 33%,var(--jaune) 33% 67%,transparent 67%) 0 50%/14px 14px repeat-x,
+ linear-gradient(180deg,var(--magenta) 0 16%,var(--orange) 16% 24%,var(--creme) 24% 27%,var(--vert) 27% 33%,var(--indigo) 33% 67%,var(--vert) 67% 73%,var(--creme) 73% 76%,var(--orange) 76% 84%,var(--magenta) 84% 100%)}
+.tissage.fin{height:22px;background:linear-gradient(180deg,var(--magenta) 0 22%,var(--orange) 22% 36%,var(--jaune) 36% 50%,var(--vert) 50% 64%,var(--bleu) 64% 78%,var(--magenta) 78% 100%)}
+
+/* ---------- En-tête ---------- */
+.eq-tete{position:sticky;top:0;z-index:30;background:rgba(255,247,230,.88);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border-bottom:1px solid var(--trait)}
+.eq-tete .env{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+.eq-marque{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.eq-marque b{font:400 32px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--magenta)}
+.eq-marque span{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--doux)}
+.eq-liens{display:flex;align-items:center;gap:24px}
+.eq-liens a{text-decoration:none;font-size:15px;font-weight:600;color:var(--doux);transition:color .2s}
+.eq-liens a:hover{color:var(--indigo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:16.5px;padding:13px 24px;border-radius:999px;min-height:54px;border:0;cursor:pointer;transition:background .2s,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn.mag{background:var(--magenta);color:#fff;box-shadow:0 18px 32px -16px rgba(158,15,72,.8)}
+.btn.mag:hover{background:var(--magenta-f)}
+.btn.creux{background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 2px rgba(28,26,55,.35)}
+.btn.creux:hover{box-shadow:inset 0 0 0 2px var(--indigo)}
+.btn.ind{background:var(--indigo);color:#fff}
+.eq-liens .btn{min-height:42px;padding:9px 18px;font-size:15px;color:#fff}
+
+/* ---------- Héros : la table jaune de la terrasse ---------- */
+.eq-hero{position:relative;background:var(--jaune);overflow:hidden;isolation:isolate}
+.eq-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(130,80,0,.13) 118px 122px),radial-gradient(60% 80% at 85% 30%,rgba(255,236,170,.75),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(217,154,0,.6),transparent 70%)}
+.eq-hero .env{display:grid;grid-template-columns:1.02fr 1fr;gap:36px;align-items:center;padding-top:64px;padding-bottom:78px}
+.eq-hero .caps{display:inline-flex;align-items:center;gap:10px;background:var(--indigo);color:#fff;padding:9px 16px;border-radius:999px;font-size:12px}
+.eq-hero .caps i{width:8px;height:8px;border-radius:50%;background:var(--jaune)}
+.eq-hero h1{font:400 clamp(92px,12.4vw,182px)/.86 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.02em;margin:22px 0 30px;color:var(--indigo)}
+.eq-hero h1 span{display:inline-block}
+.eq-hero .sous{font:700 clamp(17px,1.5vw,20px)/1.3 Unbounded,system-ui,sans-serif;letter-spacing:-.01em;color:var(--magenta-f);margin-bottom:18px}
+.eq-hero .lead{font-size:clamp(17.5px,1.45vw,20px);max-width:36ch;color:#2b2540;margin-bottom:24px;font-weight:500}
+.statut{display:inline-flex;align-items:center;gap:10px;background:rgba(255,253,247,.55);border:1px solid rgba(28,26,55,.14);border-radius:999px;padding:8px 16px 8px 12px;font-size:15px;font-weight:700;margin-bottom:24px}
+.statut i{width:9px;height:9px;border-radius:50%;background:var(--magenta)}
+.statut.ouvert i{background:#13985a;box-shadow:0 0 0 4px rgba(19,152,90,.25);animation:pouls 2.4s ease-in-out infinite}
+@keyframes pouls{50%{box-shadow:0 0 0 7px rgba(19,152,90,.08)}}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.eq-plus{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:#2b2540;font-weight:600}
+.eq-plus span{display:inline-flex;align-items:center;gap:8px}
+.eq-plus svg{width:18px;height:18px;color:var(--magenta)}
+
+.scene{position:relative;height:600px;width:100%}
+.arche{position:absolute;left:14%;top:0;width:62%;height:100%;margin:0;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 0 0 10px var(--papier),0 60px 90px -40px rgba(80,40,0,.7);transition:translate .7s cubic-bezier(.16,1,.3,1)}
+.arche img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.arche figcaption{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;background:rgba(28,26,55,.82);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px}
+.tuile{position:absolute;margin:0;background:var(--papier);padding:9px 9px 11px;border-radius:14px;box-shadow:0 30px 50px -22px rgba(60,30,0,.7);transition:translate .7s cubic-bezier(.16,1,.3,1)}
+.tuile img{width:100%;height:auto;border-radius:8px;object-fit:cover}
+.tuile figcaption{font-size:12.5px;font-weight:700;padding-top:7px;line-height:1.2;color:var(--indigo)}
+.t1{left:0;bottom:7%;width:34%;rotate:-6deg}
+.t1 img{aspect-ratio:4/5}
+.t2{right:0;top:12%;width:32%;rotate:5deg}
+.t2 img{aspect-ratio:4/5}
+.sceau{position:absolute;right:4%;bottom:4%;width:150px;aspect-ratio:1;border-radius:50%;background:var(--magenta);color:#fff;display:grid;place-content:center;text-align:center;line-height:1.05;rotate:-9deg;box-shadow:0 22px 40px -16px rgba(100,0,40,.75),inset 0 0 0 5px rgba(255,255,255,.18),inset 0 0 0 9px var(--magenta),inset 0 0 0 10px rgba(255,255,255,.45);transition:translate .7s cubic-bezier(.16,1,.3,1)}
+.sceau b{font:700 38px/1 Unbounded,system-ui,sans-serif;letter-spacing:-.03em}
+.sceau .et{color:var(--jaune);font-size:14px;letter-spacing:2px;margin:6px 0 4px}
+.sceau span{font-size:12px;font-weight:700;letter-spacing:.04em}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}}
+@keyframes lettre{from{transform:translateY(40%) skewX(-8deg)}}
+@keyframes arche{from{opacity:0;clip-path:inset(100% 0 0 0 round 999px 999px 26px 26px)}to{opacity:1;clip-path:inset(0 0 0 0 round 999px 999px 26px 26px)}}
+@keyframes vole{from{opacity:0;transform:translateY(70px) rotate(10deg) scale(.88)}}
+@keyframes pose{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
+.eq-hero .caps{animation:monte .8s .05s cubic-bezier(.16,1,.3,1) both}
+.eq-hero h1 span{animation:lettre 1s .12s cubic-bezier(.16,1,.3,1) both}
+.eq-hero .sous{animation:monte .9s .32s cubic-bezier(.16,1,.3,1) both}
+.eq-hero .lead{animation:monte .9s .44s cubic-bezier(.16,1,.3,1) both}
+.statut{animation:monte .9s .54s cubic-bezier(.16,1,.3,1) both}
+.eq-hero .actions{animation:monte .9s .64s cubic-bezier(.16,1,.3,1) both}
+.eq-plus{animation:monte .9s .74s cubic-bezier(.16,1,.3,1) both}
+.arche{animation:arche 1.2s .1s cubic-bezier(.65,0,.35,1) both}
+.t1{animation:vole 1s .7s cubic-bezier(.16,1,.3,1) both}
+.t2{animation:vole 1s .86s cubic-bezier(.16,1,.3,1) both}
+.sceau{animation:pose .9s 1.15s cubic-bezier(.34,1.56,.64,1) both}
+
+/* ---------- Bande des plats cités ---------- */
+.eq-bande{background:var(--indigo);color:#fff;overflow:hidden;white-space:nowrap}
+.eq-bande div{display:inline-flex;animation:file 52s linear infinite}
+.eq-bande span{font:600 17px/1 Unbounded,system-ui,sans-serif;padding:20px 0;display:inline-flex;align-items:center;letter-spacing:.02em;text-transform:uppercase}
+.eq-bande span::after{content:"";width:9px;height:9px;background:var(--jaune);rotate:45deg;margin:0 26px}
+.eq-bande span.m{color:var(--jaune)}
+@keyframes file{to{transform:translateX(-50%)}}
+
+/* ---------- Titres ---------- */
+.eq-sec{padding:112px 0}
+.titre{margin-bottom:52px;max-width:800px}
+.titre.centre{text-align:center;margin-inline:auto;max-width:920px}
+.titre .kick{display:inline-flex;align-items:center;gap:10px;color:var(--magenta);margin-bottom:16px}
+.titre .kick::before{content:"";width:12px;height:12px;background:var(--jaune);rotate:45deg;box-shadow:0 0 0 3px rgba(246,181,20,.25)}
+.titre h2{font-size:clamp(34px,4.3vw,56px)}
+.titre h2 em{font:400 1.18em/1 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:0;color:var(--magenta)}
+.titre p{color:var(--doux);margin-top:18px;font-size:18px;max-width:58ch}
+.titre.centre p{margin-inline:auto}
+
+/* ---------- La carte en photos ---------- */
+.eq-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.plat{position:relative;background:var(--papier);border:1px solid var(--trait);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.plat .img{aspect-ratio:4/4.2;overflow:hidden;background:var(--sable)}
+.plat img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.plat:hover img{transform:scale(1.05)}
+.plat .txt{padding:16px 18px 18px}
+.plat h3{font:700 17px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.plat p{color:var(--doux);font-size:15px;line-height:1.5;margin-top:6px}
+.plat:not(.grand) .img{aspect-ratio:auto;flex:1 1 auto;min-height:210px}
+.plat.grand{grid-column:span 2;grid-row:span 2}
+.plat.grand .img{aspect-ratio:auto;flex:1;min-height:360px}
+.plat.grand h3{font-size:26px}
+.plat.grand .txt{padding:22px 26px 24px}
+blockquote{font-size:16px;font-weight:600;color:var(--indigo);border-left:4px solid var(--jaune);padding-left:13px;margin-top:12px;line-height:1.5}
+blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:600;font-size:13px;color:var(--doux);margin-top:6px}
+.plat blockquote cite img,blockquote cite img{width:24px;height:24px;flex:none;border-radius:50%}
+.tag{position:absolute;left:14px;top:14px;z-index:1;background:var(--indigo);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.tag.j{background:var(--jaune);color:var(--indigo)}
+.mot{grid-column:span 2;background:var(--magenta);color:#fff;border-radius:var(--r);padding:34px 36px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.mot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(180deg,var(--orange) 0 33%,var(--jaune) 33% 66%,var(--vert) 66%)}
+.mot .q{font:400 92px/.5 "Instrument Serif",Georgia,serif;color:var(--jaune);height:38px}
+.mot p{font-size:clamp(19px,1.75vw,23px);line-height:1.38;font-weight:700;position:relative;max-width:40ch}
+.mot cite{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-style:normal;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.mot cite img{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
+.equi{grid-column:span 2;background:var(--jaune);border-radius:var(--r);padding:30px 34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.balance{width:110px;height:110px;color:var(--indigo)}
+.equi h3{font:700 27px/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.equi p{font-size:19px;font-weight:600;line-height:1.45;margin-top:8px;color:#2b2540}
+.equi cite{display:block;font-style:normal;font-size:13px;font-weight:600;color:#5a4a1a;margin-top:6px}
+.eq-note{margin-top:28px;color:var(--doux);font-size:15px;display:flex;align-items:center;gap:10px}
+.eq-note svg{width:18px;height:18px;color:var(--magenta);flex:none}
+
+/* ---------- Réserver ---------- */
+#reserver{background:linear-gradient(180deg,var(--sable),var(--creme));border-top:1px solid var(--trait)}
+.eq-habitue{display:flex;align-items:center;gap:14px;max-width:700px;margin:-20px auto 38px;background:var(--papier);border:1px solid var(--trait);border-radius:999px;padding:10px 24px 10px 10px;box-shadow:0 18px 40px -30px rgba(0,0,0,.5)}
+.eq-habitue img{width:42px;height:42px;border-radius:50%;flex:none}
+.eq-habitue p{font-size:15.5px;line-height:1.35}
+.eq-habitue p b{font-weight:700}
+.eq-habitue p span{display:block;font-size:13px;color:var(--doux)}
+.eq-cote{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;margin-top:26px;color:var(--doux);font-size:15.5px}
+.eq-cote span{display:inline-flex;align-items:center;gap:8px}
+.eq-cote svg{width:18px;height:18px;color:var(--magenta)}
+.eq-cote a{color:var(--indigo);font-weight:700}
+
+/* ---------- Le lieu ---------- */
+.eq-lieu{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.eq-lieu::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 100% 0%,rgba(200,23,93,.4),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(246,181,20,.18),transparent 70%)}
+.eq-lieu .env{position:relative}
+.eq-lieu .titre .kick{color:var(--jaune)}
+.eq-lieu .titre h2 em{color:var(--jaune-c)}
+.eq-lieu .titre p{color:rgba(255,255,255,.74)}
+.galerie{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-rows:1fr 1fr;gap:20px}
+.galerie figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#2a2748}
+.galerie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.galerie .g1{grid-row:span 2;min-height:640px}
+.galerie .g3 img{object-position:50% 65%}
+.galerie figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(28,26,55,.8);backdrop-filter:blur(6px);color:#fff;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px}
+.faits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.fait{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:var(--r);padding:24px 22px}
+.fait svg{width:30px;height:30px;color:var(--jaune);margin-bottom:12px}
+.fait h3{font:700 16.5px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.fait p{font-size:15px;color:rgba(255,255,255,.76);margin-top:8px;line-height:1.5}
+.fait p cite{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.55);margin-top:4px}
+
+/* ---------- Avis ---------- */
+#avis{overflow:hidden;background:var(--papier);border-bottom:1px solid var(--trait)}
+#avis .titre h2{font-size:clamp(30px,3.8vw,48px)}
+#avis .k-avis-tete,#avis .k-rail,#avis .k-source{max-width:1000px;margin-inline:auto;padding-inline:28px}
+#avis .k-avis-tete{margin-bottom:28px}
+#avis .k-voir{color:var(--magenta-f)}
+#avis .k-source{text-align:center}
+
+/* ---------- Infos ---------- */
+.eq-infos{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
+.eq-infos h2{font-size:clamp(32px,3.9vw,50px);margin-bottom:22px}
+.eq-infos h2 em{font:400 1.18em/1 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:0;color:var(--magenta)}
+.statut2{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 16px 8px 12px;font-size:15px;font-weight:700;margin-bottom:18px;background:var(--sable)}
+.statut2 i{width:9px;height:9px;border-radius:50%;background:#a5998a}
+.statut2.ouvert{background:#dff3e6;color:#0e5a35}
+.statut2.ouvert i{background:#13985a}
+.eq-h{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.eq-h th,.eq-h td{padding:12px 0;border-bottom:1px solid var(--trait);text-align:left;font-weight:400;vertical-align:top}
+.eq-h thead th{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);padding-top:0}
+.eq-h tbody th{text-transform:capitalize;width:32%;font-weight:700}
+.eq-h td{width:34%}
+.eq-h td.ferme{color:var(--doux)}
+.eq-h tr.auj th,.eq-h tr.auj td{color:var(--magenta-f);font-weight:700}
+.eq-h tr.auj th::after{content:"aujourd'hui";display:block;width:max-content;margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--magenta);color:#fff;padding:3px 8px;border-radius:999px;font-weight:800}
+.eq-coord{margin-top:28px;display:grid;gap:12px}
+.eq-coord p{display:flex;gap:12px;align-items:flex-start}
+.eq-coord svg{width:20px;height:20px;color:var(--magenta);flex:none;margin-top:3px}
+.eq-coord a{font-weight:700;overflow-wrap:anywhere}
+.eq-plan{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1.2/1;background:var(--sable) url(img/plan-google.webp) center/cover;box-shadow:0 40px 70px -45px rgba(158,15,72,.6)}
+.eq-plan img{width:100%;height:100%;object-fit:cover}
+.eq-plan .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.eq-plan .pin svg{width:44px;height:56px;display:block}
+.eq-plan .etiq{position:absolute;left:50%;top:50%;transform:translate(24px,-64px);background:var(--indigo);color:#fff;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.eq-plan .itin{position:absolute;right:14px;bottom:14px}
+.plan-ouvrir{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;cursor:pointer;font:inherit;color:inherit}
+.plan-btn{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);background:var(--indigo);color:#fff;font-size:14.5px;font-weight:800;padding:12px 18px;border-radius:999px;white-space:nowrap;min-height:44px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.plan-ouvrir:active .plan-btn{transform:translateX(-50%) scale(.97)}
+.eq-plan small{position:absolute;left:10px;bottom:8px;font-size:11px;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:3px}
+
+/* ---------- Pied ---------- */
+.eq-pied{background:var(--indigo);color:rgba(255,255,255,.68);text-align:center;padding:56px 0 120px;font-size:14px;line-height:1.7}
+.eq-pied b{display:block;font:400 54px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--jaune);margin-bottom:12px}
+.eq-pied a{color:#fff}
+.pied-legal{margin-top:6px}.pied-photos{font-size:13px;margin-top:2px}.pied-legal a{display:inline-block;padding:10px 2px;text-underline-offset:3px}
+
+@media (max-width:1060px){
+ .eq-liens a:not(.btn){display:none}
+ .eq-hero .env{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:44px}
+ .scene{max-width:640px;height:540px;justify-self:center}
+ .eq-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eq-infos{grid-template-columns:minmax(0,1fr);gap:44px}
+ .faits{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .env{padding:0 18px}
+ .eq-tete{display:none}
+ .eq-hero .env{padding-top:28px;padding-bottom:46px;gap:22px}
+ .eq-hero h1{margin:18px 0 22px;font-size:clamp(84px,25vw,112px)}
+ .eq-hero .sous{font-size:15.5px;margin-bottom:14px}
+ .eq-hero .lead{font-size:17px;margin-bottom:18px}
+ .statut{margin-bottom:18px;font-size:14px}
+ .eq-hero .actions .btn{flex:1 1 100%}
+ .eq-plus{margin-top:18px;font-size:14.5px;gap:8px 16px}
+ .scene{height:430px;max-width:none}
+ .arche{left:16%;width:68%;box-shadow:0 0 0 7px var(--papier),0 40px 60px -30px rgba(80,40,0,.7)}
+ .arche figcaption{display:none}
+ .tuile{padding:6px 6px 8px;border-radius:10px}
+ .tuile figcaption{font-size:11px;padding-top:5px}
+ .t1{width:36%;left:-1%;bottom:4%}
+ .t2{width:33%;right:-1%;top:9%}
+ .sceau{width:108px;right:0;bottom:1%}
+ .sceau b{font-size:27px}.sceau .et{font-size:11px;margin:4px 0 3px}.sceau span{font-size:10px}
+ .eq-bande span{font-size:14px;padding:16px 0}
+ .eq-bande span::after{margin:0 18px;width:7px;height:7px}
+ .eq-sec{padding:76px 0}
+ .titre{margin-bottom:34px}
+ .titre .kick{font-size:11px;letter-spacing:.15em}
+ .titre p{font-size:16.5px}
+ .eq-menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .plat.grand{grid-column:span 2;grid-row:auto}
+ .plat.grand .img{min-height:0;aspect-ratio:4/3.3;flex:none}
+ .plat.grand h3{font-size:21px}
+ .plat.grand .txt{padding:16px 18px 18px}
+ .plat .txt{padding:11px 12px 13px}
+ .plat h3{font-size:14px}
+ .plat p{font-size:13.5px}
+ .plat:not(.grand) .img{aspect-ratio:1;flex:none;min-height:0}
+ .tag{left:10px;top:10px;font-size:10px;padding:5px 9px}
+ .mot{padding:26px 22px 30px}
+ .mot .q{font-size:72px;height:30px}
+ .equi{padding:24px 20px;grid-template-columns:minmax(0,1fr);gap:12px}
+ .balance{width:56px;height:56px}
+ .equi h3{font-size:19px}
+ .equi p{font-size:16.5px}
+ .eq-habitue{border-radius:20px;margin-top:-12px;align-items:flex-start}
+ .galerie{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:12px}
+ .galerie .g1{min-height:0;aspect-ratio:4/5;grid-row:auto;grid-column:span 2}
+ .galerie .g2{grid-column:span 2;aspect-ratio:16/9}
+ .galerie .g3{grid-column:span 2;aspect-ratio:4/3.4}
+ .galerie figcaption{font-size:12px;padding:5px 10px;left:8px;bottom:8px;max-width:calc(100% - 16px)}
+ .faits{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+ .fait{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;padding:18px}
+ .fait svg{grid-row:span 2;margin:2px 0 0}
+ .fait p{margin-top:4px}
+ #avis .k-avis-tete,#avis .k-rail,#avis .k-source{padding-inline:18px}
+ .eq-plan{aspect-ratio:4/4.3}
+ .eq-h tbody th{width:30%}
+ .eq-h th,.eq-h td{font-size:14.5px}
+ .eq-h td{padding-right:10px;white-space:nowrap}
+ .eq-h tbody th{width:28%}
+}
+/* ================= v2 (01/12/2026) ================= */
+.eq-annonce{background:var(--magenta);color:#fff;text-align:center;font-weight:700;font-size:14.5px;padding:10px 18px;line-height:1.4}
+.eq-annonce[hidden]{display:none}
+.eq-annonce .a-jeu{color:var(--jaune);font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+.eq-marque img.logo{height:46px;width:auto;max-width:150px;object-fit:contain;align-self:center}
+.eq-marque.a-logo b{display:none}
+.eq-hero .sous{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.eq-compose{font-size:clamp(16.5px,1.3vw,18.5px);font-weight:600;color:#2b2540;max-width:40ch;margin:-6px 0 22px;padding-left:14px;border-left:4px solid var(--magenta)}
+.eq-hero .actions .a-tel{order:2}
+.eq-suivre{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;font-weight:700;color:#2b2540;animation:monte .9s .8s cubic-bezier(.16,1,.3,1) both}
+.eq-reseaux{display:inline-flex;gap:8px}
+.eq-reseaux a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,253,247,.6);border:1px solid rgba(28,26,55,.16);color:var(--indigo);transition:background .2s,transform .16s cubic-bezier(.2,.8,.2,1)}
+.eq-reseaux a:hover{background:#fff}.eq-reseaux a:active{transform:scale(.94)}
+.eq-reseaux svg{width:19px;height:19px}
+[hidden]{display:none!important}
+
+/* Carte du moment */
+#menu{background:var(--papier);border-bottom:1px solid var(--trait);position:relative}
+.eq-cdm{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.eq-cdm .titre{margin-bottom:26px}
+.eq-cdm-liste{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:0;border-top:1px solid var(--trait)}
+.eq-cdm-liste li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--trait)}
+.eq-cdm-liste b{font:700 17px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.eq-cdm-liste span{color:var(--doux);font-size:14.5px;text-align:right}
+.eq-cdm-pied{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.eq-cdm-maj{font-size:13.5px;font-weight:700;color:var(--vert);display:inline-flex;align-items:center;gap:8px}
+.eq-cdm-maj::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vert)}
+.eq-cdm-img{display:grid;gap:18px}
+.eq-cdm-img .page{position:relative;display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--trait),0 50px 80px -50px rgba(158,15,72,.55);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.eq-cdm-img .page:hover{transform:translateY(-3px)}
+.eq-cdm-img img{width:100%;height:auto}
+.zoom{position:absolute;right:12px;bottom:12px;background:rgba(28,26,55,.85);color:#fff;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.eq-cdm-vide{position:relative;border-radius:22px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;box-shadow:0 50px 80px -50px rgba(158,15,72,.6);isolation:isolate}
+.eq-cdm-vide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.eq-cdm-vide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(28,26,55,.88))}
+.eq-cdm-vide div{padding:30px 32px;color:#fff}
+.eq-cdm-vide .caps{color:var(--jaune);display:block;margin-bottom:8px}
+.eq-cdm-vide p{font:400 clamp(26px,2.6vw,36px)/1.08 "Instrument Serif",Georgia,serif;font-style:italic;max-width:22ch}
+
+/* Bandeau réseaux sur certaines photos */
+.reseau{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(255,253,247,.94);color:var(--indigo);font-size:12.5px;font-weight:800;padding:7px 12px 7px 9px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.reseau:active{transform:scale(.95)}
+.reseau svg{width:16px;height:16px;color:var(--magenta)}
+.plat .img{position:relative}
+.orig{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:800;color:var(--magenta-f);text-decoration:none}
+.orig::after{content:"→";transition:transform .2s}
+.orig:hover::after{transform:translateX(3px)}
+.plat.boisson .img{background:#1c1a37}
+.suivre-carte{grid-column:span 2;background:var(--indigo);color:#fff;border-radius:var(--r);padding:34px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;position:relative;overflow:hidden}
+.suivre-carte::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,23,93,.55),transparent 70%)}
+.suivre-carte .ico{width:34px;height:34px;color:var(--jaune)}
+.suivre-carte h3{font:700 clamp(21px,2vw,26px)/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;max-width:22ch}
+.suivre-carte p{color:rgba(255,255,255,.75);font-size:16px;max-width:40ch}
+.suivre-carte .btn{margin-top:6px;position:relative;z-index:1}
+@media (max-width:640px){.suivre-carte{padding:26px 22px}}
+
+/* D'où ça vient */
+#origines{background:var(--creme)}
+.fiches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fiche{border-radius:var(--r);padding:30px 28px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:90px}
+.fiche.f-manioc{background:#e3f1e8}.fiche.f-plantain{background:var(--jaune)}.fiche.f-ceviche{background:#fbe1ea}
+.fiche svg.dess{width:64px;height:64px;color:var(--indigo);margin-bottom:16px}
+.fiche h3{font:700 24px/1.1 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.fiche .lat{font:400 19px/1.2 "Instrument Serif",Georgia,serif;font-style:italic;color:#4a4560;margin-bottom:16px}
+.fiche ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.fiche li{font-size:15.5px;line-height:1.5;padding-left:18px;position:relative}
+.fiche li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;rotate:45deg;background:var(--magenta)}
+.fiche .ici{margin-top:auto;background:rgba(255,255,255,.62);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45}
+.fiche .ici b{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:4px}
+.fiche details{margin-top:14px;font-size:13px;color:#4a4560}
+.fiche summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0}
+.fiche summary::-webkit-details-marker{display:none}
+.fiche summary::after{content:"+";font-weight:800}
+.fiche details[open] summary::after{content:"–"}
+.fiche details a{color:inherit;overflow-wrap:anywhere}
+.fiche details p{margin-top:6px;line-height:1.5}
+.saison{margin-top:22px;display:flex;gap:14px;align-items:center;background:var(--papier);border:1px solid var(--trait);border-radius:var(--r);padding:20px 24px;font-size:16.5px;font-weight:600}
+.saison svg{width:28px;height:28px;color:var(--vert);flex:none}
+
+/* Réservation (module réel) */
+.eq-miel{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.eq-err{margin-top:14px;background:#fde8ee;color:#8a0b3c;border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;line-height:1.45}
+.eq-err a{color:inherit;font-weight:800;white-space:nowrap}
+.eq-mentions{font-size:12.5px;color:var(--doux);margin-top:12px}
+.k-champs label small{font-weight:400;color:var(--doux)}
+.k-err{display:block;color:#8a0b3c;font-size:13.5px;font-weight:700;line-height:1.4}
+.k-err[hidden]{display:none}
+.k-err0{margin:14px 0 0;background:#fde8ee;border-radius:12px;padding:10px 14px}
+.k-champs input[aria-invalid="true"]{border-color:#c8175d;background:#fff6f8}
+.k-bouton.k-attente{opacity:.6}
+.eq-mentions a{color:inherit;font-weight:700}
+.eq-tourne{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;display:inline-block;margin-right:8px;vertical-align:-3px;animation:tourne .8s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.k-jour.cg i{color:var(--magenta)}
+.eq-conges .eq-ico{width:64px;height:64px;margin:0 auto 14px;display:block;color:var(--magenta)}
+.k-actions a.k-bouton{text-decoration:none}
+
+/* Le lieu et l'équipe (page compacte) */
+.lieu-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px}
+.lieu-grille figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#2a2748}
+.lieu-grille img{width:100%;height:100%;object-fit:cover}
+.lieu-grille figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(28,26,55,.8);backdrop-filter:blur(6px);color:#fff;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px}
+.lg-facade{grid-row:span 2;min-height:620px}
+.lg-irwin{aspect-ratio:4/5}
+.lg-equipe{aspect-ratio:4/5}
+.lg-texte{grid-column:2/4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:var(--r);padding:26px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lg-texte .fait{background:none;border:0;padding:0}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.bloc{border-radius:var(--r);padding:30px 30px 28px;position:relative;overflow:hidden}
+.bloc.etage{background:var(--jaune);color:var(--indigo)}
+.bloc.traiteur{background:var(--papier);color:var(--indigo)}
+.bloc .caps{color:var(--magenta-f);display:block;margin-bottom:10px}
+.bloc h3{font:700 clamp(24px,2.3vw,30px)/1.1 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.bloc p{font-size:16.5px;line-height:1.55;max-width:52ch}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;padding:0;list-style:none}
+.puces li{background:rgba(28,26,55,.08);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.bloc.traiteur .puces li{background:var(--sable)}
+.bloc .actions{gap:10px}
+.bloc .btn{min-height:50px;font-size:15.5px;padding:11px 20px}
+.bloc .chiffre{position:absolute;right:24px;bottom:10px;font:400 96px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:rgba(28,26,55,.14)}
+.vie{margin-top:56px}
+.vie-tete{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.vie-tete h3{font:700 clamp(22px,2.2vw,28px)/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.vie-tete p{color:rgba(255,255,255,.72);font-size:15.5px;margin-top:6px}
+.eq-photos{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,280px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;overscroll-behavior-x:contain}
+.eq-photos figure{margin:0;aspect-ratio:4/5;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#2a2748}
+.eq-photos img{width:100%;height:100%;object-fit:cover}
+.eq-photos .reel a{position:relative;display:block;height:100%;color:#fff;text-decoration:none}
+.eq-photos .reel a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,55,0) 45%,rgba(28,26,55,.82))}
+.eq-photos .reel .lecture{position:absolute;left:50%;top:44%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,253,247,.92);color:#c8175d;display:grid;place-items:center;z-index:1;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.eq-photos .reel .lecture svg{width:28px;height:28px;margin-left:4px}
+.eq-photos .reel a:hover .lecture,.eq-photos .reel a:focus-visible .lecture{transform:scale(1.08)}
+.eq-photos .reel .reel-txt{position:absolute;left:16px;right:16px;bottom:16px;z-index:1}
+.eq-photos .reel .reel-txt b{display:block;font:700 20px/1.15 Unbounded,system-ui,sans-serif}
+.eq-photos .reel .reel-txt small{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;opacity:.9;margin-top:4px}
+.eq-photos .reel .reel-txt .ico{width:16px;height:16px}
+.btn.clair{background:#fff;color:var(--indigo)}
+.btn.clair:hover{background:var(--jaune-c)}
+
+/* Pied */
+.eq-pied .reseaux{display:flex;justify-content:center;gap:12px;margin:18px 0 8px}
+.eq-pied .reseaux a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:10px 16px;border-radius:999px;min-height:44px}
+.eq-pied .reseaux svg{width:18px;height:18px}
+
+/* Barre du bas (téléphone) : appeler d'abord */
+.k-barre .k-b1{background:var(--magenta);color:#fff}
+.k-barre .kb-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}
+.k-barre .kb-t b{font-size:16px;font-weight:800}
+.k-barre .b-etat{display:flex;align-items:center;gap:5px;margin:1px 0 0;font-size:11.5px;font-weight:700;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.k-barre .b-etat span{overflow:hidden;text-overflow:ellipsis}
+.k-barre .b-etat i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--magenta)}
+.k-barre .b-etat.ouvert i{background:#13985a}
+.k-barre .k-b1{flex:0 0 auto;padding:0 18px}
+.k-barre .k-b2{width:auto;flex:1;min-width:0;padding:0 14px;gap:9px;font-weight:700;justify-content:flex-start}
+.k-barre .k-b2>svg{flex:none}
+.k-barre.cache{transform:translateY(calc(100% + 80px))!important}
+
+@media (max-width:1060px){
+ .eq-cdm{grid-template-columns:minmax(0,1fr);gap:36px}
+ .fiches{grid-template-columns:minmax(0,1fr)}
+ .lieu-grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .lg-facade{grid-row:auto;grid-column:span 2;min-height:0;aspect-ratio:16/10}
+ .lg-texte{grid-column:span 2}
+ .duo{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .eq-hero .actions .a-tel{order:-1;background:var(--magenta);color:#fff;box-shadow:0 18px 32px -16px rgba(158,15,72,.8)}
+ .eq-hero .actions .a-resa{background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 2px rgba(28,26,55,.35)}
+ .eq-compose{font-size:16px;margin:-4px 0 18px}
+ .eq-cdm-vide{min-height:400px}
+ .eq-cdm-vide div{padding:22px 20px}
+ .eq-cdm-liste b{font-size:15px}.eq-cdm-liste span{font-size:13.5px}
+ .fiche{padding:24px 20px 22px}
+ .fiche h3{font-size:21px}
+ .saison{padding:16px 18px;font-size:15px;align-items:flex-start}
+ .lieu-grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .lg-facade{aspect-ratio:4/4.4}
+ .lg-texte{grid-template-columns:minmax(0,1fr);padding:20px 18px;gap:16px}
+ .lg-texte .fait{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px}
+ .lg-texte .fait svg{grid-row:span 2;margin:2px 0 0}
+ .bloc{padding:24px 20px 22px}
+ .bloc .chiffre{font-size:70px;right:16px;bottom:6px}
+ .bloc .actions .btn{flex:1 1 100%}
+ .eq-photos{grid-auto-columns:68vw}
+ .reseau{right:8px;bottom:8px;font-size:11.5px;padding:6px 10px 6px 8px}
+}
+
+
+/* Jeu de congé (pendant les congés, ou aperçu ?conge=demo) */
+.eq-jeu{background:var(--indigo);color:#fff;position:relative;overflow:hidden;padding:56px 0}
+.eq-jeu::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 100% 0%,rgba(200,23,93,.55),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(246,181,20,.22),transparent 70%)}
+.eq-jeu .env{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.eq-jeu .caps{display:inline-flex;align-items:center;gap:9px;background:var(--magenta);padding:7px 14px;border-radius:999px;font-size:11.5px}
+.eq-jeu .caps i{width:8px;height:8px;border-radius:50%;background:var(--jaune)}
+.eq-jeu h2{font-size:clamp(30px,3.8vw,48px);margin:16px 0 14px}
+.eq-jeu h2 em{font:400 1.15em/1 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:0;color:var(--jaune)}
+.eq-jeu-txt>p:not(.caps){color:rgba(255,255,255,.8);font-size:17px;max-width:46ch}
+.eq-jeu-lots{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.eq-jeu-lots li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.eq-jeu-cartes{position:relative;height:300px;display:block}
+.eq-jeu-cartes .c{position:absolute;width:44%;background:var(--papier);color:var(--indigo);border-radius:18px;padding:7px 7px 10px;box-shadow:0 30px 50px -24px rgba(0,0,0,.8);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.eq-jeu-cartes .c img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:999px 999px 12px 12px}
+.eq-jeu-cartes .c b{display:block;font:700 14px/1.2 Unbounded,system-ui,sans-serif;padding:8px 4px 0}
+.eq-jeu-cartes .c1{left:2%;top:8%;rotate:-7deg}.eq-jeu-cartes .c2{left:30%;top:0;rotate:2deg;z-index:2;box-shadow:0 0 0 3px var(--jaune),0 30px 50px -20px rgba(0,0,0,.8)}.eq-jeu-cartes .c3{right:0;top:12%;rotate:8deg}
+.eq-jeu-cartes:hover .c1{transform:translate(-6px,-4px)}.eq-jeu-cartes:hover .c3{transform:translate(6px,-4px)}
+@media (max-width:860px){.eq-jeu .env{grid-template-columns:minmax(0,1fr);gap:8px}.eq-jeu-cartes{order:-1;height:220px;max-width:420px;width:100%;margin:0 auto}.eq-jeu .btn{width:100%}}
+@media (max-width:640px){.eq-jeu{padding:30px 0 40px}.eq-jeu-cartes{height:236px;margin-bottom:14px}.eq-jeu-cartes .c{width:40%;padding:6px 6px 8px}.eq-jeu-cartes .c1{left:3%;top:10%}.eq-jeu-cartes .c2{left:30%}.eq-jeu-cartes .c3{right:3%;top:12%}.eq-jeu-cartes .c b{font-size:12px;padding-top:6px}}
+/* ================= v3 · téléphone et réseaux (01/12/2026, après-midi) ================= */
+.eq-suivre{flex-wrap:wrap}
+.eq-reseaux{flex-wrap:wrap}
+.eq-reseaux a{width:auto;height:auto;min-height:44px;padding:0 16px 0 13px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;text-decoration:none}
+.suivre-carte .icos{display:flex;gap:10px}
+.duo-btn{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.suivre-carte .duo-btn{margin-top:6px}
+.reseau{min-height:44px;padding:0 14px 0 11px}
+.orig{min-height:44px;margin-top:2px}
+.fiche summary{min-height:44px}
+.eq-coord p{align-items:center}.eq-coord svg{margin-top:0}
+.eq-coord a{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0}
+.eq-liens .btn{min-height:44px}
+.eq-cote a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+#avis .k-voir{display:inline-flex;align-items:center;min-height:44px}
+.eq-marque{padding:6px 0}
+.k-barre{transform:translateY(calc(100% + 80px))}
+.k-barre.vis,.k-barre.haut{transform:none}
+.k-barre{background:var(--papier)!important}
+.en-conges .k-barre .b-etat{display:none}
+@media (max-width:640px){
+ .eq-hero .env{display:flex;flex-direction:column;align-items:stretch;padding-top:16px;gap:20px}
+ .eq-hero .scene{order:-1;height:300px;width:auto;margin:0 -4px}
+ .arche{left:19%;width:62%}
+ .t1{width:35%;left:-2%;bottom:2%}
+ .t2{width:31%;right:-2%;top:6%}
+ .sceau{width:92px;right:1%;bottom:0}
+ .sceau b{font-size:23px}.sceau .et{font-size:9.5px;margin:3px 0 2px}.sceau span{font-size:9px}
+ .eq-hero h1{margin:14px 0 16px}
+ .eq-hero .caps .lg{display:none}
+ .eq-hero .statut{margin:0 0 16px}
+ .eq-hero .sous{margin-bottom:12px}
+ .vie-tete .duo-btn .btn,.suivre-carte .duo-btn .btn{flex:1 1 0;min-width:0}
+}
+/* Tablette et paysage : la photo d'abord, ou à côté du texte */
+@media (min-width:641px) and (max-width:1060px){
+ .eq-hero .env{display:flex;flex-direction:column;align-items:stretch}
+ .eq-hero .scene{order:-1;height:440px;max-width:600px;width:100%;margin:0 auto}
+}
+@media (min-width:641px) and (max-width:1060px) and (max-height:560px) and (orientation:landscape){
+ .eq-hero .env{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;padding-top:24px;padding-bottom:36px}
+ .eq-hero .scene{order:0;height:340px;max-width:none}
+ .eq-hero h1{font-size:76px;margin:12px 0 14px}
+ .eq-hero .sous{font-size:16px;margin-bottom:10px}
+ .eq-hero .lead{font-size:16px;margin-bottom:12px}
+ .sceau{width:104px}.sceau b{font-size:26px}.sceau .et{font-size:10px}.sceau span{font-size:9.5px}
+ .arche figcaption{display:none}
+}
+@media (max-width:380px){
+ .eq-h td{white-space:normal}
+ .eq-h th,.eq-h td{font-size:14px}
+ .eq-reseaux a{padding:0 13px 0 11px;font-size:14px}
+}
+
+/* ================= v3 · demandes de l'appel du 03/12/2026 ================= */
+.eq-marque img.logo{height:50px;max-width:170px}
+.eq-plus-regime{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;border-bottom:2px solid rgba(31,138,91,.45);line-height:1.3}
+.eq-plus-regime svg{color:var(--vert)!important}
+/* La carte du moment : le vrai menu en 2 pages + petites explications */
+.eq-cdm3{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center}
+.cdm-notes{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:n}
+.cdm-note{background:var(--creme);border:1px solid var(--trait);border-radius:16px;padding:14px 16px 15px;counter-increment:n;position:relative}
+.cdm-note b{display:flex;align-items:center;gap:8px;font:700 14.5px/1.25 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.cdm-note b::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--jaune);color:var(--indigo);display:grid;place-items:center;font-size:11.5px}
+.cdm-note p{font-size:14.5px;line-height:1.45;color:var(--doux);margin-top:6px}
+.cdm-note[hidden]{display:none}
+.eq-cdm-pied .btn.creux{font:inherit;font-weight:700;font-size:16px}
+.eq-cdm-maj{margin-top:14px}
+.cdm-pages{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;perspective:1600px}
+.cdm-page{position:relative;display:block;padding:0;border:0;background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px var(--trait),0 40px 70px -40px rgba(158,15,72,.55);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.cdm-page.p1{transform:rotate(-1.6deg)}.cdm-page.p2{transform:rotate(1.4deg) translateY(26px)}
+@media (hover:hover) and (pointer:fine){.cdm-page:hover{transform:rotate(0) translateY(-4px);box-shadow:0 0 0 1px var(--trait),0 50px 80px -40px rgba(158,15,72,.7)}.prod:hover{transform:translateY(-4px)}}
+.cdm-page:active{transform:scale(.98)}
+.cdm-page img{width:100%;height:auto;display:block}
+.cdm-onglet{position:absolute;left:10px;top:10px;background:var(--indigo);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.cdm-pages.plus{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cdm-pages.plus .cdm-page{transform:none}
+.regime{margin-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:#e3f1e8;border-radius:var(--r);padding:24px 28px;scroll-margin-top:90px}
+.regime-ico{width:52px;height:52px;color:var(--vert)}
+.regime h3{font:700 clamp(19px,1.8vw,23px)/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.regime p{font-size:16px;line-height:1.5;margin-top:6px;color:#29413a;max-width:70ch}
+.regime .btn{min-height:48px;font-size:15px;padding:10px 20px;white-space:nowrap}
+.visio{border:0;padding:0;background:transparent;max-width:min(94vw,820px);max-height:96vh;width:100%;margin:auto}
+.visio::backdrop{background:rgba(20,18,40,.86);backdrop-filter:blur(4px)}
+.visio-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.visio-zone{max-height:calc(96vh - 100px);width:100%;min-height:0;overflow:auto;border-radius:10px;background:#fff;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.visio img{max-height:calc(96vh - 100px);width:auto;max-width:100%;margin:0 auto;background:#fff;cursor:zoom-in}
+.visio-zone.grossi img{max-height:none;max-width:none;width:230%;cursor:zoom-out}
+.visio-aide{color:rgba(255,255,255,.8);font-size:13.5px;font-weight:600;text-align:center;margin:0}
+@media (max-width:640px){
+ .visio{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
+ .visio-in{height:100%;gap:8px;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+ .visio{overflow:hidden;background:#15132b}
+ .visio::backdrop{background:#15132b}
+ .visio-zone{flex:none;width:100%;height:calc(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none;border-radius:0;background:transparent}
+ .visio img{max-height:none;width:100%}
+}
+.visio-bas{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+.visio-bas button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 24px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.visio-bas button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}.visio-bas button:active{transform:scale(.95)}
+.visio-bas .visio-x{font-size:15px;padding:0 18px;background:#fff;color:var(--indigo)}
+.visio[open]{animation:visio 240ms cubic-bezier(.23,1,.32,1)}
+body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
+.visio-bas button:disabled{opacity:.35;cursor:default}
+@keyframes visio{from{opacity:0;transform:scale(.97)}}
+/* Nos produits : carrousel qui défile, s'arrête au survol ou au toucher */
+#origines .titre{margin-bottom:34px}
+.prods{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 0 26px;outline:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.prods::-webkit-scrollbar{display:none}
+.prods:focus-visible{outline:2px solid var(--magenta);outline-offset:-2px}
+.prods-rail{display:flex;gap:20px;width:max-content;padding:0 28px}
+.prod{width:min(340px,78vw);flex:none;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 50px -40px rgba(28,26,55,.5);transition:transform 220ms cubic-bezier(.23,1,.32,1);scroll-margin-top:90px}
+.prod.f-plantain .lat{color:#2f2a45}.prod.f-plantain .ici{background:rgba(255,255,255,.78)}
+.prod.f-manioc{background:#e3f1e8}.prod.f-plantain{background:var(--jaune)}.prod.f-ceviche{background:#fbe1ea}.prod.f-aji{background:#ffe6b8}.prod.f-coco{background:#efe8dc}.prod.f-quinoa{background:#e6e3f3}.prod.f-mais{background:#fff1c2}
+.prod-img{aspect-ratio:16/11;overflow:hidden;background:var(--sable)}
+.prod-img img{width:100%;height:100%;object-fit:cover}
+.prod-txt{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.prod h3{font:700 21px/1.12 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.prod .lat{font:400 18px/1.2 "Instrument Serif",Georgia,serif;font-style:italic;color:#4a4560;margin:3px 0 12px}
+.prod ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.prod li{font-size:14.5px;line-height:1.48;padding-left:16px;position:relative}
+.prod li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;rotate:45deg;background:var(--magenta)}
+.prod .ici{margin-top:auto;background:rgba(255,255,255,.62);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.42}
+.prod .ici b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:3px}
+.prod-video{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;font-size:14px;font-weight:800;color:var(--indigo);text-decoration:none}
+.prod-video svg{width:18px;height:18px;color:var(--magenta)}
+.prod-video:hover{text-decoration:underline}
+.prods-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prods-nav>button{width:48px;height:48px;border-radius:50%;border:0;background:var(--indigo);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.prods-nav>button:active{transform:scale(.95)}
+.prods-nav>button svg{width:22px;height:22px}
+.prod-video-une{margin-left:auto;display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--indigo);background:var(--papier);border:1px solid var(--trait);border-radius:999px;padding:7px 18px 7px 7px;min-height:52px;font-size:14.5px;line-height:1.3;max-width:100%}
+.prod-video-une b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f)}
+.prod-video-une .pv-ico{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(135deg,#f6b514,#c8175d);display:grid;place-items:center;color:#fff}
+.prod-video-une .pv-ico svg{width:20px;height:20px}
+.prods-sources{margin-top:16px;font-size:13px;color:#4a4560}
+.prods-sources summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+/* Salle à l'étage et traiteur : photos */
+.k-aide a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bloc-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 18px}
+.bloc-photos figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:rgba(28,26,55,.08)}
+.bloc-photos img{width:100%;height:100%;object-fit:cover}
+.bloc-photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(28,26,55,.8);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.bloc .actions{flex-wrap:wrap}
+.btn.lien{background:transparent;color:var(--indigo);text-decoration:underline;text-underline-offset:4px;padding-inline:10px}
+.bloc .chiffre{z-index:0;pointer-events:none}
+/* Note Google : plus bas, dans les avis */
+.note-avis{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--indigo);background:var(--creme);border:1px solid var(--trait);border-radius:999px;padding:8px 20px 8px 8px;margin-bottom:22px}
+.note-avis b{width:54px;height:54px;border-radius:50%;background:var(--magenta);color:#fff;display:grid;place-items:center;font:700 19px/1 Unbounded,system-ui,sans-serif;letter-spacing:-.03em}
+.note-avis span{font-size:14px;font-weight:700;text-align:left;line-height:1.3}
+.note-avis i{display:block;font-style:normal;color:var(--jaune-f);letter-spacing:2px}
+.titre.centre .note-avis+.kick{display:flex;justify-content:center}
+/* Jeu : les 3 paliers */
+.eq-jeu-lots li{display:flex;flex-direction:column;gap:1px;border-radius:14px;padding:8px 13px}
+.eq-jeu-lots small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--jaune);font-weight:800}
+@media (max-width:1060px){
+ .eq-cdm3{grid-template-columns:minmax(0,1fr);gap:34px}
+ .cdm-pages{max-width:680px}
+ .regime{grid-template-columns:auto minmax(0,1fr)}
+ .regime .btn{grid-column:2;justify-self:start}
+}
+@media (max-width:640px){
+ .cdm-notes{grid-template-columns:minmax(0,1fr);gap:10px}
+ .cdm-pages{gap:12px}
+ .cdm-page.p2{transform:rotate(1.4deg) translateY(16px)}
+ .cdm-onglet{font-size:10px;padding:5px 8px;left:7px;top:7px}
+ .eq-cdm-pied .btn{flex:1 1 100%}
+ .regime{grid-template-columns:minmax(0,1fr);padding:22px 20px;gap:12px;margin-top:44px}
+ .regime-ico{width:40px;height:40px}
+ .regime .btn{grid-column:auto;width:100%}
+ .prods-rail{gap:14px;padding:0 18px}
+ .prod-img{aspect-ratio:4/3}
+ .cdm-page .zoom{font-size:11.5px;padding:5px 10px;right:8px;bottom:8px}
+ .prod-video-une{margin-left:0;width:100%}
+ .prods-nav>button{display:none}
+ .note-avis{margin-bottom:16px}
+}
+@media (max-width:1060px){
+ .eq-cdm3{display:flex;flex-direction:column;align-items:stretch}
+ .cdm-txt{display:contents}
+ .cdm-txt .titre{order:1;margin-bottom:0}
+ .cdm-pages{order:2;width:100%;margin:0 auto}
+ .cdm-notes{order:3;margin:8px 0 0}
+ .eq-cdm-pied{order:4}
+ .eq-cdm-maj{order:5}
+}
+@media (max-width:640px){
+ .eq-cdm3{gap:26px}
+ .cdm-notes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:4px -18px 0;padding:0 18px 6px;scrollbar-width:none}
+ .cdm-notes::-webkit-scrollbar{display:none}
+ .cdm-note{flex:0 0 78%;scroll-snap-align:start}
+}
+@media (max-width:640px){
+ .eq-tete{display:block;position:relative;background:var(--creme)}
+ .eq-tete .env{height:64px;justify-content:center}
+ .eq-liens{display:none}
+ .eq-marque img.logo{height:48px}
+ .bloc.etage .chiffre{display:none}
+}
+.eq-jeu-cartes .c3{z-index:3}
+@media (prefers-reduced-motion:reduce){.cdm-page,.prod{transition:none}}
+
+/* ===== Deux plats, deux voyages (chaulafán + tiradito, demandé par Hirwin le 03/12) ===== */
+.voy{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.voy::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(246,181,20,.16),transparent);pointer-events:none}
+.voy .titre h2{color:#fff}.voy .titre h2 em{color:var(--jaune-c)}.voy .titre .kick{color:var(--jaune-c)}.voy .titre p{color:rgba(255,255,255,.78)}
+.voy-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;position:relative}
+.voy-carte{color:var(--indigo);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
+.voy-carte.chifa{background:#fff3d6}.voy-carte.nikkei{background:#fbe1ea}
+.voy-img{position:relative;aspect-ratio:16/11;overflow:hidden;background:#fcf9f4}
+.voy-img img{width:100%;height:100%;object-fit:cover}
+.voy-carte.nikkei .voy-img img{object-position:50% 58%}
+.voy-carte.chifa .voy-img{background:#fff3d6}
+.voy-carte.chifa .voy-img img{object-fit:contain;padding:34px 20px 4px;mix-blend-mode:multiply;filter:brightness(1.03)}
+.voy-an{z-index:1}
+.voy-carte.nikkei .voy-img::after{content:"";position:absolute;inset:0 auto auto 0;width:65%;height:50%;background:radial-gradient(at 0 0,rgba(28,26,55,.6),transparent 70%);pointer-events:none}
+.voy-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.voy-an{position:absolute;left:16px;top:14px;font:400 46px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.voy-carte.chifa .voy-an{color:var(--magenta-f);text-shadow:none}
+.voy-txt{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
+.trajet{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:12px;flex-wrap:wrap}
+.trajet i{flex:0 0 22px;height:2px;background:currentColor;opacity:.5;position:relative}
+.trajet i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left:6px solid currentColor;border-right:0}
+.voy-tete{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.voy-carte h3{font:700 clamp(23px,2.3vw,30px)/1.08 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.voy-prix{flex:none;font-weight:800;font-size:17px;background:var(--indigo);color:#fff;border-radius:999px;padding:5px 13px}
+.voy-sous{font:400 20px/1.2 "Instrument Serif",Georgia,serif;font-style:italic;color:#4a4560;margin:4px 0 14px}
+.voy-txt>p.hist{font-size:16px;line-height:1.55;margin-bottom:18px}
+.voy-ici{margin-top:auto;background:rgba(255,255,255,.7);border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.45}
+.voy-ici b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:4px}
+.voy-ici .pim{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;background:#b3261e;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.voy-pied{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:40px;position:relative}
+.voy-pied p{color:rgba(255,255,255,.8);font-size:16px}
+.voy-pied p b{color:#fff}
+@media (max-width:860px){.voy-grille{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:640px){.voy .titre{margin-bottom:30px}.voy-txt{padding:18px 18px 20px}.voy-an{font-size:38px}.voy-pied{margin-top:28px}.voy-pied .btn{width:100%}.voy-txt>p.hist{font-size:15.5px}}
+</style>
+<style id="zigzag">
+/* Carte du moment en zigzag au bureau (demande d'Hirwin, 03/12) : carte 1 | titre + notes 1-2, puis notes 3-4 + boutons | carte 2 */
+@media (min-width:861px){
+ .eq-cdm3:not(:has(.cdm-pages.plus)){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p1 titre" "p1 n1" "p1 n2" "n3 p2" "n4 p2" "pied p2" "maj p2" "vide2 p2";grid-template-rows:auto auto 1fr auto auto auto auto 1fr;column-gap:64px;row-gap:14px;align-items:start}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-txt,.eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-notes,.eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-pages{display:contents}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-txt>.titre{grid-area:titre;margin-bottom:10px;align-self:end}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-note[data-note="1"]{grid-area:n1}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-note[data-note="2"]{grid-area:n2}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-note[data-note="3"]{grid-area:n3;margin-top:28px}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-note[data-note="4"]{grid-area:n4}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .eq-cdm-pied{grid-area:pied;margin-top:12px}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .eq-cdm-maj{grid-area:maj}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-page.p1{grid-area:p1;width:min(100%,440px);justify-self:center;transform:rotate(-1.6deg)}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-page.p2{grid-area:p2;width:min(100%,440px);justify-self:center;margin-top:20px;transform:rotate(1.4deg)}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-note{padding:18px 20px}
+ .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-note p{font-size:15.5px}
+}
+.lead-mix,.lead-long{font-size:clamp(16px,1.15vw,17.5px);line-height:1.6;max-width:52ch}
+</style>
+<style id="soeur-0412">.bloc .chiffre[data-n]::before{content:attr(data-n)}</style>
+<style id="qcm-0412">/* 2A : jeu en bas de page, version courte au téléphone (titre + 3 cadeaux + bouton) ; phrase et cartes gardées sur ordinateur et dans le jeu */@media (max-width:640px){.eq-jeu.toujours .eq-jeu-cartes{display:none}.eq-jeu.toujours{padding:28px 0 30px}.eq-jeu.toujours .eq-jeu-txt>p:not(.caps){display:none}.eq-jeu.toujours .eq-jeu-lots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 16px}.eq-jeu.toujours .eq-jeu-lots li{padding:8px 9px;font-size:13px;line-height:1.25}.eq-jeu.toujours .eq-jeu-lots small{font-size:10px;letter-spacing:.08em}}.eq-pied .reseaux{flex-wrap:wrap}</style>
+<style id="ceviche-tiradito-css">/* « Ceviche ou tiradito », texte d'Hirwin (05/12) */.voy-chef{position:relative;margin:40px auto 0;max-width:820px;padding:30px 34px 26px;border-radius:var(--r);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.voy-chef-k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--jaune-c);margin-bottom:12px}.voy-chef blockquote p{font:400 clamp(21px,2.1vw,26px)/1.4 "Instrument Serif",Georgia,serif;color:#fff;text-wrap:pretty}.voy-chef figcaption{margin-top:16px;font-size:14px;font-weight:700;color:rgba(255,255,255,.72)}.voy-chef figcaption::before{content:"";display:inline-block;width:22px;height:2px;background:var(--jaune-c);vertical-align:4px;margin-right:10px}@media (max-width:640px){.voy-chef{margin-top:28px;padding:26px 20px 20px}.voy-chef blockquote p{font-size:19.5px;line-height:1.42}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.7"/></symbol>
+ <symbol id="i-lieu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="i-horloge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+ <symbol id="i-partage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v5.5M12 15v5.5M3.5 12H9M15 12h5.5"/></symbol>
+ <symbol id="i-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-coeur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-verre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/><path d="M15.5 4 18 1.5"/></symbol>
+ <symbol id="i-boutique" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M2.5 10 4.5 4h15l2 6z"/><path d="M9.5 20v-5h5v5"/></symbol>
+ <symbol id="i-escalier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+ <symbol id="i-musique" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4l1.3-4.3a8.6 8.6 0 1 1 3.1 3.1z"/><path d="M9.2 8.6c.1 3.1 3 6 6.2 6.2l1-1.5-2-1.1-.9.8a5 5 0 0 1-2.5-2.5l.8-.9-1.1-2z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+ <symbol id="i-feuille" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol>
+ <symbol id="i-groupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></symbol>
+</svg>
+
+<p class="eq-annonce" id="eq-annonce" role="status" hidden><span></span></p>
+<header class="eq-tete"><div class="env">
+ <a class="eq-marque a-logo" href="#" aria-label="Equilibrio, retour en haut"><img class="logo" src="img/logo-equilibrio.png" alt="Equilibrio" width="150" height="46"><b>Equilibrio</b></a>
+ <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#carte">En photos</a><a href="#origines">Nos produits</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
+</div></header>
+
+<main>
+<section class="eq-hero">
+ <div class="env">
+  <div>
+   <p class="caps"><i></i><span>Cuisine latino-belge · Namur</span></p>
+   <h1><span>Equilibrio</span></h1>
+   <p class="sous">Tapas et plats à partager</p>
+   <p class="lead lead-mix">Ceviche, banane plantain, croquettes de manioc&nbsp;: découvrez notre univers, la cuisine d'Équateur préparée avec les produits d'ici, sur fond de musique latine. Notre accueil chaleureux vous fera sentir comme en voyage. Nos menus évoluent avec chaque saison et proposent des options pour tous&nbsp;: végétariens, véganes, carnivores ou demandes spécifiques.</p>
+   <p class="eq-compose">Composez votre repas : quelques tapas au centre de la table, un plat rien que pour vous, ou les deux.</p>
+   <p class="statut" id="statut"><i></i><span>Ouvert cinq soirs et quatre midis par semaine</span></p>
+   <div class="actions"><a class="btn mag a-resa" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><a class="btn creux a-tel" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler le 0493 55 77 27</a></div>
+   <p class="eq-plus"><span><svg><use href="#i-partage"/></svg>Tapas et plats à partager</span><a class="eq-plus-regime" href="#regime"><svg><use href="#i-feuille"/></svg>Options végé et sans gluten</a><span><svg><use href="#i-soleil"/></svg>Terrasse sur la rue</span><span><svg><use href="#i-boutique"/></svg>Restaurant · Traiteur</span></p>
+  </div>
+  <div class="scene" data-profond>
+   <figure class="arche" data-p="-10"><img data-slot="accueil-1" data-slot-sec="Accueil" data-slot-nom="Grande photo en arche" src="img/v2/arche-bol.webp" srcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" sizes="(max-width:640px) 62vw, 30vw" alt="Ceviche style Pérou : poisson mariné, chips de plantain, maïs grillé, carottes et fleur de ciboulette, sur une nappe tissée" width="1100" height="1650" fetchpriority="high"><figcaption>Ceviche style Pérou</figcaption></figure>
+   <figure class="tuile t1" data-p="14"><img data-slot="accueil-2" data-slot-sec="Accueil" data-slot-nom="Petite photo à gauche" src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 35vw, 14vw" alt="Croquettes de manioc garnies d'une fleur, sur une assiette noire" width="1600" height="1066"><figcaption>Croquettes de manioc</figcaption></figure>
+   <figure class="tuile t2" data-p="18"><img data-slot="accueil-3" data-slot-sec="Accueil" data-slot-nom="Petite photo à droite" src="img/v2/pisco.webp" srcset="img/v2/pisco-700.webp 700w, img/v2/pisco.webp 1100w" sizes="(max-width:640px) 35vw, 14vw" alt="Pisco sour à la mousse blanche saupoudrée de cannelle, sur une table bleue" width="1100" height="1650"><figcaption>Le pisco sour</figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="eq-jeu" id="eq-jeu" hidden aria-labelledby="eq-jeu-titre"><div class="env">
+ <div class="eq-jeu-txt">
+  <p class="caps"><i></i><span id="eq-jeu-quand">On est en congés</span></p>
+  <h2 class="ub" id="eq-jeu-titre">On est en congés&nbsp;: <em>jouez avec nous</em></h2>
+  <p>Profitez qu'on ne soit pas là&nbsp;: trouvez le plat préféré de chacun de l'équipe. On ne perd jamais, et un cadeau vous attend pour notre retour.</p>
+  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>Au 2e essai</small><span data-r="jeu_c2">−10&nbsp;% sur l'addition</span></li><li><small>Au 3e essai et +</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
+  <a class="btn mag" id="eq-jeu-lien" href="jeu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Jouer, ça prend une minute</a>
+ </div>
+ <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
+  <span class="c c1"><img src="img/jeu/hirwin.webp" alt="" loading="lazy"><b>Hirwini</b></span>
+  <span class="c c2"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="" loading="lazy"><b>Manioc&nbsp;?</b></span>
+  <span class="c c3"><img src="img/jeu/salle.webp" alt="" loading="lazy"><b>Deniz</b></span>
+ </a>
+</div></section>
+<div class="tissage" aria-hidden="true"></div>
+
+<div class="eq-bande" aria-hidden="true"><div>
+ <span>Ceviche</span><span class="m">Muchín de manioc</span><span>Chifles de plantain</span><span>Tortillas du jour</span><span class="m">Pisco sour</span><span>Thé glacé maison</span><span>Bruschetta</span><span class="m">Postre del día</span><span>Tapas et plats à partager</span>
+ <span>Ceviche</span><span class="m">Muchín de manioc</span><span>Chifles de plantain</span><span>Tortillas du jour</span><span class="m">Pisco sour</span><span>Thé glacé maison</span><span>Bruschetta</span><span class="m">Postre del día</span><span>Tapas et plats à partager</span>
+</div></div>
+
+<section class="eq-sec" id="menu"><div class="env">
+ <div class="eq-cdm3">
+  <div class="cdm-txt">
+   <div class="titre"><p class="kick caps">La carte du moment</p><h2 class="ub">Ce qu'on mange <em>cette saison</em></h2><p>Nous avons élaboré ce menu saisonnier, qui propose une sélection de tapas ainsi que divers plats.</p></div>
+   <ol class="cdm-notes">
+    <li class="cdm-note" data-note="1"><b data-r="carte_n1_titre">Tapas ou plat</b><p data-r="carte_n1_texte">Chaque tapa peut être servie en version plat généreux, pour 9 € de plus.</p></li>
+    <li class="cdm-note" data-note="2"><b data-r="carte_n2_titre">De saison</b><p data-r="carte_n2_texte">La carte change à chaque saison, avec les produits du moment et l'inspiration du chef.</p></li>
+    <li class="cdm-note" data-note="3"><b data-r="carte_n3_titre">Les desserts</b><p data-r="carte_n3_texte">Vous avez envie d'un délicieux dessert ? Notre « pastel de 3 leches » vous attend avec impatience ! N'hésitez pas à nous demander les nouveautés.</p></li>
+    <li class="cdm-note" data-note="4"><b data-r="carte_n4_titre">Demandez-nous</b><p data-r="carte_n4_texte">Nous collaborons avec des produits en constante évolution. N'hésitez pas à nous contacter si vous avez besoin de clarifications ou d'explications supplémentaires.</p></li>
+   </ol>
+   <div class="eq-cdm-pied"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><button type="button" class="btn creux" data-boissons><svg><use href="#i-verre"/></svg>Boissons et vins</button></div>
+   <p class="eq-cdm-maj" id="eq-carte-maj" hidden></p>
+  </div>
+  <div class="cdm-pages" id="eq-carte-pages">
+   <button type="button" class="cdm-page p1" data-page="0" data-src="img/v3/menu-p2-hd.webp" aria-label="Agrandir la carte : entrées et tapas"><img data-slot="carte-p1" data-slot-sec="La carte du moment" data-slot-nom="Page 1 : entrées et tapas" src="img/v3/menu-p2-800.webp" srcset="img/v3/menu-p2-800.webp 800w, img/v3/menu-p2.webp 1400w" sizes="(max-width:640px) 80vw, 28vw" alt="La carte d'automne d'Equilibrio : entrées et tapas" width="1400" height="1966" loading="lazy"><span class="zoom">Agrandir</span></button>
+   <button type="button" class="cdm-page p2" data-page="1" data-src="img/v3/menu-p3-hd.webp" aria-label="Agrandir la carte : plats del mundo"><img data-slot="carte-p2" data-slot-sec="La carte du moment" data-slot-nom="Page 2 : plats" src="img/v3/menu-p3-800.webp" srcset="img/v3/menu-p3-800.webp 800w, img/v3/menu-p3.webp 1400w" sizes="(max-width:640px) 80vw, 28vw" alt="La carte d'automne d'Equilibrio : plats del mundo et dessert" width="1400" height="1966" loading="lazy"><span class="zoom">Agrandir</span></button>
+  </div>
+ </div>
+ <div class="regime" id="regime">
+  <svg class="regime-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c0-16 10-28 30-28 0 20-12 30-28 30"/><path d="M10 38 26 22"/></svg>
+  <div><h3>Tout le monde est à table</h3><p data-r="regime">Des options végétariennes, véganes, ainsi que des solutions pour des demandes spécifiques : la cuisine adapte votre assiette afin que vous puissiez trouver votre bonheur.</p></div>
+  <a class="btn ind" href="#reserver">Le signaler en réservant</a>
+ </div>
+</div>
+<dialog class="visio" id="eq-visio" aria-label="La carte en grand"><div class="visio-in"><div class="visio-zone" id="eq-visio-zone"><img alt="" id="eq-visio-img" src="img/v3/menu-p2-800.webp"></div><p class="visio-aide" id="eq-visio-aide">Touchez la carte pour zoomer, puis faites glisser pour lire.</p><div class="visio-bas"><button type="button" data-v="-1" aria-label="Page précédente">‹</button><span id="eq-visio-n"></span><button type="button" data-v="1" aria-label="Page suivante">›</button><button type="button" class="visio-x" data-v="x">Fermer</button></div></div></dialog>
+</section>
+
+<section class="eq-sec voy" id="voyages" aria-labelledby="voy-titre"><div class="env">
+ <div class="titre"><p class="kick caps">Deux plats, deux voyages</p><h2 class="ub" id="voy-titre">L'Asie, passée par <em>l'Amérique du Sud</em></h2><p>Le chef aime raconter ces deux plats. Ils sont nés de migrations&nbsp;: des Chinois, puis des Japonais, arrivés de l'autre côté du Pacifique avec leur cuisine. Ils sont à la carte&nbsp;: venez goûter l'histoire.</p></div>
+ <div class="voy-grille">
+  <article class="voy-carte chifa">
+   <div class="voy-img"><img data-slot="voyage-chaulafan" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le chaulafán" src="img/v3/chaulafan-700.webp" srcset="img/v3/chaulafan-700.webp 700w, img/v3/chaulafan.webp 1257w" sizes="(max-width:860px) 100vw, 50vw" alt="Chaulafán : riz sauté aux scampis, petits pois, poivron et coriandre" width="1257" height="805" loading="lazy"><span class="voy-an" aria-hidden="true">1849</span></div>
+   <div class="voy-txt">
+    <p class="trajet"><span class="voy-vh">Le trajet : </span><span>Chine</span><i aria-hidden="true"></i><span>Pérou</span><i aria-hidden="true"></i><span>Équateur</span></p>
+    <div class="voy-tete"><h3>Chaulafán</h3><span class="voy-prix">19&nbsp;€</span></div>
+    <p class="voy-sous">la cuisine chifa</p>
+    <p class="hist">Entre 1849 et 1874, près de 100&nbsp;000 travailleurs chinois traversent le Pacifique jusqu'au Pérou. Leur cuisine garde un nom cantonais, la chifa, et gagne l'Équateur. Là-bas, le riz sauté prend un nom à lui&nbsp;: le chaulafán.</p>
+    <p class="voy-ici"><b>Chez Equilibrio</b> Riz et quinoa sautés, œuf brouillé, légumes de saison, sauces maison. Végé, scampis, poulet ou mixte.</p>
+   </div>
+  </article>
+  <article class="voy-carte nikkei">
+   <div class="voy-img"><img data-slot="voyage-tiradito" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le tiradito nikkei" src="img/v3/tiradito-700.webp" srcset="img/v3/tiradito-700.webp 700w, img/v3/tiradito.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" alt="Tiradito nikkei : poisson tranché fin, leche de tigre, oignon rouge et betterave" width="1100" height="1467" loading="lazy"><span class="voy-an" aria-hidden="true">1899</span></div>
+   <div class="voy-txt">
+    <p class="trajet"><span class="voy-vh">Le trajet : </span><span>Japon</span><i aria-hidden="true"></i><span>Pérou</span></p>
+    <div class="voy-tete"><h3>Tiradito nikkei</h3><span class="voy-prix">20&nbsp;€</span></div>
+    <p class="voy-sous">la cuisine nikkei</p>
+    <p class="hist">Le 3 avril 1899, le Sakura Maru débarque 790 Japonais au port de Callao, au Pérou. Leurs descendants, les Nikkei, y apportent le geste du sashimi&nbsp;: dans le tiradito, le poisson n'est plus coupé en dés comme le ceviche, il est tranché fin.</p>
+    <p class="voy-ici"><b>Chez Equilibrio</b> Poisson du jour tranché façon sashimi, nappé de leche de tigre nikkei, une pointe acidulée et pimentée.<span class="pim">Relevé</span></p>
+   </div>
+  </article>
+ </div>
+ <figure class="voy-chef" id="ceviche-tiradito"><p class="voy-chef-k">Ceviche ou tiradito&nbsp;?</p><blockquote><p>Le ceviche et le tiradito sont deux expressions de la cuisine péruvienne et brésilienne. Le ceviche, c'est la tradition du Pérou, avec son poisson mariné dans le citron vert, tandis que le tiradito témoigne de la rencontre entre le Pérou, le Brésil et le Japon&nbsp;: une cuisine fusion nikkei. On y retrouve la précision de la découpe japonaise façon sashimi, associée aux sauces et aux ingrédients emblématiques du Pérou. Deux plats autour du poisson cru, mais deux expériences complètement différentes.</p></blockquote><figcaption>Hirwin, le chef</figcaption></figure>
+ <div class="voy-pied"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver pour les goûter</a><p><b>Demandez au chef</b>&nbsp;: il raconte la suite à table.</p></div>
+</div></section>
+
+<section class="eq-sec" id="carte"><div class="env">
+ <div class="titre"><p class="kick caps">La carte en photos</p><h2 class="ub">Ceviche, plantain, manioc&nbsp;: <em>l'Amérique du Sud</em> à partager</h2><p>Des assiettes colorées et soigneusement préparées, à partager ou à savourer individuellement. Toutes les photos viennent de notre cuisine.</p></div>
+ <div class="eq-menu">
+  <article class="plat grand"><span class="tag">Coup de cœur</span><div class="img"><img <img data-slot="plats-1" data-slot-sec="La carte en photos" data-slot-nom="Le ceviche" src="img/v2/bol-dessus.webp" srcset="img/v2/bol-dessus-700.webp 700w, img/v2/bol-dessus.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"></div><div class="txt"><h3>Le ceviche</h3><p>Poisson mariné, oignon rouge, chips de banane plantain et maïs grillé.</p><blockquote>« […] le ceviche, d'une fraîcheur absolue avec ses chifles de banane plantain et son maïs grillé. »<cite><img src="img/avis/fridgeirr-g.webp" alt="" width="24" height="24">Fridgeirr G., avis Google 5 étoiles</cite></blockquote><a class="orig" href="#f-ceviche">D'où vient le ceviche</a></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-2" data-slot-sec="La carte en photos" data-slot-nom="Croquettes dorées" src="img/v2/croquettes-sauce.webp" srcset="img/v2/croquettes-sauce-700.webp 700w, img/v2/croquettes-sauce.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Croquettes dorées</h3><p>Croustillantes à l'extérieur et fondantes à l'intérieur, accompagnées d'une sauce crémeuse.</p><a class="orig" href="#f-manioc">Le manioc</a></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-3" data-slot-sec="La carte en photos" data-slot-nom="Chaussons dorés" src="img/v2/empanadas.webp" srcset="img/v2/empanadas-700.webp 700w, img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Chaussons dorés sur une planche, crudités et petite sauce" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Chaussons dorés</h3><p>Pâte croustillante, crudités et sauce maison.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-4" data-slot-sec="La carte en photos" data-slot-nom="La tour colorée" src="img/v2/tour.webp" srcset="img/v2/tour-700.webp 700w, img/v2/tour.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La tour colorée</h3><p>Purée dorée, betterave, fleur comestible.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-5" data-slot-sec="La carte en photos" data-slot-nom="L'assiette du marché" src="img/v2/salade-patate.webp" srcset="img/v2/salade-patate-700.webp 700w, img/v2/salade-patate.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette de patate douce, plantain, oignon rouge et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>L'assiette du marché</h3><p>Patate douce, plantain, oignon rouge, herbes fraîches.</p><a class="orig" href="#f-plantain">La banane plantain</a></div></article>
+  <div class="mot"><span class="q" aria-hidden="true">“</span><p>Gros coup de cœur pour les Muchin de manioc (ces croquettes au fromage Morbier avec leur sauce ail maison sont incroyables) […]</p><cite><img src="img/avis/fridgeirr-g.webp" alt="" width="34" height="34">Fridgeirr G., avis Google 5 étoiles</cite></div>
+  <article class="plat"><div class="img"><img <img data-slot="plats-6" data-slot-sec="La carte en photos" data-slot-nom="Volaille aux herbes" src="img/v2/poulet-herbes.webp" srcset="img/v2/poulet-herbes-700.webp 700w, img/v2/poulet-herbes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Volaille dorée, sauce verte aux herbes, champignons et patate douce" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Volaille aux herbes</h3><p>Sauce verte, champignons, patate douce.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-7" data-slot-sec="La carte en photos" data-slot-nom="La boule dorée" src="img/v2/sphere.webp" srcset="img/v2/sphere-700.webp 700w, img/v2/sphere.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Boule dorée sur sauce crémeuse, tomate cerise et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La boule dorée</h3><p>Sauce crémeuse, tomate cerise, herbes.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-8" data-slot-sec="La carte en photos" data-slot-nom="Asperges et maïs" src="img/v2/bol-asperges.webp" srcset="img/v2/bol-asperges-700.webp 700w, img/v2/bol-asperges.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Asperges et maïs</h3><p>En plat de terre cuite, à partager.</p></div></article>
+  <article class="plat"><span class="tag j">Le dessert</span><div class="img"><img <img data-slot="plats-9" data-slot-sec="La carte en photos" data-slot-nom="Le dessert du moment" src="img/v2/creme-brulee.webp" srcset="img/v2/creme-brulee-700.webp 700w, img/v2/creme-brulee.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Crème caramélisée, carambole et boule de sorbet" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Le dessert du moment</h3><p>Crème caramélisée, carambole, sorbet.</p></div></article>
+  <div class="equi"><svg class="balance" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8v46M18 56h28M12 16h40"/><circle cx="32" cy="8" r="3" fill="currentColor"/><path d="M12 16 4 34h16zM52 16l-8 18h16z"/><path d="M4 34a8 5 0 0 0 16 0M44 34a8 5 0 0 0 16 0"/></svg><div><h3>Ici et là-bas, en équilibre</h3><p>La cuisine est à la fois gourmande et colorée, alliant à merveille des produits locaux aux saveurs du monde, créant ainsi une expérience culinaire tout simplement sublime.</p></div></div>
+  <article class="plat boisson"><div class="img"><img <img data-slot="plats-10" data-slot-sec="La carte en photos" data-slot-nom="Le cocktail fumé" src="img/v2/cocktail-fume.webp" srcset="img/v2/cocktail-fume-700.webp 700w, img/v2/cocktail-fume.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
+  <article class="plat boisson"><div class="img"><img <img data-slot="plats-11" data-slot-sec="La carte en photos" data-slot-nom="Citron vert et sel" src="img/v2/margarita.webp" srcset="img/v2/margarita-700.webp 700w, img/v2/margarita.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
+ </div>
+</div></section>
+
+<section class="eq-sec" id="origines"><div class="env">
+ <div class="titre"><p class="kick caps">Nos produits</p><h2 class="ub">Sept produits, <em>sept histoires</em></h2><p>Le manioc, la banane plantain, le piment jaune des Andes… D'où ils viennent, et où les retrouver dans l'assiette. Le défilé s'arrête quand vous passez dessus.</p></div>
+</div>
+ <div class="prods" id="eq-prods" tabindex="0" aria-roledescription="carrousel" aria-label="Nos produits, faites défiler">
+  <div class="prods-rail">
+  <article class="prod f-manioc" id="f-manioc"><div class="prod-img"><img data-slot="produit-manioc" data-slot-sec="Nos produits" data-slot-nom="Le manioc" src="img/v3/croquettes-manioc-700.webp" alt="Trois croquettes de manioc dorées, chou rouge et sauce" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Le manioc</h3><p class="lat">la yuca</p><ul><li>Originaire de la région méridionale de l'Amazonie, le manioc a été domestiqué à partir d'une plante sauvage.</li><li>Le muchín, croquette de manioc fourrée au fromage, est un classique de la côte équatorienne.</li></ul><p class="ici"><b>Chez Equilibrio</b> Les croquettes de manioc fourrées au Morbier, sauce maison à l'ail.</p></div></article>
+  <article class="prod f-plantain" id="f-plantain"><div class="prod-img"><img data-slot="produit-plantain" data-slot-sec="Nos produits" data-slot-nom="La banane plantain" src="img/v3/corviche-700.webp" alt="Corviche : boulettes de banane plantain, sauce cacahuète et oignon rouge" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>La banane plantain</h3><p class="lat">el plátano verde</p><ul><li>Arrivée aux Amériques en 1516, plantée à Saint-Domingue.</li><li>L'Équateur est aujourd'hui le premier exportateur de bananes au monde.</li></ul><p class="ici"><b>Chez Equilibrio</b> Le corviche : boulette de plantain, sauce cacahuète, coleslaw. Et les chifles, sa chips.</p></div></article>
+  <article class="prod f-ceviche" id="f-ceviche"><div class="prod-img"><img data-slot="produit-ceviche" data-slot-sec="Nos produits" data-slot-nom="Ceviche et leche de tigre" src="img/v3/tiradito-700.webp" alt="Tiradito : poisson tranché, leche de tigre et oignon rouge" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Ceviche et leche de tigre</h3><p class="lat">el jugo del ceviche</p><ul><li>Le poisson cru « cuit » dans le citron : la marinade, pimentée, s'appelle leche de tigre.</li><li>Le tiradito, tranché fin, vient de la cuisine nikkei, la rencontre du Japon et du Pérou.</li></ul><p class="ici"><b>Chez Equilibrio</b> Le tiradito nikkei : poisson du jour, leche de tigre, une pointe pimentée.</p></div></article>
+  <article class="prod f-aji" id="f-aji"><div class="prod-img"><img data-slot="produit-aji" data-slot-sec="Nos produits" data-slot-nom="L'ají amarillo" src="img/v2/bol-dessus-700.webp" alt="Bol de poisson mariné, chips de plantain et maïs grillé" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>L'ají amarillo</h3><p class="lat">le piment jaune des Andes</p><ul><li>Un piment doux et fruité, cultivé dans les Andes depuis des millénaires.</li><li>Il colore et parfume une grande partie des sauces du Pérou.</li></ul><p class="ici"><b>Chez Equilibrio</b> Préparé maison, il réveille les sauces de la carte.</p></div></article>
+  <article class="prod f-coco" id="f-coco"><div class="prod-img"><img data-slot="produit-coco" data-slot-sec="Nos produits" data-slot-nom="Le lait de coco" src="img/v3/encocado-700.webp" alt="Plat de fruits de mer dans une sauce dorée" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Le lait de coco</h3><p class="lat">el encocado</p><ul><li>L'encocado vient d'Esmeraldas, sur la côte nord de l'Équateur.</li><li>Une cuisine afro-équatorienne : poisson mijoté dans le lait de coco, poivrons et tomate.</li></ul><p class="ici"><b>Chez Equilibrio</b> L'encocado de poisson, gingembre et citron, avec l'accompagnement du jour.</p></div></article>
+  <article class="prod f-quinoa" id="f-quinoa"><div class="prod-img"><img data-slot="produit-quinoa" data-slot-sec="Nos produits" data-slot-nom="Riz, quinoa et chifa" src="img/v3/croquettes-grenade-700.webp" alt="Assiette colorée, grenade et légumes, croquettes dorées" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Riz, quinoa et chifa</h3><p class="lat">el chaulafan</p><ul><li>La quinoa est cultivée autour du lac Titicaca depuis des milliers d'années.</li><li>Le chaulafan est un riz sauté né de la cuisine chifa, la rencontre de la Chine et de l'Amérique du Sud.</li></ul><p class="ici"><b>Chez Equilibrio</b> Le chaulafan : riz et quinoa sautés, œuf, légumes de saison, végé, scampis ou poulet.</p></div></article>
+  <article class="prod f-mais" id="f-mais"><div class="prod-img"><img data-slot="produit-mais" data-slot-sec="Nos produits" data-slot-nom="Le maïs" src="img/v2/bol-asperges-700.webp" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Le maïs</h3><p class="lat">el choclo</p><ul><li>Dans le vaste monde des grains dorés, plusieurs variétés de maïs émergent, chacune réclamant des techniques de cuisson uniques pour révéler son essence.</li><li>Éveillez vos sens avec le maïs doux, le maïs tostado ou « cancha », le chulpi, le mote, et bien d'autres merveilles. Laissez-vous envoûter par l'exploration de ces options diverses.</li></ul><p class="ici"><b>Chez Equilibrio</b> Le pastel de choclo et le maïs grillé du ceviche.</p></div></article>
+  </div>
+ </div>
+<div class="env">
+ <div class="prods-nav"><button type="button" data-pr="-1" aria-label="Produit précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-pr="1" aria-label="Produit suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <a class="prod-video-une" data-video-ig href="https://www.instagram.com/reel/DePpyfhkW5l/" target="_blank" rel="noopener"><span class="pv-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><b>En vidéo</b><span data-video-txt>La banane plantain : une histoire, mille saveurs.</span></span></a></div>
+ <p class="saison"><svg><use href="#i-feuille"/></svg>Des produits belges de saison, associés à des inspirations et des recettes d'Amérique latine et d'autres régions du monde : une expérience culinaire qui reflète le marché contemporain et offre un véritable voyage sensoriel.</p>
+ <details class="prods-sources"><summary>Sources</summary><p>Olsen et Schaal, « Evidence on the origin of cassava », <i>PNAS</i> 96 (10), 1999. · El Comercio (Équateur), « Café con muchines de yuca ». · FAO, <i>Banana Market Review</i> 2025. · Encyclopedia.com, « Banana and Plantain ». · El Diario (Équateur), « Una rivalidad eterna entre el ceviche ecuatoriano y el ceviche peruano », 2025. · Primicias, « Ceviche guayaco ». · FAO, <i>2013, année internationale du quinoa</i>. · Carte d'automne 2026 d'Equilibrio.</p></details>
+</div></section>
+
+<section class="eq-sec" id="reserver"><div class="env">
+ <div class="titre centre"><p class="kick caps">En trois gestes</p><h2 class="ub">Votre table, <em>midi ou soir</em></h2><p>Choisissez la date, l'heure et le nombre de personnes. Votre demande de réservation est directement transmise au restaurant. Vous recevrez ensuite un e-mail de confirmation.</p></div>
+ <div class="eq-habitue"><img src="img/avis/steph-p.webp" alt="" width="42" height="42"><p><b>« Un accueil chaleureux, une cuisine d'ailleurs aux mille saveurs parfaitement maîtrisées […] »</b><span>Steph P., sur Google, il y a 5 mois</span></p></div>
+ <div id="k-resa" class="k-resa"></div>
+ <p class="eq-cote"><span><svg><use href="#i-horloge"/></svg><span data-fermes>Fermé le dimanche et le lundi</span></span><span><svg><use href="#i-tel"/></svg>Plutôt par téléphone ?&nbsp;<a href="tel:+32493557727">0493 55 77 27</a></span></p>
+</div></section>
+
+<div class="tissage fin" aria-hidden="true"></div>
+<section class="eq-sec eq-lieu" id="lieu"><div class="env">
+ <div class="titre"><p class="kick caps">Le lieu et l'équipe</p><h2 class="ub">Namur, <em>une ville incroyable</em></h2><p>Dans ces rues piétonnes, de la rue du Collège à la place de Québec, le restaurant Equilibrio vous accueille avec une simplicité charmante au sein d'une maison chargée d'histoires. Vous vous sentirez chez vous et, grâce à un personnel attentionné, vous serez à l'aise pour vivre une expérience gastronomique différente, mettant en avant une cuisine authentique.</p><p>En salle, en cuisine et derrière le bar, une équipe que les clients décrivent comme souriante, drôle et aux petits soins vous attend.</p></div>
+ <div class="lieu-grille">
+  <figure class="lg-facade"><img data-slot="lieu-1" data-slot-sec="Le lieu et l'équipe" data-slot-nom="La vitrine" src="img/v2/facade-nuit.webp" srcset="img/v2/facade-nuit-700.webp 700w, img/v2/facade-nuit.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" loading="lazy"><figcaption>La vitrine, le soir</figcaption></figure>
+  <figure class="lg-irwin"><img data-slot="lieu-2" data-slot-sec="Le lieu et l'équipe" data-slot-nom="En terrasse" src="img/v2/irwin-service.webp" srcset="img/v2/irwin-service-700.webp 700w, img/v2/irwin-service.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="Service à table sur la terrasse" width="1100" height="1650" loading="lazy"><figcaption>En terrasse, aux petits soins</figcaption></figure>
+  <figure class="lg-equipe"><img data-slot="lieu-3" data-slot-sec="Le lieu et l'équipe" data-slot-nom="L'équipe" src="img/v3/equipe-trio.webp" srcset="img/v3/equipe-trio-700.webp 700w, img/v3/equipe-trio.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Trois membres de l'équipe en tablier, en cuisine" width="1100" height="1650" loading="lazy"><figcaption>L'équipe</figcaption></figure>
+  <div class="lg-texte">
+   <div class="fait"><svg><use href="#i-coeur"/></svg><h3>Reçus comme des amis</h3><p>« Il nous accueille avec gentillesse, comme des amis. »<cite>Nathalie L., Google</cite></p></div>
+   <div class="fait"><svg><use href="#i-verre"/></svg><h3>Pisco sour à l'apéritif</h3><p>« […] goûter le pisco sour en apéro, c'est une tuerie ! »<cite>Nathalie L., Google</cite></p></div>
+   <div class="fait"><svg><use href="#i-musique"/></svg><h3>Musique latine</h3><p>« […] la musique latine était très sympa à écouter. »<cite>Caroline B., Google</cite></p></div>
+  </div>
+ </div>
+ <div class="duo" id="evenements">
+  <div class="bloc etage"><span class="chiffre" aria-hidden="true" data-n="20"></span><span class="caps">La salle à l'étage</span><h3>Jusqu'à 20 personnes, rien qu'à vous</h3><p>Au-dessus du restaurant, une salle pour les groupes : anniversaire, repas d'entreprise, fête de famille. On y a déjà célébré un mariage de 18 personnes. Elle se loue aussi pour vos événements.</p>
+   <ul class="puces"><li>Groupes jusqu'à 20</li><li>Repas d'entreprise</li><li>Réunion puis repas</li><li>Anniversaires</li><li>Location de la salle</li></ul>
+   <div class="bloc-photos"><figure><img data-slot="etage-1" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Salle à l'étage (mariage)" src="img/v3/etage-mariage-700.webp" srcset="img/v3/etage-mariage-700.webp 700w, img/v3/etage-mariage.webp 1400w" sizes="(max-width:700px) 50vw, 360px" alt="Les mariés lèvent leur verre avec leurs invités autour de la grande table, dans la salle à l'étage" loading="lazy" width="700" height="525"><figcaption>Un mariage à l'étage</figcaption></figure><figure><img data-slot="etage-2" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Salle à l'étage (repas d'entreprise)" src="img/v3/etage-fenetre-700.webp" alt="La salle et ses fenêtres sur la rue, tables dressées" loading="lazy" width="700" height="315"><figcaption>Côté fenêtres</figcaption></figure></div><div class="actions"><a class="btn ind" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler pour la salle</a><a class="btn creux" href="mailto:equilibriobe@gmail.com?subject=Salle%20%C3%A0%20l%27%C3%A9tage&amp;body=Bonjour%20Equilibrio%2C%0A%0AJe%20voudrais%20r%C3%A9server%20la%20salle%20%C3%A0%20l%27%C3%A9tage.%0ADate%20%3A%20%0ANombre%20de%20personnes%20%3A%20%0AOccasion%20%3A%20%0A%0AMerci%20!"><svg><use href="#i-mail"/></svg>Écrire par mail</a></div></div>
+  <div class="bloc traiteur"><span class="caps">Traiteur et événements</span><h3>Equilibrio vient aussi chez vous</h3><p>Mariages, fêtes de famille, réceptions : Hirwin prépare des plats pour vos événements et peut également se déplacer pour cuisiner directement chez vous. Chaque fête est différente, alors on en parle ensemble.</p>
+   <div class="bloc-photos"><figure><img data-slot="traiteur-1" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Traiteur 1" src="img/v3/traiteur-plateaux-700.webp" alt="Plateaux de bouchées préparés pour un événement" loading="lazy" width="700" height="933"><figcaption>Plateaux pour un événement</figcaption></figure><figure><img data-slot="traiteur-2" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Traiteur 2" src="img/v3/planche-700.webp" alt="Planche à partager, sauces maison" loading="lazy" width="700" height="933"><figcaption>Planche à partager</figcaption></figure></div><ul class="puces"><li>Mariages</li><li>Fêtes de famille</li><li>Chef à domicile</li><li>Repas d'équipe</li><li>Déplacement</li></ul>
+   <div class="actions"><a class="btn mag" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Nous appeler</a><a class="btn creux" href="mailto:equilibriobe@gmail.com?subject=Traiteur%20%2F%20%C3%A9v%C3%A9nement&amp;body=Bonjour%20Equilibrio%2C%0A%0AJ%27organise%20un%20%C3%A9v%C3%A9nement.%0ADate%20%3A%20%0ALieu%20%3A%20%0ANombre%20de%20personnes%20%3A%20%0AOccasion%20%3A%20%0A%0AMerci%20!"><svg><use href="#i-mail"/></svg>Écrire par mail</a></div></div>
+ </div>
+ <div class="vie">
+  <div class="vie-tete"><div><h3>La vie chez Equilibrio</h3><p>Les photos et les vidéos du restaurant, au fil des semaines.</p></div><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
+  <div class="eq-photos" id="eq-photos">
+   <figure class="reel"><a data-ig-reels href="https://www.instagram.com/reel/DXKQ8xADEd0/" target="_blank" rel="noopener" aria-label="Voir la vidéo d'Equilibrio sur Instagram"><img src="img/v2/service-terrasse-700.webp" srcset="img/v2/service-terrasse-700.webp 700w, img/v2/service-terrasse.webp 1100w" sizes="(max-width:640px) 68vw, 25vw" alt="Hirwin sert un plat en terrasse" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="reel-txt"><b>La vidéo</b><small><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Le Reel sur Instagram</small></span></a></figure>
+   <figure><img src="img/v2/vitrine-nuit.webp" srcset="img/v2/vitrine-nuit-700.webp 700w, img/v2/vitrine-nuit.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="La vitrine éclairée le soir" loading="lazy"></figure>
+   <figure><img src="img/v2/irwin-cuisine.webp" srcset="img/v2/irwin-cuisine-700.webp 700w, img/v2/irwin-cuisine.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="En cuisine" loading="lazy"></figure>
+   <figure><img src="img/v2/bol-crevettes.webp" srcset="img/v2/bol-crevettes-700.webp 700w, img/v2/bol-crevettes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Bol de crevettes et fleurs" loading="lazy"></figure>
+   <figure><img src="img/v2/cocktail-citron.webp" srcset="img/v2/cocktail-citron-700.webp 700w, img/v2/cocktail-citron.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert" loading="lazy"></figure>
+   <figure><img src="img/v2/bolon-noir.webp" srcset="img/v2/bolon-noir-700.webp 700w, img/v2/bolon-noir.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette dressée sur ardoise" loading="lazy"></figure>
+   <figure><img src="img/v2/lama.webp" srcset="img/v2/lama-700.webp 700w, img/v2/lama.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Le lama en laine de la décoration" loading="lazy"></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="eq-sec" id="avis">
+ <div class="env"><div class="titre centre"><p class="kick caps">Ils l'ont écrit sur Google</p><h2 class="ub">« […] un magnifique voyage culinaire <em>sans quitter Namur</em> […] »</h2></div></div>
+ <div id="k-avis"></div>
+</section>
+
+<section class="eq-sec" id="infos"><div class="env eq-infos">
+ <div>
+  <h2 class="ub">Horaires <em>et accès</em></h2>
+  <p class="statut2" id="statut2"><i></i><span>Midi du mercredi au samedi · soir du mardi au samedi</span></p>
+  <table class="eq-h">
+   <thead><tr><th></th><th>Midi</th><th>Soir</th></tr></thead>
+   <tbody id="eq-h-corps">
+   <tr><th>lundi</th><td class="ferme">fermé</td><td class="ferme">fermé</td></tr>
+   <tr><th>mardi</th><td class="ferme">—</td><td>18 h 30 – 21 h</td></tr>
+   <tr><th>mercredi</th><td>11 h 30 – 14 h 30</td><td>18 h 30 – 21 h</td></tr>
+   <tr><th>jeudi</th><td>11 h 30 – 14 h 30</td><td>18 h 30 – 21 h 30</td></tr>
+   <tr><th>vendredi</th><td>11 h 30 – 15 h</td><td>18 h 30 – 21 h 30</td></tr>
+   <tr><th>samedi</th><td>11 h 30 – 15 h</td><td>18 h 30 – 21 h 30</td></tr>
+   <tr><th>dimanche</th><td class="ferme">fermé</td><td class="ferme">fermé</td></tr>
+   </tbody>
+  </table>
+  <div class="eq-coord">
+   <p><svg><use href="#i-lieu"/></svg><span>Rue du Collège 3, 5000 Namur · à deux pas de l'église Saint-Loup</span></p>
+   <p><svg><use href="#i-tel"/></svg><a href="tel:+32493557727">0493 55 77 27</a></p>
+   <p><svg><use href="#i-mail"/></svg><a href="mailto:equilibriobe@gmail.com">equilibriobe@gmail.com</a></p>
+  </div>
+ </div>
+ <div class="eq-plan">
+  <button type="button" class="plan-ouvrir" data-plan="https://www.google.com/maps?q=50.4636499,4.8637092&amp;hl=fr&amp;z=17&amp;output=embed"><span class="pin" aria-hidden="true"><svg viewBox="0 0 44 56"><path d="M22 54S4 34.5 4 21a18 18 0 0 1 36 0c0 13.5-18 33-18 33z" fill="#c8175d" stroke="#fff" stroke-width="3"/><circle cx="22" cy="21" r="7" fill="#fff"/></svg></span><span class="plan-btn">Afficher le plan interactif</span><small>Plan © Google Maps</small></button>
+  <a class="btn ind itin" href="https://www.google.com/maps/dir/?api=1&destination=50.4636499,4.8637092" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>
+ </div>
+</div></section>
+</main>
+
+<div class="tissage" aria-hidden="true"></div>
+<footer class="eq-pied"><div class="env"><b>Equilibrio</b>Cuisine latino-belge · Restaurant et traiteur · Rue du Collège 3, 5000 Namur · <a href="tel:+32493557727" style="white-space:nowrap">0493 55 77 27</a>
+ <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
+ <p class="pied-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
+<div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
+<script src="eq.js?v=0512f" defer></script>
+<script>
+window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
+ source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[
+ {n:'Steph P.',img:'img/avis/steph-p.webp',s:5,d:'il y a 5 mois',t:'Un accueil chaleureux, une cuisine d\'ailleurs aux mille saveurs parfaitement maîtrisées, un conseil sans failles en cas de doute existentiel sur un choix (mmh, ces paniers de plantain en entrée !), ou comment faire un magnifique voyage culinaire sans quitter Namur (jusqu\'au thé glacé maison et au dessert, à se damner) ! […] Muchísimas gracias! 🙏'},
+ {n:'Nathalie L.',img:'img/avis/nathalie-l.webp',s:5,d:'il y a 2 mois',t:'Manger chez Hirwin est toujours une merveilleuse expérience ! Sa cuisine nous fait voyager en Amérique du Sud. Il nous accueille avec gentillesse, comme des amis. Si vous ne connaissez pas encore ce resto, foncez, vous ne le regretterez pas ! Et goûter le pisco sour en apéro, c\'est une tuerie !'},
+ {n:'Fridgeirr G.',img:'img/avis/fridgeirr-g.webp',s:5,d:'il y a 2 mois',t:'Nous avons passé un excellent moment chez Equilibrio ce midi. Les plats sont aussi beaux que délicieux, préparés avec des ingrédients frais et parfaitement assaisonnés. Le service est particulièrement agréable et attentionné. […] C\'est l\'adresse idéale pour se faire plaisir tout en mangeant sainement et équilibré. Les assiettes sont généreuses et l\'accueil donne envie de revenir.'},
+ {n:'stéphanie c.',img:'img/avis/stephanie-c.webp',s:5,d:'il y a un mois',t:'C\'est à chaque fois un plaisir d\'y aller. La cuisine est gourmande, colorée, le mariage de produits locaux et de saveurs equatorienne est juste sublime. Le personnel et le chef sont toujours souriants, disponibles et aux petits soins.'},
+ {n:'Caroline B.',img:'img/avis/caroline-b.webp',s:5,d:'il y a 3 mois',t:'Super expérience ! […] Le concept de tapas à partager est plaisant. Le personnel est adorable, très souriant, avec le sens de l’humour, accueillant et chaleureux. La nourriture était super bonne, la recette des Bruschetta : incroyable ! C’est l’occasion de découvrir de nouvelles saveurs 😍. […] L’ambiance est sympa, la musique latine était très sympa à écouter. […]'}]};
+</script>
+<script src="_kit/v2.js" defer></script>
+</body></html>
