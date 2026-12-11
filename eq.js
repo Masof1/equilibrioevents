@@ -95,6 +95,13 @@ function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img
 function textes(){
  $$('[data-r]').forEach(function(e){var k=e.getAttribute('data-r');if(!e.hasAttribute('data-defaut'))e.setAttribute('data-defaut',e.textContent);var v=R[k];e.textContent=(v!=null&&String(v).trim())?v:e.getAttribute('data-defaut')});
  $$('.cdm-note').forEach(function(li){var i=li.getAttribute('data-note'),t=R['carte_n'+i+'_titre'],x=R['carte_n'+i+'_texte'];li.hidden=(t!=null&&x!=null&&!String(t).trim()&&!String(x).trim())});
+ /* 11/12 : « Deux plats, deux voyages » (trajet « Chine > Pérou », piment, alt de la photo) et bons cadeaux */
+ $$('[data-trajet]').forEach(function(p){if(!p.hasAttribute('data-defaut'))p.setAttribute('data-defaut',p.innerHTML);var v=String(R[p.getAttribute('data-trajet')]||'').trim();
+  if(!v){p.innerHTML=p.getAttribute('data-defaut');return}var e=v.split(/\s*(?:>|→|,)\s*/).filter(Boolean).slice(0,5);p.innerHTML='<span class="voy-vh">Le trajet : </span>';
+  e.forEach(function(x,i){if(i){var k=document.createElement('i');k.setAttribute('aria-hidden','true');p.appendChild(k)}var s=document.createElement('span');s.textContent=x;p.appendChild(s)})});
+ $$('[data-pim]').forEach(function(s){if(!s.hasAttribute('data-defaut'))s.setAttribute('data-defaut',s.hidden?'non':'oui');var v=R[s.getAttribute('data-pim')];s.hidden=(v==='oui'||v==='non'?v:s.getAttribute('data-defaut'))!=='oui'});
+ $$('img[data-alt]').forEach(function(i){if(!i.hasAttribute('data-alt0'))i.setAttribute('data-alt0',i.alt);var v=String(R[i.getAttribute('data-alt')]||'').trim();i.alt=v||i.getAttribute('data-alt0')});
+ var of=document.getElementById('offrir');if(of)of.hidden=R.bons_actif==='non';$$('a[href="bons-cadeaux/"]').forEach(function(a){if(!a.closest('#offrir'))a.hidden=R.bons_actif==='non'});
 }
 function slots(d){var em=d.emplacements||{};$$('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(!i.hasAttribute('data-orig')){i.setAttribute('data-orig',i.getAttribute('src'));i.setAttribute('data-orig-set',i.getAttribute('srcset')||'')}
  if(em[k]){if(!i.dataset.repli){i.dataset.repli=1;i.addEventListener('error',function(){if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}i.setAttribute('srcset',img(em[k],1400)+' 1400w');i.src=img(em[k],1400)}else if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}

@@ -774,6 +774,22 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 <style id="soeur-0412">.bloc .chiffre[data-n]::before{content:attr(data-n)}</style>
 <style id="qcm-0412">/* 2A : jeu en bas de page, version courte au téléphone (titre + 3 cadeaux + bouton) ; phrase et cartes gardées sur ordinateur et dans le jeu */@media (max-width:640px){.eq-jeu.toujours .eq-jeu-cartes{display:none}.eq-jeu.toujours{padding:28px 0 30px}.eq-jeu.toujours .eq-jeu-txt>p:not(.caps){display:none}.eq-jeu.toujours .eq-jeu-lots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 16px}.eq-jeu.toujours .eq-jeu-lots li{padding:8px 9px;font-size:13px;line-height:1.25}.eq-jeu.toujours .eq-jeu-lots small{font-size:10px;letter-spacing:.08em}}.eq-pied .reseaux{flex-wrap:wrap}</style>
 <style id="ceviche-tiradito-css">/* « Ceviche ou tiradito », texte d'Hirwin (05/12) */.voy-chef{position:relative;margin:40px auto 0;max-width:820px;padding:30px 34px 26px;border-radius:var(--r);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.voy-chef-k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--jaune-c);margin-bottom:12px}.voy-chef blockquote p{font:400 clamp(21px,2.1vw,26px)/1.4 "Instrument Serif",Georgia,serif;color:#fff;text-wrap:pretty}.voy-chef figcaption{margin-top:16px;font-size:14px;font-weight:700;color:rgba(255,255,255,.72)}.voy-chef figcaption::before{content:"";display:inline-block;width:22px;height:2px;background:var(--jaune-c);vertical-align:4px;margin-right:10px}@media (max-width:640px){.voy-chef{margin-top:28px;padding:26px 20px 20px}.voy-chef blockquote p{font-size:19.5px;line-height:1.42}}</style>
+<style id="offrir-1112">/* 11/12 : bons cadeaux sur l'accueil */
+.eq-offrir{background:var(--sable);overflow:hidden}
+.eq-offrir .env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.eq-offrir .titre{margin:0}.eq-offrir .titre h2 em{color:var(--magenta)}
+.of-prix{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px;padding:0;list-style:none}
+.of-prix li{font:700 15px/1 Unbounded,system-ui,sans-serif;background:var(--papier);border:1px solid var(--trait);border-radius:999px;padding:12px 16px;color:var(--indigo)}
+.of-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}.of-actions p{font-size:15px;color:var(--doux);margin:0}
+.of-eventail{position:relative;aspect-ratio:1.25;max-width:620px;justify-self:center;width:100%}
+.of-eventail img{position:absolute;width:74%;height:auto;aspect-ratio:1200/698;object-fit:cover;border-radius:16px;box-shadow:0 30px 60px -30px rgba(28,26,55,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.of-eventail img:nth-child(1){left:0;top:4%;transform:rotate(-7deg)}
+.of-eventail img:nth-child(2){left:13%;top:30%;transform:rotate(3deg);z-index:2}
+.of-eventail img:nth-child(3){right:0;top:55%;transform:rotate(-2deg);z-index:3}
+@media (hover:hover){.of-eventail:hover img:nth-child(1){transform:rotate(-10deg) translate(-8px,-6px)}.of-eventail:hover img:nth-child(3){transform:rotate(1deg) translate(8px,6px)}}
+@media (max-width:860px){.eq-offrir .env{grid-template-columns:1fr;gap:30px}.of-eventail{max-width:440px}}
+@media (prefers-reduced-motion:reduce){.of-eventail img{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -799,7 +815,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 <p class="eq-annonce" id="eq-annonce" role="status" hidden><span></span></p>
 <header class="eq-tete"><div class="env">
  <a class="eq-marque a-logo" href="#" aria-label="Equilibrio, retour en haut"><img class="logo" src="img/logo-equilibrio.png" alt="Equilibrio" width="150" height="46"><b>Equilibrio</b></a>
- <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#carte">En photos</a><a href="#origines">Nos produits</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
+ <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#carte">En photos</a><a href="#origines">Nos produits</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="bons-cadeaux/">Bons cadeaux</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
 </div></header>
 
 <main>
@@ -871,30 +887,30 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 </section>
 
 <section class="eq-sec voy" id="voyages" aria-labelledby="voy-titre"><div class="env">
- <div class="titre"><p class="kick caps">Deux plats, deux voyages</p><h2 class="ub" id="voy-titre">L'Asie, passée par <em>l'Amérique du Sud</em></h2><p>Le chef aime raconter ces deux plats. Ils sont nés de migrations&nbsp;: des Chinois, puis des Japonais, arrivés de l'autre côté du Pacifique avec leur cuisine. Ils sont à la carte&nbsp;: venez goûter l'histoire.</p></div>
+ <div class="titre"><p class="kick caps">Deux plats, deux voyages</p><h2 class="ub" id="voy-titre">L'Asie, passée par <em>l'Amérique du Sud</em></h2><p data-r="voy_intro">Le chef aime raconter ces deux plats. Ils sont nés de migrations&nbsp;: des Chinois, puis des Japonais, arrivés de l'autre côté du Pacifique avec leur cuisine. Ils sont à la carte&nbsp;: venez goûter l'histoire.</p></div>
  <div class="voy-grille">
   <article class="voy-carte chifa">
-   <div class="voy-img"><img data-slot="voyage-chaulafan" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le chaulafán" src="img/v3/chaulafan-700.webp" srcset="img/v3/chaulafan-700.webp 700w, img/v3/chaulafan.webp 1257w" sizes="(max-width:860px) 100vw, 50vw" alt="Chaulafán : riz sauté aux scampis, petits pois, poivron et coriandre" width="1257" height="805" loading="lazy"><span class="voy-an" aria-hidden="true">1849</span></div>
+   <div class="voy-img"><img data-slot="voyage-chaulafan" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le chaulafán" src="img/v3/chaulafan-700.webp" srcset="img/v3/chaulafan-700.webp 700w, img/v3/chaulafan.webp 1257w" sizes="(max-width:860px) 100vw, 50vw" data-alt="voy1_nom" alt="Chaulafán : riz sauté aux scampis, petits pois, poivron et coriandre" width="1257" height="805" loading="lazy"><span class="voy-an" aria-hidden="true" data-r="voy1_an">1849</span></div>
    <div class="voy-txt">
-    <p class="trajet"><span class="voy-vh">Le trajet : </span><span>Chine</span><i aria-hidden="true"></i><span>Pérou</span><i aria-hidden="true"></i><span>Équateur</span></p>
-    <div class="voy-tete"><h3>Chaulafán</h3><span class="voy-prix">19&nbsp;€</span></div>
-    <p class="voy-sous">la cuisine chifa</p>
-    <p class="hist">Entre 1849 et 1874, près de 100&nbsp;000 travailleurs chinois traversent le Pacifique jusqu'au Pérou. Leur cuisine garde un nom cantonais, la chifa, et gagne l'Équateur. Là-bas, le riz sauté prend un nom à lui&nbsp;: le chaulafán.</p>
-    <p class="voy-ici"><b>Chez Equilibrio</b> Riz et quinoa sautés, œuf brouillé, légumes de saison, sauces maison. Végé, scampis, poulet ou mixte.</p>
+    <p class="trajet" data-trajet="voy1_trajet"><span class="voy-vh">Le trajet : </span><span>Chine</span><i aria-hidden="true"></i><span>Pérou</span><i aria-hidden="true"></i><span>Équateur</span></p>
+    <div class="voy-tete"><h3 data-r="voy1_nom">Chaulafán</h3><span class="voy-prix" data-r="voy1_prix">19&nbsp;€</span></div>
+    <p class="voy-sous" data-r="voy1_sous">la cuisine chifa</p>
+    <p class="hist" data-r="voy1_hist">Entre 1849 et 1874, près de 100&nbsp;000 travailleurs chinois traversent le Pacifique jusqu'au Pérou. Leur cuisine garde un nom cantonais, la chifa, et gagne l'Équateur. Là-bas, le riz sauté prend un nom à lui&nbsp;: le chaulafán.</p>
+    <p class="voy-ici"><b>Chez Equilibrio</b> <span data-r="voy1_ici">Riz et quinoa sautés, œuf brouillé, légumes de saison, sauces maison. Végé, scampis, poulet ou mixte.</span><span class="pim" data-pim="voy1_releve" hidden>Relevé</span></p>
    </div>
   </article>
   <article class="voy-carte nikkei">
-   <div class="voy-img"><img data-slot="voyage-tiradito" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le tiradito nikkei" src="img/v3/tiradito-700.webp" srcset="img/v3/tiradito-700.webp 700w, img/v3/tiradito.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" alt="Tiradito nikkei : poisson tranché fin, leche de tigre, oignon rouge et betterave" width="1100" height="1467" loading="lazy"><span class="voy-an" aria-hidden="true">1899</span></div>
+   <div class="voy-img"><img data-slot="voyage-tiradito" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le tiradito nikkei" src="img/v3/tiradito-700.webp" srcset="img/v3/tiradito-700.webp 700w, img/v3/tiradito.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" data-alt="voy2_nom" alt="Tiradito nikkei : poisson tranché fin, leche de tigre, oignon rouge et betterave" width="1100" height="1467" loading="lazy"><span class="voy-an" aria-hidden="true" data-r="voy2_an">1899</span></div>
    <div class="voy-txt">
-    <p class="trajet"><span class="voy-vh">Le trajet : </span><span>Japon</span><i aria-hidden="true"></i><span>Pérou</span></p>
-    <div class="voy-tete"><h3>Tiradito nikkei</h3><span class="voy-prix">20&nbsp;€</span></div>
-    <p class="voy-sous">la cuisine nikkei</p>
-    <p class="hist">Le 3 avril 1899, le Sakura Maru débarque 790 Japonais au port de Callao, au Pérou. Leurs descendants, les Nikkei, y apportent le geste du sashimi&nbsp;: dans le tiradito, le poisson n'est plus coupé en dés comme le ceviche, il est tranché fin.</p>
-    <p class="voy-ici"><b>Chez Equilibrio</b> Poisson du jour tranché façon sashimi, nappé de leche de tigre nikkei, une pointe acidulée et pimentée.<span class="pim">Relevé</span></p>
+    <p class="trajet" data-trajet="voy2_trajet"><span class="voy-vh">Le trajet : </span><span>Japon</span><i aria-hidden="true"></i><span>Pérou</span></p>
+    <div class="voy-tete"><h3 data-r="voy2_nom">Tiradito nikkei</h3><span class="voy-prix" data-r="voy2_prix">20&nbsp;€</span></div>
+    <p class="voy-sous" data-r="voy2_sous">la cuisine nikkei</p>
+    <p class="hist" data-r="voy2_hist">Le 3 avril 1899, le Sakura Maru débarque 790 Japonais au port de Callao, au Pérou. Leurs descendants, les Nikkei, y apportent le geste du sashimi&nbsp;: dans le tiradito, le poisson n'est plus coupé en dés comme le ceviche, il est tranché fin.</p>
+    <p class="voy-ici"><b>Chez Equilibrio</b> <span data-r="voy2_ici">Poisson du jour tranché façon sashimi, nappé de leche de tigre nikkei, une pointe acidulée et pimentée.</span><span class="pim" data-pim="voy2_releve">Relevé</span></p>
    </div>
   </article>
  </div>
- <figure class="voy-chef" id="ceviche-tiradito"><p class="voy-chef-k">Ceviche ou tiradito&nbsp;?</p><blockquote><p>Le ceviche et le tiradito sont deux expressions de la cuisine péruvienne et brésilienne. Le ceviche, c'est la tradition du Pérou, avec son poisson mariné dans le citron vert, tandis que le tiradito témoigne de la rencontre entre le Pérou, le Brésil et le Japon&nbsp;: une cuisine fusion nikkei. On y retrouve la précision de la découpe japonaise façon sashimi, associée aux sauces et aux ingrédients emblématiques du Pérou. Deux plats autour du poisson cru, mais deux expériences complètement différentes.</p></blockquote><figcaption>Hirwin, le chef</figcaption></figure>
+ <figure class="voy-chef" id="ceviche-tiradito"><p class="voy-chef-k" data-r="voy_chef_titre">Ceviche ou tiradito&nbsp;?</p><blockquote><p data-r="voy_chef_texte">Le ceviche et le tiradito sont deux expressions de la cuisine péruvienne et brésilienne. Le ceviche, c'est la tradition du Pérou, avec son poisson mariné dans le citron vert, tandis que le tiradito témoigne de la rencontre entre le Pérou, le Brésil et le Japon&nbsp;: une cuisine fusion nikkei. On y retrouve la précision de la découpe japonaise façon sashimi, associée aux sauces et aux ingrédients emblématiques du Pérou. Deux plats autour du poisson cru, mais deux expériences complètement différentes.</p></blockquote><figcaption>Hirwin, le chef</figcaption></figure>
  <div class="voy-pied"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver pour les goûter</a><p><b>Demandez au chef</b>&nbsp;: il raconte la suite à table.</p></div>
 </div></section>
 
@@ -946,6 +962,18 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 </div></section>
 
 <div class="tissage fin" aria-hidden="true"></div>
+<section class="eq-sec eq-offrir" id="offrir" aria-labelledby="offrir-titre"><div class="env">
+ <div>
+  <div class="titre"><p class="kick caps">Bons cadeaux</p><h2 class="ub" id="offrir-titre">Offrez un voyage <em>à table</em></h2><p>Un anniversaire, un merci, une fête&nbsp;: offrez un bon Equilibrio, avec votre petit mot dessus. Valable midi et soir, sur toute la carte.</p></div>
+  <ul class="of-prix" aria-label="Montants"><li>25&nbsp;€</li><li>50&nbsp;€</li><li>75&nbsp;€</li><li>100&nbsp;€</li></ul>
+  <div class="of-actions"><a class="btn mag" href="bons-cadeaux/">Offrir un bon cadeau</a><p>Paiement par virement, bon envoyé par e-mail.</p></div>
+ </div>
+ <a class="of-eventail" href="bons-cadeaux/" aria-label="Voir les bons cadeaux">
+  <img data-slot="bon-1" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 1" src="img/bons/bon-1.jpg" alt="" width="1200" height="698" loading="lazy">
+  <img data-slot="bon-2" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 2" src="img/bons/bon-2.jpg" alt="" width="1200" height="698" loading="lazy">
+  <img data-slot="bon-3" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 3" src="img/bons/bon-3.jpg" alt="" width="1200" height="698" loading="lazy">
+ </a>
+</div></section>
 <section class="eq-sec eq-lieu" id="lieu"><div class="env">
  <div class="titre"><p class="kick caps">Le lieu et l'équipe</p><h2 class="ub">Namur, <em>une ville incroyable</em></h2><p>Dans ces rues piétonnes, de la rue du Collège à la place de Québec, le restaurant Equilibrio vous accueille avec une simplicité charmante au sein d'une maison chargée d'histoires. Vous vous sentirez chez vous et, grâce à un personnel attentionné, vous serez à l'aise pour vivre une expérience gastronomique différente, mettant en avant une cuisine authentique.</p><p>En salle, en cuisine et derrière le bar, une équipe que les clients décrivent comme souriante, drôle et aux petits soins vous attend.</p></div>
  <div class="lieu-grille">
@@ -1017,9 +1045,9 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 <div class="tissage" aria-hidden="true"></div>
 <footer class="eq-pied"><div class="env"><b>Equilibrio</b>Cuisine latino-belge · Restaurant et traiteur · Rue du Collège 3, 5000 Namur · <a href="tel:+32493557727" style="white-space:nowrap">0493 55 77 27</a>
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
- <p class="pied-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
+ <p class="pied-legal"><a href="bons-cadeaux/">Bons cadeaux</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
 <div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
-<script src="eq.js?v=0512f" defer></script>
+<script src="eq.js?v=1112a" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[

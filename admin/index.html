@@ -245,6 +245,47 @@ body{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.cl-sk{animation:none}}
 </style>
 <style id="suivi-css">/* Suivi des réservations (05/12/2026) */.sv-chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.sv-c{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:12px 14px}.sv-c b{display:block;font:800 26px/1.1 Manrope,system-ui,sans-serif;color:var(--indigo);font-variant-numeric:tabular-nums}.sv-c span{font-size:13px;color:var(--doux);font-weight:600}.sv-c em{display:inline-block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:rgba(28,26,55,.07);color:var(--doux)}.sv-c em.haut{background:#dff3e6;color:#0e5a35}.sv-c em.bas{background:#fde8ee;color:#8a0b3c}.sv-graphe{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}.sv-graphe p{font-size:13px;color:var(--doux);font-weight:700;margin-bottom:10px}.sv-barres{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:132px}.sv-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}.sv-b i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:var(--sable);min-height:3px}.sv-b.ce i{background:var(--magenta)}.sv-b b{font-size:12.5px;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}.sv-b span{font-size:12px;color:var(--doux);font-weight:600;white-space:nowrap}.sv-h{font:800 15px/1.3 Manrope,system-ui,sans-serif;color:var(--indigo);margin:4px 0 8px}.fiche.sv-cl .l1 b{overflow-wrap:anywhere;min-width:0}</style>
+<style id="v1112-css">/* Mail au client, bons cadeaux, deux plats (11/12/2026) */
+.fiche.refusee{opacity:1}.fiche.refusee>.l1,.fiche.refusee>.qui,.fiche.refusee>.mot,.fiche.refusee>.petit{opacity:.55}
+.mst{display:grid;gap:8px;margin-top:4px;padding-top:10px;border-top:1px dashed var(--trait)}
+.mst-l{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--doux)}
+.mst-i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(28,26,55,.08);color:var(--doux);margin-top:-1px}
+.mst.ok .mst-l{color:#0e5a35}.mst.ok .mst-i{background:var(--vert);color:#fff}
+.mst.ko .mst-l{color:#8a0b3c}.mst.ko .mst-i{background:#8a0b3c;color:#fff}
+.mst-al{background:#fde8ee;color:#8a0b3c;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.4}
+.mst-al a{color:#8a0b3c;font-weight:800;white-space:nowrap}
+.mst-conf{background:var(--creme);border-radius:12px;padding:12px;display:grid;gap:10px;font-size:14.5px;line-height:1.4}
+.mst-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+a.btn-s{text-decoration:none}
+.fiche.bn{gap:8px}
+.fiche.bn .l1{align-items:flex-start}
+.fiche.bn .l1 b{font:700 22px/1.1 Unbounded,system-ui,sans-serif}
+.fiche.bn .l1 b small{display:block;margin:5px 0 0;font:800 12.5px/1 Manrope,system-ui,sans-serif;letter-spacing:.08em;color:var(--doux)}
+.fiche.bn .pour{font-size:15.5px}.fiche.bn .pour b{font-weight:800}
+.fiche.bn.s-annul{opacity:.6}
+.pastille.p-paye{background:var(--jaune);color:var(--indigo)}.pastille.p-env{background:#dff3e6;color:#0e5a35}.pastille.p-annul{background:#fde8ee;color:#8a0b3c}
+.bn-aide{font-size:13.5px;color:var(--doux);line-height:1.4}
+.rib{background:var(--indigo);color:#fff;border-radius:16px;padding:14px 16px;display:grid;gap:10px;margin-top:4px}
+.rib small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px}
+.rib b{display:block;font:700 15.5px/1.3 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rib b.iban{font-size:17px;letter-spacing:.05em;color:var(--jaune)}
+.rib b.sans{color:#ffb3cb;font-size:14.5px}
+.rib-t{font-size:12.5px;font-weight:800;color:var(--doux);margin:14px 0 0}
+.bn-vide{border:2px dashed var(--trait);border-radius:20px;padding:30px 18px;text-align:center;color:var(--doux);font-size:15px;margin-bottom:14px;display:grid;gap:8px;justify-items:center}
+.bn-vide svg{width:40px;height:40px;color:var(--magenta)}.bn-vide b{font:700 17px/1.2 Unbounded,system-ui,sans-serif;color:var(--indigo)}
+#t-bn-txt,#t-vo-txt{display:block}
+.vf{margin-bottom:10px}.vf label.ch{margin-bottom:2px}
+.vf-bas{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
+.vf-pill{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:rgba(28,26,55,.07);color:var(--doux);white-space:nowrap}
+.vf-pill.mod{background:#dff3e6;color:#0e5a35}
+.vf-bas .lien-mini{padding:0;min-height:44px;font-size:13.5px;text-align:right}
+.vo-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vf textarea::placeholder,.vf input::placeholder{color:#8a8498;opacity:1}
+details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-top:6px}
+.vo-pas{font-size:13.5px;color:var(--doux);line-height:1.45;margin:2px 0 14px}
+.vo-duo .vf-bas{flex-direction:column;align-items:flex-start;gap:0}.vo-duo .vf-bas .lien-mini{text-align:left;min-height:40px}
+@media (min-width:480px){.mst-act{max-width:380px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -279,10 +320,12 @@ body{overflow-wrap:anywhere}
   <p class="aide">Chaque changement est visible sur le site tout de suite. <a href="aide.html" style="color:var(--magenta-f);font-weight:800;display:inline-flex;align-items:center;min-height:44px">Mode d'emploi</a></p>
   <div class="tuiles">
    <button class="tuile large" data-ouvre="carte" type="button"><svg><use href="#i-carte"/></svg><div><b>La carte du moment</b><span style="display:block;color:#3b3550">La carte en photo et les petites explications</span></div></button>
+   <button class="tuile" data-ouvre="voyages" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M7.2 18.5h4.3a3.5 3.5 0 0 0 0-7h-1.8a3.5 3.5 0 0 1 0-7h7.1" stroke-dasharray="0.1 3.6"/></svg><b>Deux plats</b><span id="t-vo-txt">Leur histoire, leur trajet</span></button>
    <button class="tuile" data-ouvre="photos" type="button"><svg><use href="#i-photo"/></svg><b>Photos</b><span>Section par section</span></button>
    <button class="tuile" data-ouvre="horaires" type="button"><svg><use href="#i-horloge"/></svg><b>Horaires</b><span>Midi et soir</span></button>
    <button class="tuile" data-ouvre="conges" type="button" id="t-conges"><svg><use href="#i-soleil"/></svg><b>Congés</b><span id="t-conges-txt">Fermer le resto et les réservations</span></button>
    <button class="tuile" data-ouvre="resas" type="button"><svg><use href="#i-table"/></svg><b>Réservations<span class="badge" id="t-resas-n" hidden></span></b><span id="t-resas-txt">Accepter, refuser, votre suivi</span></button>
+   <button class="tuile" data-ouvre="bons" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5V10a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg><b>Bons cadeaux<span class="badge" id="t-bn-n" hidden></span></b><span id="t-bn-txt">Virements, bons à envoyer</span></button>
    <button class="tuile" data-ouvre="logo" type="button"><svg><use href="#i-logo"/></svg><b>Logo</b><span>En haut du site</span></button>
    <button class="tuile" data-ouvre="liens" type="button"><svg><use href="#i-lien"/></svg><b>Liens et annonce</b><span>Réseaux, vidéos, message</span></button>
    <button class="tuile large jeu" data-ouvre="jeu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><div><b>Le jeu</b><span style="display:block;color:#3b3550">Vérifier un code, cadeaux, équipe</span></div></button>
@@ -428,6 +471,35 @@ body{overflow-wrap:anywhere}
   <p class="note-s" style="margin:10px 0 0">Un fichier qui s'ouvre dans Excel ou Google Sheets. Il suit le filtre et la recherche.</p>
  </section>
 
+ <!-- Bons cadeaux (11/12/2026) -->
+ <section class="panneau" id="p-bons">
+  <h1>Bons cadeaux</h1>
+  <p class="aide">Un client demande un bon sur le site, puis fait un virement. Vous suivez ici chaque demande&nbsp;: virement reçu, puis bon envoyé.</p>
+  <div class="carte"><div class="reglage"><div><b>Vendre des bons sur le site</b><span id="b-actif-txt"></span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Vendre des bons cadeaux sur le site" id="b-actif"></button></div></div>
+  <h2 class="sous">Les demandes</h2>
+  <div class="cl-chiffres" id="b-chiffres" aria-live="polite"></div>
+  <div class="cl-filtres" id="b-filtres" role="group" aria-label="Filtrer les demandes" hidden><button type="button" class="cl-f" data-bf="traiter" aria-pressed="true">À traiter</button><button type="button" class="cl-f" data-bf="tous" aria-pressed="false">Toutes</button></div>
+  <div id="b-liste" aria-live="polite"></div>
+  <h2 class="sous">Votre compte pour les virements</h2>
+  <div class="carte">
+   <label class="ch">Numéro de compte (IBAN)<input id="b-iban" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="BE00 0000 0000 0000"></label>
+   <label class="ch">Au nom de<small>Vide&nbsp;: «&nbsp;Cocina Y Pasion By Equilibrio SRL&nbsp;»</small><input id="b-tit" maxlength="70" autocomplete="off" placeholder="Cocina Y Pasion By Equilibrio SRL"></label>
+   <p class="rib-t">Ce que le client voit après sa demande</p>
+   <div class="rib" id="b-rib" aria-live="polite"></div>
+   <p class="note-s" style="margin:12px 0 14px">Le client le voit après sa demande pour faire le virement. Il recopie la référence du bon dans la communication, ce qui vous permet de retrouver son paiement.</p>
+   <button class="btn mag" type="button" id="b-compte-ok">Enregistrer le compte</button>
+  </div>
+  <p class="bn-aide">Les 3 images des bons sur le site se changent dans Photos, section «&nbsp;Bons cadeaux&nbsp;».<br><button type="button" class="lien-mini" data-ouvre-sec="Bons cadeaux">Changer les images des bons ›</button></p>
+ </section>
+
+ <!-- Deux plats, deux voyages (11/12/2026) -->
+ <section class="panneau" id="p-voyages">
+  <h1>Deux plats, deux voyages</h1>
+  <p class="aide">Cette partie du site raconte deux plats et leur histoire. Un champ vide garde le texte d'origine du site&nbsp;: c'est le texte gris. Écrivez dedans pour le remplacer.</p>
+  <div id="vo-corps"><div class="squelette"></div><div class="squelette" style="margin-top:10px"></div></div>
+  <button class="btn mag collant" type="button" id="vo-ok">Enregistrer</button>
+ </section>
+
  <!-- Liens -->
  <section class="panneau" id="p-liens">
   <h1>Liens et annonce</h1>
@@ -483,7 +555,7 @@ function entrer(){var b=$('#entrer'),v=$('#pin').value.replace(/\D/g,'');if(v.le
 $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')entrer()});
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
-function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
+function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();if(!BN&&!BNC)chargerBons().catch(function(){});else badgeBons();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
  var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'Fermer le resto et les réservations'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
 
@@ -502,6 +574,8 @@ function rendre(id){if(!D)return;var r=D.reglages;
  if(id==='resas')rendreResas();
  if(id==='jeu')rendreJeu();
  if(id==='clients')rendreClients();
+ if(id==='bons')rendreBons();
+ if(id==='voyages')rendreVoyages();
  comptes($('#p-'+id));
 }
 /* Réservations : à venir par jour, remplissage des tables, confirmer / refuser */
@@ -519,7 +593,7 @@ function fiche(x){var tel=String(x.tel).replace(/[^\d+]/g,''),c=classe(x.statut)
  +'<div class="qui">'+esc(x.prenom+' '+x.nom)+' · <a href="tel:'+esc(tel)+'">'+esc(x.tel)+'</a></div>'
  +(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
  +(x.statut==='à confirmer'?'<div class="act"><button type="button" class="oui" data-st="confirmée">Confirmer</button><button type="button" class="non" data-st="refusée">Refuser</button></div><div class="petit">Le client reçoit un mail dès que vous touchez.</div>'
-  :x.statut==='confirmée'?'<button type="button" class="lien-annul" data-st="annulée">Le client a annulé</button>':'')
+  :'')+mailBloc(x)+(x.statut==='confirmée'?'<button type="button" class="lien-annul" data-st="annulée">Le client a annulé</button>':'')
  +(x.avis?'<div class="petit">Mail d\'avis envoyé le '+esc(x.avis.slice(8,10)+'/'+x.avis.slice(5,7))+'</div>':'')+'</div>'}
 function jauge(nom,l){var pris=l.filter(vivante).reduce(function(s,x){return s+tablesDe(x)},0),T=nbTables(),libres=Math.max(0,T-pris),pc=Math.min(100,Math.round(pris/T*100));
  return '<div class="jauge'+(libres===0?' pleine':'')+'"><span>'+nom+'</span><b>'+libres+' <small>tables libres sur '+T+'</small></b><i><em style="width:'+pc+'%"></em></i></div>'}
@@ -530,7 +604,7 @@ function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="sq
   var nv=l.filter(vivante).length,e=ecart(k,auj);return '<section class="r-jour"><h2><small>'+(e<=1?esc(nomJour(k))+' · ':'')+nv+' réservation'+(nv>1?'s':'')+'</small>'+titreJour(k,auj)+'</h2><div class="jauges">'+jauge('Midi',mi)+jauge('Soir',so)+'</div>'+l.map(fiche).join('')+'</section>'}).join('');
  if(!h)h='<div class="vide">Aucune réservation à venir pour l\'instant.<br>Les nouvelles demandes s\'afficheront ici.</div>';
  var passees=RS.resas.filter(function(x){return x.jour<auj}).slice(-10).reverse();
- if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+'</div>'}).join('');
+ if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+mailBloc(x,true)+'</div>'}).join('');
  z.innerHTML=h}
 function chargerResas(){return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;RS=d;badgeResas();return d})}
 function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, votre suivi'}
@@ -540,7 +614,8 @@ $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data
  if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
  f.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
  appel({op:'statut',ligne:n,statut:st,recue:x.recue}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);dessinerResas();return}
-  x.statut=st;dessinerResas();badgeResas();toast(st==='confirmée'?(d.mail?'Confirmée. '+x.prenom+' a reçu un mail.':'Confirmée.'):st==='refusée'?(d.mail?'Refusée. Un mail est parti chez '+x.prenom+'.':'Refusée.'):'Annulée : la table est libérée.')})});
+  x.statut=st;x.mail=(st==='confirmée'||st==='refusée')?{quand:nowStr(),res:d.mail?'parti':'erreur',type:st==='confirmée'?'confirmation':'refus'}:null;dessinerResas();badgeResas();
+  if((st==='confirmée'||st==='refusée')&&!d.mail)toast((st==='confirmée'?'Confirmée':'Refusée')+', mais le mail n\'est pas parti. Touchez « Renvoyer le mail » sous la demande.',true);else toast(st==='confirmée'?'Confirmée. '+x.prenom+' a reçu un mail.':st==='refusée'?'Refusée. Un mail est parti chez '+x.prenom+'.':'Annulée : la table est libérée.')})});
 $('#r-avis').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{avis_auto:on?'oui':'non'},on?'Mail merci du lendemain activé (réservations et jeu).':'Mail merci du lendemain arrêté (réservations et jeu).').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#j-toujours').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtToujours(on);enregistrer(null,{jeu_toujours:on?'oui':'non'},on?'Le jeu est en ligne toute l\'année.':'Le jeu revient aux congés seulement.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#r-voir').onclick=function(){var a=$('#r-apercu'),v=!a.classList.contains('vis');a.classList.toggle('vis',v);this.textContent=v?'Cacher le mail':'Voir le mail'};
@@ -558,11 +633,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-basc
 /* Enregistrer des réglages */
 function enregistrer(b,obj,msg){occupe(b,true);return appel({op:'enregistrer',reglages:obj}).then(function(d){occupe(b,false);if(d.ok){var v=d.valeurs||obj;for(var k in obj)D.reglages[k]=(k in v)?v[k]:obj[k];etatTuiles();toast(msg||'Enregistré. Le site est à jour.');return true}toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.champ)montrerChamp(d.champ);if(d.code)deconnexion();return false})}
 /* Règles de saisie (banc du 03/12) : mêmes limites que le serveur, refus poli avant l'envoi */
-var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3'};
+var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3',bons_iban:'#b-iban',bons_titulaire:'#b-tit',voy_intro:'#v-voy_intro',voy_chef_titre:'#v-voy_chef_titre',voy_chef_texte:'#v-voy_chef_texte'};
+for(var p_=1;p_<=2;p_++)['nom','prix','sous','trajet','an','hist','ici'].forEach(function(c){CHAMP_DE['voy'+p_+'_'+c]='#v-voy'+p_+'_'+c});
 for(var i_=1;i_<=4;i_++){CHAMP_DE['carte_n'+i_+'_titre']='#n'+i_+'-t';CHAMP_DE['carte_n'+i_+'_texte']='#n'+i_+'-x'}
-function montrerChamp(k){var e=CHAMP_DE[k]&&$(CHAMP_DE[k]);if(!e||!e.offsetParent)return;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'})}
+function montrerChamp(k){var e=CHAMP_DE[k]&&$(CHAMP_DE[k]);if(e){var dt=e.closest('details');if(dt)dt.open=true}if(!e||!e.offsetParent)return;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'})}
 function motLong(v){var l=String(v).split(/[\s\-\u2010-\u2014\/]+/);for(var i=0;i<l.length;i++)if(!/^https?:\/\//i.test(l[i])&&Array.from(l[i]).length>MOT_MAX)return l[i];return ''}
-function nomChamp(el){var l=el.closest('label'),t='';if(!l)return 'Ce texte';for(var n=l.firstChild;n;n=n.nextSibling){if(n.nodeType===3)t+=n.textContent;else if(/^(SMALL|INPUT|TEXTAREA|SELECT|SPAN)$/.test(n.tagName))break;else t+=n.textContent}return t.replace(/[\s\u00a0]*\?\s*$/,'').trim()||'Ce texte'}
+function nomChamp(el){if(el.dataset&&el.dataset.nom)return el.dataset.nom;var l=el.closest('label'),t='';if(!l)return 'Ce texte';for(var n=l.firstChild;n;n=n.nextSibling){if(n.nodeType===3)t+=n.textContent;else if(/^(SMALL|INPUT|TEXTAREA|SELECT|SPAN)$/.test(n.tagName))break;else t+=n.textContent}return t.replace(/[\s\u00a0]*\?\s*$/,'').trim()||'Ce texte'}
 function textesOk(z){var l=$$(z+' input[data-max],'+z+' textarea');for(var i=0;i<l.length;i++){var el=l[i],m=motLong(el.value),n=el.value.trim().length,mx=+el.dataset.max||0;
  if(mx&&n>mx){var dt0=el.closest('details');if(dt0)dt0.open=true;el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'smooth'});
   toast(nomChamp(el)+' : '+mx+' signes au plus (il y en a '+n+'). Raccourcissez un peu, rien n\'est perdu.',true);return false}
@@ -821,6 +897,142 @@ $('#cl-csv').addEventListener('click',function(){var l=filtresCl();if(!l.length)
  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  a.href=u;a.download='equilibrio-clients-'+(CLF==='oui'?'nouvelles-':'')+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
  toast(l.length+' adresse'+(l.length>1?'s':'')+' téléchargée'+(l.length>1?'s':'')+'.')});
+
+/* ===== 11/12/2026 : mail au client (état + « Renvoyer le mail »), bons cadeaux, deux plats ===== */
+var RM={conf:{},env:{},err:{}};
+function p2(n){return ('0'+n).slice(-2)}
+function nowStr(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function quandMail(q){var m=String(q||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);if(!m)return '';return (+m[3])+'/'+(+m[2])+(m[4]?' à '+(+m[4])+' h '+m[5]:'')}
+function emailOk(s){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s||''))}
+function telLien(t){t=String(t||'');return t?'<a href="tel:'+esc(t.replace(/[^\d+]/g,''))+'">'+esc(t)+'</a>':''}
+function mailBloc(x,passee){var st=x.statut;if(st!=='confirmée'&&st!=='refusée')return '';var m=x.mail;if(passee&&!m)return '';
+ var n=x.n,k=m?(m.res==='parti'?'ok':'ko'):'',oui=st==='confirmée',genre=m&&m.type?(/^refus/.test(m.type)?'refus':'confirmation'):(oui?'confirmation':'refus'),h,tl=telLien(x.tel);
+ if(k==='ok')h='<div class="mst-l"><span class="mst-i" aria-hidden="true">✓</span><span>Mail de '+genre+' parti le '+esc(quandMail(m.quand))+'</span></div>';
+ else if(k==='ko')h='<div class="mst-l"><span class="mst-i" aria-hidden="true">!</span><span>Le mail n\'est pas parti'+(m.quand&&quandMail(m.quand)?' ('+esc(quandMail(m.quand))+')':'')+'.</span></div>';
+ else h='<div class="mst-l"><span class="mst-i" aria-hidden="true">–</span><span>Pas de trace d\'envoi</span></div>';
+ if(passee)return '<div class="mst '+k+'">'+h+'</div>';
+ if(RM.err[n])h+='<div class="mst-al" role="alert">'+esc(RM.err[n])+(tl?' Son numéro&nbsp;: '+tl+'.':'')+'</div>';
+ else if(k==='ko')h+='<div class="mst-al">Touchez «&nbsp;Renvoyer le mail&nbsp;»'+(tl?', ou appelez '+esc(x.prenom)+' au '+tl:'')+'.</div>';
+ if(!emailOk(x.email))h+='<div class="mst-al">Pas d\'adresse e-mail valable pour ce client'+(tl?' : appelez '+esc(x.prenom)+' au '+tl:'')+'.</div>';
+ else if(RM.env[n])h+='<button type="button" class="btn-s creux" disabled><span class="tourne" style="border-color:rgba(28,26,55,.2);border-top-color:var(--indigo)"></span>Envoi du mail…</button>';
+ else if(RM.conf[n])h+='<div class="mst-conf" role="group" aria-label="Confirmer le renvoi"><div>Renvoyer '+(oui?'la confirmation':'le refus')+' à <b>'+esc(x.prenom)+'</b> ('+esc(x.email)+')&nbsp;?</div><div class="mst-act"><button type="button" class="btn-s" data-renvoi-ok="1">Oui, renvoyer</button><button type="button" class="btn-s creux" data-renvoi-non="1">Non</button></div></div>';
+ else h+='<button type="button" class="btn-s creux" data-renvoi="1">Renvoyer le mail</button>';
+ return '<div class="mst '+k+'">'+h+'</div>'}
+$('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-renvoi],[data-renvoi-ok],[data-renvoi-non]');if(!b||!RS)return;
+ var f=b.closest('.fiche'),n=+f.dataset.n,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
+ if(b.hasAttribute('data-renvoi')){RM.conf[n]=1;delete RM.err[n];dessinerResas();var o=document.querySelector('#r-liste .fiche[data-n="'+n+'"] [data-renvoi-ok]');if(o)o.focus({preventScroll:true});return}
+ if(b.hasAttribute('data-renvoi-non')){delete RM.conf[n];dessinerResas();return}
+ delete RM.conf[n];RM.env[n]=1;delete RM.err[n];dessinerResas();
+ appel({op:'renvoyer',ligne:n,recue:x.recue}).then(function(d){delete RM.env[n];var y=RS.resas.filter(function(z){return z.n===n})[0]||x;
+  if(d.ok){y.mail={quand:d.quand||nowStr(),res:'parti',type:(y.statut==='refusée'?'refus':'confirmation')+' (renvoi)'};toast('Mail renvoyé à '+y.prenom+'.')}
+  else{RM.err[n]=d.erreur||'Le mail n\'est pas parti. Réessayez dans une minute.';toast(d.erreur||'Le mail n\'est pas parti.',true);if(d.code)deconnexion()}
+  dessinerResas()})});
+
+/* Bons cadeaux : demandes, statuts, compte pour les virements */
+var BN=null,BNC=false,BNF='traiter',STB={'en attente du virement':{c:'att',t:'Virement attendu'},'payé':{c:'paye',t:'Payé · à envoyer'},'bon envoyé':{c:'env',t:'Bon envoyé'},'annulé':{c:'annul',t:'Annulé'}},TIT_DEF='Cocina Y Pasion By Equilibrio SRL';
+function euro(n){return String(n)+' €'}
+function fmtIban(s){return String(s||'').replace(/[^0-9a-z]/gi,'').toUpperCase().slice(0,34).replace(/(.{4})/g,'$1 ').trim()}
+function ibanOkC(s){s=String(s).replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s))return false;var t=s.slice(4)+s.slice(0,4),r=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i),v=c>=65?String(c-55):t.charAt(i);for(var j=0;j<v.length;j++)r=(r*10+(+v.charAt(j)))%97}return r===1}
+function nbBons(st){return (BN||[]).filter(function(x){return x.statut===st}).length}
+function badgeBons(){if(!BN)return;var a=nbBons('en attente du virement'),p=nbBons('payé'),b=$('#t-bn-n');b.hidden=!a;b.textContent=a;
+ $('#t-bn-txt').textContent=a?(a>1?a+' virements à vérifier':'1 virement à vérifier'):p?(p>1?p+' bons à envoyer':'1 bon à envoyer'):'Virements, bons à envoyer'}
+function chargerBons(){BNC=true;return appel({op:'bons'}).then(function(d){BNC=false;if(!d.ok)throw d;BN=d.bons||[];badgeBons();return d}).catch(function(e){BNC=false;throw e})}
+function ficheBon(x){var s=STB[x.statut]||STB['en attente du virement'],nom=(x.prenom+' '+x.nom).trim(),tl=telLien(x.tel),st=x.statut,
+ sujet='Votre bon cadeau Equilibrio '+x.ref,corps='Bonjour '+x.prenom+',\n\nMerci pour votre virement. Voici votre bon cadeau Equilibrio de '+x.montant+' € ('+x.ref+')'+(x.pour?', pour '+x.pour:'')+'.\n\nÀ très bientôt,\nHirwin et l\'équipe Equilibrio',
+ mailto='mailto:'+esc(x.email)+'?subject='+encodeURIComponent(sujet)+'&amp;body='+encodeURIComponent(corps);
+ var h='<div class="fiche bn s-'+s.c+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(euro(x.montant))+'<small>'+esc(x.ref)+'</small></b><span class="pastille p-'+s.c+'">'+s.t+'</span></div>'
+  +'<div class="pour">'+(x.pour?'Pour <b>'+esc(x.pour)+'</b>':'<span class="petit">Sans nom de destinataire</span>')+'</div>'
+  +'<div class="qui">De '+esc(nom)+(tl?' · '+tl:'')+'</div><div class="petit">'+esc(x.email)+'</div>'
+  +(x.mot?'<div class="mot">« '+esc(x.mot)+' »</div>':'')
+  +'<div class="petit">Demandé le '+esc(quandMail(x.recue))+(x.maj&&x.maj!==x.recue?' · mis à jour le '+esc(quandMail(x.maj)):'')+'</div>';
+ if(st==='en attente du virement')h+='<div class="act"><button type="button" class="oui" data-bs="payé">Virement reçu</button><button type="button" class="non" data-bs="annulé">Annuler</button></div><div class="petit">Quand le virement arrive avec la communication '+esc(x.ref)+', touchez «&nbsp;Virement reçu&nbsp;».</div>';
+ else if(st==='payé')h+='<a class="btn-s" href="'+mailto+'">Écrire à '+esc(x.prenom)+' pour envoyer le bon</a><div class="act"><button type="button" class="oui" data-bs="bon envoyé">Bon envoyé</button><button type="button" class="non" data-bs="annulé">Annuler</button></div><div class="petit">Envoyez-lui son bon par mail, puis touchez «&nbsp;Bon envoyé&nbsp;».</div>';
+ else if(st==='bon envoyé')h+='<a class="lien-annul" href="'+mailto+'">Écrire de nouveau à '+esc(x.prenom)+'</a><button type="button" class="lien-annul" data-bs="payé">Remettre à «&nbsp;payé&nbsp;»</button>';
+ else h+='<button type="button" class="lien-annul" data-bs="en attente du virement">Remettre en attente du virement</button>';
+ return h+'</div>'}
+function dessinerBons(){var z=$('#b-liste'),fl=$('#b-filtres'),ch=$('#b-chiffres');
+ if(!BN){z.innerHTML='<div class="cl-sk"></div><div class="cl-sk"></div>';ch.innerHTML='';fl.hidden=true;return}
+ if(!BN.length){ch.innerHTML='';fl.hidden=true;z.innerHTML='<div class="bn-vide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5V10a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg><b>Aucune demande pour l\'instant</b><span>Dès qu\'un client demande un bon sur le site, il apparaît ici avec le virement à vérifier.</span></div>';return}
+ var a=BN.filter(function(x){return x.statut==='en attente du virement'}),p=nbBons('payé'),tot=a.reduce(function(s,x){return s+(+x.montant||0)},0),parts=[];
+ if(a.length)parts.push('<b>'+a.length+'</b> virement'+(a.length>1?'s':'')+' attendu'+(a.length>1?'s':'')+' ('+esc(euro(tot))+')');if(p)parts.push('<b>'+p+'</b> bon'+(p>1?'s':'')+' à envoyer');
+ ch.innerHTML=parts.join(' · ');fl.hidden=false;
+ var tr=BN.filter(function(x){return x.statut==='en attente du virement'||x.statut==='payé'}).length;
+ $$('#b-filtres .cl-f').forEach(function(b){var t=b.dataset.bf==='tous';b.textContent=(t?'Toutes':'À traiter')+' ('+(t?BN.length:tr)+')';b.setAttribute('aria-pressed',b.dataset.bf===BNF?'true':'false')});
+ var l=BNF==='tous'?BN:BN.filter(function(x){return x.statut==='en attente du virement'||x.statut==='payé'});
+ z.innerHTML=l.length?l.map(ficheBon).join(''):'<div class="vide">Rien à traiter&nbsp;: tous les bons sont envoyés.<br><button type="button" class="lien-mini" data-bf="tous">Voir toutes les demandes</button></div>'}
+function rendreBons(){remplirBons();dessinerBons();chargerBons().then(dessinerBons).catch(function(e){if(BN){dessinerBons();toast((e&&e.erreur)||'Liste pas à jour : vérifiez la connexion.',true);return}
+ $('#b-liste').innerHTML='<div class="cl-err">'+esc((e&&e.erreur)||'La liste n\'a pas pu s\'ouvrir. Vérifiez la connexion.')+'<button type="button" id="b-re">Réessayer</button></div>'})}
+function txtActif(on){$('#b-actif-txt').textContent=on?'Allumé : le site propose les bons cadeaux (25, 50, 75 ou 100 €).':'Éteint : les clients ne peuvent plus demander de bon.'}
+function ribApercu(){var iv=fmtIban($('#b-iban').value),tt=$('#b-tit').value.trim()||TIT_DEF;
+ $('#b-rib').innerHTML='<div><small>Virement à</small><b>'+esc(tt)+'</b></div><div><small>Numéro de compte (IBAN)</small>'+(iv?'<b class="iban">'+esc(iv)+'</b>':'<b class="sans">Pas encore enregistré&nbsp;: vous enverrez vos coordonnées à chaque client.</b>')+'</div><div><small>Communication</small><b>Sa référence, par exemple <span style="white-space:nowrap">BON-AB123</span></b></div>'}
+function remplirBons(){var r=D.reglages,on=r.bons_actif!=='non';$('#b-actif').setAttribute('aria-checked',on);txtActif(on);$('#b-iban').value=fmtIban(r.bons_iban);$('#b-tit').value=r.bons_titulaire||'';ribApercu();compteAuto($('#b-tit'))}
+$('#b-actif').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtActif(on);
+ enregistrer(null,{bons_actif:on?'oui':'non'},on?'Les bons cadeaux sont en vente sur le site.':'Bons cadeaux en pause : les clients ne peuvent plus en demander.').then(function(ok){if(!ok){b.setAttribute('aria-checked',!on);txtActif(!on)}})};
+$('#b-iban').addEventListener('input',function(){var el=this,pos=el.selectionStart,av=el.value.slice(0,pos).replace(/[^0-9a-z]/gi,'').length,v=fmtIban(el.value);
+ if(v!==el.value){el.value=v;var i=0,c=0;while(i<v.length&&c<av){if(v.charAt(i)!==' ')c++;i++}try{el.setSelectionRange(i,i)}catch(x){}}ribApercu()});
+$('#b-tit').addEventListener('input',ribApercu);
+$('#b-compte-ok').onclick=function(){var iv=fmtIban($('#b-iban').value),tt=$('#b-tit').value.trim();
+ if(iv&&!ibanOkC(iv)){var e=$('#b-iban');e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});toast('Ce numéro de compte (IBAN) n\'est pas valable. Vérifiez-le sur votre carte ou votre app bancaire.',true);return}
+ if(!textesOk('#p-bons'))return;
+ enregistrer(this,{bons_iban:iv.replace(/\s/g,''),bons_titulaire:tt},iv?'Compte enregistré. Le client le voit après sa demande.':'Compte retiré. Pensez à envoyer vos coordonnées à chaque client.').then(function(ok){if(ok)remplirBons()})};
+$('#p-bons').addEventListener('click',function(e){
+ var f=e.target.closest('[data-bf]');if(f){BNF=f.dataset.bf;dessinerBons();return}
+ if(e.target.id==='b-re'){rendreBons();return}
+ var b=e.target.closest('[data-bs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.bs,x=(BN||[]).filter(function(y){return y.n===n})[0];if(!x)return;
+ if(st==='annulé'&&!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Toucher pour annuler';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent='Annuler'}},3500);return}
+ fi.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
+ appel({op:'bon-statut',ligne:n,ref:x.ref,statut:st}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.code)deconnexion();dessinerBons();return}
+  x.statut=d.statut||st;x.maj=nowStr();dessinerBons();badgeBons();
+  toast(st==='payé'?'Virement noté. Envoyez maintenant son bon à '+x.prenom+'.':st==='bon envoyé'?'Bon marqué comme envoyé à '+x.prenom+'.':st==='annulé'?'Demande annulée.':'Remis en attente.')})});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ouvre-sec]');if(b){SEC=b.dataset.ouvreSec;montre('sec',true,{sec:SEC})}});
+
+/* Deux plats, deux voyages : chaque champ montre le texte actuel de la page en gris ; vide = texte d'origine */
+var PG=null,JV={voy1_releve:'',voy2_releve:''},PLATS_V=[['voyage-chaulafan'],['voyage-tiradito']];
+function lirePage(){if(PG)return Promise.resolve(PG);return fetch(new URL('../',location.href).href,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+ var doc=new DOMParser().parseFromString(h,'text/html'),o={};
+ doc.querySelectorAll('[data-r]').forEach(function(e){var k=e.getAttribute('data-r');if(/^voy/.test(k))o[k]=e.textContent.replace(/[  ]/g,' ').replace(/\s+/g,' ').trim()});
+ doc.querySelectorAll('[data-trajet]').forEach(function(e){o[e.getAttribute('data-trajet')]=Array.prototype.map.call(e.querySelectorAll('span:not(.voy-vh)'),function(s){return s.textContent.trim()}).filter(Boolean).join(' > ')});
+ doc.querySelectorAll('[data-pim]').forEach(function(e){o[e.getAttribute('data-pim')]=e.hasAttribute('hidden')?'non':'oui'});
+ PG=o;return o})}
+function champV(k,lab,tag,max,aide,nom){var v=D.reglages[k]||'',ph=(PG&&PG[k])||'',at=' id="v-'+k+'" data-v="'+k+'" maxlength="'+max+'" data-nom="'+esc(nom)+'" placeholder="'+esc(ph)+'"';
+ var ctl=tag==='textarea'?'<textarea'+at+' rows="'+(max>300?5:3)+'">'+esc(v)+'</textarea>':'<input'+at+(/_an$/.test(k)?' inputmode="numeric"':'')+' value="'+esc(v)+'">';
+ return '<div class="vf" data-vf="'+k+'"><label class="ch">'+lab+(aide?'<small>'+aide+'</small>':'')+ctl+'</label><div class="vf-bas"><span class="vf-pill"></span><button type="button" class="lien-mini" data-vo="'+k+'">Remettre le texte d\'origine</button></div></div>'}
+function majVf(k){var el=document.getElementById('v-'+k),z=document.querySelector('[data-vf="'+k+'"]');if(!el||!z)return;var v=el.value.trim(),sv=(D.reglages[k]||'').trim(),p=z.querySelector('.vf-pill');
+ p.className='vf-pill'+(v!==sv?' att':v?' mod':'');p.textContent=v!==sv?'Pas encore enregistré':v?'Votre texte':'Texte d\'origine du site';z.querySelector('[data-vo]').hidden=!v}
+function relV(k){var v=JV[k],eff=v?v==='oui':(PG&&PG[k]==='oui'),b=document.querySelector('[data-rel="'+k+'"]');if(!b)return;b.setAttribute('aria-checked',eff);
+ document.getElementById('t-'+k).textContent=v?(v==='oui'?'Affichée à côté du plat.':'Cachée.'):'Comme sur le site : '+(eff?'affichée':'cachée')+'.';document.querySelector('[data-rel-o="'+k+'"]').hidden=!v}
+function resumeV(p){var pre='voy'+p+'_',n=$('#v-'+pre+'nom'),t=document.querySelector('[data-vt="'+p+'"]'),s=document.querySelector('[data-vs="'+p+'"]');if(!n||!t)return;
+ t.textContent=n.value.trim()||(PG&&PG[pre+'nom'])||'Plat '+p;var c=['nom','prix','sous','trajet','an','hist','ici'].filter(function(c){return document.getElementById('v-'+pre+c).value.trim()}).length+(JV[pre+'releve']?1:0);
+ s.textContent=c?c+' texte'+(c>1?'s':'')+' à vous':'Texte d\'origine du site'}
+function toutV(){['voy_intro','voy_chef_titre','voy_chef_texte'].concat([1,2].reduce(function(a,p){return a.concat(['nom','prix','sous','trajet','an','hist','ici'].map(function(c){return 'voy'+p+'_'+c}))},[])).forEach(majVf);relV('voy1_releve');relV('voy2_releve');resumeV(1);resumeV(2)}
+function rendreVoyages(){var z=$('#vo-corps');z.innerHTML='<div class="squelette"></div><div class="squelette" style="margin-top:10px"></div>';
+ Promise.all([lirePage().catch(function(){return null}),lireSlots().catch(function(){return []})]).then(function(a){if(!$('#p-voyages').classList.contains('vis'))return;PG=a[0]||{};var sl=a[1],r=D.reglages,h='';JV={voy1_releve:r.voy1_releve||'',voy2_releve:r.voy2_releve||''};
+  if(!a[0])h+='<div class="cl-err" style="margin-bottom:12px">Je n\'ai pas pu lire le texte actuel du site. Un champ vide garde quand même le texte d\'origine.</div>';
+  h+='<div class="carte">'+champV('voy_intro','Introduction','textarea',320,'','Introduction')+'</div><h2 class="sous">Les deux plats</h2>';
+  [1,2].forEach(function(p){var pre='voy'+p+'_',s=sl.filter(function(x){return x.nom===PLATS_V[p-1][0]})[0],src=s?vueSlot(s):'';
+   h+='<details class="pl" data-p="'+p+'"><summary>'+(src?'<img src="'+esc(src)+'" alt="">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%23fbebc6%22/%3E%3C/svg%3E">')+'<b><span data-vt="'+p+'"></span><small data-vs="'+p+'"></small></b><i aria-hidden="true">›</i></summary><div class="corps"><div style="height:12px"></div>'
+    +champV(pre+'nom','Nom du plat','input',40,'','Plat '+p+' · nom')
+    +'<div class="vo-duo">'+champV(pre+'prix','Prix','input',12,'','Plat '+p+' · prix')+champV(pre+'an','Année','input',4,'','Plat '+p+' · année')+'</div>'
+    +champV(pre+'sous','Sous-titre','input',40,'','Plat '+p+' · sous-titre')
+    +champV(pre+'trajet','Le trajet','input',70,'Les étapes séparées par «&nbsp;&gt;&nbsp;», par exemple Chine &gt; Pérou &gt; Équateur.','Plat '+p+' · trajet')
+    +champV(pre+'hist','L\'histoire','textarea',450,'','Plat '+p+' · histoire')
+    +champV(pre+'ici','Chez Equilibrio','textarea',300,'Comment vous le servez.','Plat '+p+' · chez Equilibrio')
+    +'<div class="reglage vo-rel"><div><b>Pastille «&nbsp;Relevé&nbsp;»</b><span>Prévient que le plat est pimenté. <span id="t-'+pre+'releve" style="display:inline;margin:0"></span></span></div><button type="button" class="bascule" role="switch" aria-checked="false" aria-label="Pastille Relevé du plat '+p+'" data-rel="'+pre+'releve"></button></div><button type="button" class="lien-mini" data-rel-o="'+pre+'releve" hidden>Remettre comme sur le site</button></div></details>'});
+  h+='<h2 class="sous">La question du chef</h2><div class="carte">'+champV('voy_chef_titre','Titre','input',50,'','Question du chef · titre')+champV('voy_chef_texte','La réponse du chef','textarea',900,'','Question du chef · réponse')+'</div>'
+   +'<p class="vo-pas">Les photos des deux plats se changent dans Photos, section «&nbsp;Deux plats, deux voyages&nbsp;».<br><button type="button" class="lien-mini" data-ouvre-sec="Deux plats, deux voyages">Changer les photos ›</button></p>';
+  z.innerHTML=h;comptes(z);toutV();hauteurs(z)})}
+$('#p-voyages').addEventListener('input',function(e){var el=e.target;if(!el.dataset||!el.dataset.v)return;majVf(el.dataset.v);var m=el.dataset.v.match(/^voy(\d)_/);if(m)resumeV(+m[1])});
+$('#p-voyages').addEventListener('click',function(e){
+ var b=e.target.closest('[data-vo]');if(b){var el=document.getElementById('v-'+b.dataset.vo);el.value='';el.removeAttribute('aria-invalid');hauteur(el);compteAuto(el);majVf(b.dataset.vo);var m=b.dataset.vo.match(/^voy(\d)_/);if(m)resumeV(+m[1]);el.focus({preventScroll:true});return}
+ b=e.target.closest('[data-rel]');if(b){var k=b.dataset.rel,eff=b.getAttribute('aria-checked')==='true';JV[k]=eff?'non':'oui';relV(k);resumeV(+k.charAt(3));return}
+ b=e.target.closest('[data-rel-o]');if(b){JV[b.dataset.relO]='';relV(b.dataset.relO);resumeV(+b.dataset.relO.charAt(3))}});
+$('#vo-ok').onclick=function(){var o={},bad=null;
+ $$('#p-voyages [data-v]').forEach(function(el){o[el.dataset.v]=el.value.trim().replace(/\s+/g,' ')});
+ [1,2].forEach(function(p){var k='voy'+p+'_trajet';o[k]=o[k].split('>').map(function(s){return s.trim()}).filter(Boolean).join(' > ');o['voy'+p+'_releve']=JV['voy'+p+'_releve'];
+  if(!bad&&o['voy'+p+'_an']&&!/^\d{1,4}$/.test(o['voy'+p+'_an']))bad='voy'+p+'_an'});
+ if(bad){var e=document.getElementById('v-'+bad),dt=e.closest('details');if(dt)dt.open=true;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'});toast('Plat '+bad.charAt(3)+' · année : des chiffres seulement, par exemple 1849. Ou laissez vide.',true);return}
+ if(!textesOk('#p-voyages'))return;
+ enregistrer(this,o,'Les deux plats sont enregistrés. Le site est à jour.').then(function(ok){if(ok){$$('#p-voyages [data-v]').forEach(function(el){el.value=D.reglages[el.dataset.v]||'';compteAuto(el);if(el.tagName==='TEXTAREA')hauteur(el)});['voy1_releve','voy2_releve'].forEach(function(k){JV[k]=D.reglages[k]||''});toutV()}})};
 
 /* Démarrage */
 if(PIN||JETON){montre('connexion',false);$('#pin').value=PIN;occupe($('#entrer'),true,'Ouverture…');charger().then(function(){occupe($('#entrer'),false);montre('accueil',false);etatTuiles()}).catch(function(e){occupe($('#entrer'),false);if(e&&e.erreur)$('#pin-err').textContent=e.erreur;if(e&&e.code){PIN='';$('#pin').value='';localStorage.removeItem('eq-pin')}})}
