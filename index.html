@@ -790,6 +790,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 @media (max-width:860px){.eq-offrir .env{grid-template-columns:1fr;gap:30px}.of-eventail{max-width:440px}}
 @media (prefers-reduced-motion:reduce){.of-eventail img{transition:none}}
 </style>
+<style id="retouches-1112">[data-lien-jeu][hidden],[data-lien-jeu-menu][hidden]{display:none!important}#eq-jeu{scroll-margin-top:72px}.eq-vers-jeu{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;text-decoration:none;color:#fff;background:var(--indigo);border-radius:var(--r);padding:20px 24px 20px 28px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.16,1,.3,1)}.eq-vers-jeu::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 100% 0%,rgba(200,23,93,.55),transparent 70%);pointer-events:none}.eq-vers-jeu>*{position:relative}.eq-vers-jeu .vj-kick{grid-column:1;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--jaune)}.eq-vers-jeu b{grid-column:1;font:700 clamp(18px,1.9vw,23px)/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}.eq-vers-jeu b em{font:400 1.12em/1 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:0;color:var(--jaune)}.eq-vers-jeu svg{grid-column:2;grid-row:1/3;width:46px;height:46px;padding:11px;border-radius:50%;background:var(--magenta);color:#fff}@media (hover:hover){.eq-vers-jeu:hover{transform:translateY(-2px)}.eq-vers-jeu:hover svg{animation:vj-bas .9s ease-in-out infinite}}@keyframes vj-bas{50%{transform:translateY(4px)}}.eq-vers-jeu:active{transform:scale(.99)}.eq-vers-jeu:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}@media (max-width:640px){.eq-vers-jeu{padding:16px 16px 16px 20px;margin-top:18px}.eq-vers-jeu svg{width:40px;height:40px;padding:9px}}@media (prefers-reduced-motion:reduce){.eq-vers-jeu,.eq-vers-jeu svg{transition:none;animation:none!important}}.eq-jeu.bientot #eq-jeu-lien{background:rgba(255,255,255,.08);border:1.5px dashed rgba(246,181,20,.7);color:var(--jaune);box-shadow:none;cursor:default;pointer-events:none}.eq-jeu.bientot .eq-jeu-cartes{cursor:default}.eq-jeu.bientot .caps i{animation:vj-pouls 1.6s ease-in-out infinite}@keyframes vj-pouls{50%{opacity:.35}}.k-aide.eq-acompte{background:var(--sable);border-radius:12px;padding:10px 14px;color:var(--indigo);margin-top:10px;line-height:1.45}.k-aide.eq-acompte b{white-space:nowrap}.eq-fetes .env{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}.eq-fetes .fetes-menu{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}.eq-fetes .fetes-menu small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);font-weight:800}.eq-fetes .fetes-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.eq-fetes .fetes-visuel img{width:100%;border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(28,26,55,.5)}@media (max-width:860px){.eq-fetes .env{grid-template-columns:minmax(0,1fr);gap:24px}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -815,7 +816,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 <p class="eq-annonce" id="eq-annonce" role="status" hidden><span></span></p>
 <header class="eq-tete"><div class="env">
  <a class="eq-marque a-logo" href="#" aria-label="Equilibrio, retour en haut"><img class="logo" src="img/logo-equilibrio.png" alt="Equilibrio" width="150" height="46"><b>Equilibrio</b></a>
- <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#carte">En photos</a><a href="#origines">Nos produits</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="bons-cadeaux/">Bons cadeaux</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
+ <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#eq-jeu" data-lien-jeu hidden>Le jeu</a><a href="#carte">En photos</a><a href="#origines">Nos produits</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="bons-cadeaux/">Bons cadeaux</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
 </div></header>
 
 <main>
@@ -838,20 +839,6 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
   </div>
  </div>
 </section>
-<section class="eq-jeu" id="eq-jeu" hidden aria-labelledby="eq-jeu-titre"><div class="env">
- <div class="eq-jeu-txt">
-  <p class="caps"><i></i><span id="eq-jeu-quand">On est en congés</span></p>
-  <h2 class="ub" id="eq-jeu-titre">On est en congés&nbsp;: <em>jouez avec nous</em></h2>
-  <p>Profitez qu'on ne soit pas là&nbsp;: trouvez le plat préféré de chacun de l'équipe. On ne perd jamais, et un cadeau vous attend pour notre retour.</p>
-  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>Au 2e essai</small><span data-r="jeu_c2">−10&nbsp;% sur l'addition</span></li><li><small>Au 3e essai et +</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
-  <a class="btn mag" id="eq-jeu-lien" href="jeu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Jouer, ça prend une minute</a>
- </div>
- <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
-  <span class="c c1"><img src="img/jeu/hirwin.webp" alt="" loading="lazy"><b>Hirwini</b></span>
-  <span class="c c2"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="" loading="lazy"><b>Manioc&nbsp;?</b></span>
-  <span class="c c3"><img src="img/jeu/salle.webp" alt="" loading="lazy"><b>Deniz</b></span>
- </a>
-</div></section>
 <div class="tissage" aria-hidden="true"></div>
 
 <div class="eq-bande" aria-hidden="true"><div>
@@ -859,6 +846,19 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
  <span>Ceviche</span><span class="m">Muchín de manioc</span><span>Chifles de plantain</span><span>Tortillas du jour</span><span class="m">Pisco sour</span><span>Thé glacé maison</span><span>Bruschetta</span><span class="m">Postre del día</span><span>Tapas et plats à partager</span>
 </div></div>
 
+<template id="tpl-fetes"><!-- retouches-1112 · Menu des fêtes (30 et 31/12), à remplir quand le dépliant arrive lisible : texte, prix, heures, image img/fetes/depliant-*.webp ; puis sortir du template (avant #menu). -->
+<section class="eq-sec eq-fetes" id="fetes" aria-labelledby="fetes-titre"><div class="env">
+ <div class="fetes-txt">
+  <p class="kick caps">Les fêtes chez Equilibrio</p>
+  <h2 class="ub" id="fetes-titre">Le 30 et le 31 décembre, <em>on fête avec vous</em></h2>
+  <p class="fetes-lead"><!-- phrase d'accroche du dépliant --></p>
+  <ul class="fetes-menu"><!-- <li><small>Entrée</small><span>…</span></li> × N --></ul>
+  <p class="fetes-prix"><!-- prix par personne, heures --></p>
+  <div class="fetes-actions"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver le 30 ou le 31</a><a class="btn creux" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler le 0493 55 77 27</a></div>
+ </div>
+ <figure class="fetes-visuel"><img src="img/fetes/depliant-1.webp" alt="Le menu des fêtes d'Equilibrio" loading="lazy"></figure>
+</div></section>
+</template>
 <section class="eq-sec" id="menu"><div class="env">
  <div class="eq-cdm3">
   <div class="cdm-txt">
@@ -882,9 +882,24 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
   <div><h3>Tout le monde est à table</h3><p data-r="regime">Des options végétariennes, véganes, ainsi que des solutions pour des demandes spécifiques : la cuisine adapte votre assiette afin que vous puissiez trouver votre bonheur.</p></div>
   <a class="btn ind" href="#reserver">Le signaler en réservant</a>
  </div>
+ <a class="eq-vers-jeu" href="#eq-jeu" data-lien-jeu-menu hidden><span class="vj-kick">Après la carte, nos offres</span><b>Jouez avec l'équipe&nbsp;: <em>un cadeau vous attend</em></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </div>
 <dialog class="visio" id="eq-visio" aria-label="La carte en grand"><div class="visio-in"><div class="visio-zone" id="eq-visio-zone"><img alt="" id="eq-visio-img" src="img/v3/menu-p2-800.webp"></div><p class="visio-aide" id="eq-visio-aide">Touchez la carte pour zoomer, puis faites glisser pour lire.</p><div class="visio-bas"><button type="button" data-v="-1" aria-label="Page précédente">‹</button><span id="eq-visio-n"></span><button type="button" data-v="1" aria-label="Page suivante">›</button><button type="button" class="visio-x" data-v="x">Fermer</button></div></div></dialog>
 </section>
+<section class="eq-jeu" id="eq-jeu" hidden aria-labelledby="eq-jeu-titre"><div class="env">
+ <div class="eq-jeu-txt">
+  <p class="caps"><i></i><span id="eq-jeu-quand">On est en congés</span></p>
+  <h2 class="ub" id="eq-jeu-titre">On est en congés&nbsp;: <em>jouez avec nous</em></h2>
+  <p>Profitez qu'on ne soit pas là&nbsp;: trouvez le plat préféré de chacun de l'équipe. On ne perd jamais, et un cadeau vous attend pour notre retour.</p>
+  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>Au 2e essai</small><span data-r="jeu_c2">−10&nbsp;% sur l'addition</span></li><li><small>Au 3e essai et +</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
+  <a class="btn mag" id="eq-jeu-lien" href="jeu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Jouer, ça prend une minute</a>
+ </div>
+ <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
+  <span class="c c1"><img src="img/jeu/hirwin.webp" alt="" loading="lazy"><b>Hirwini</b></span>
+  <span class="c c2"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="" loading="lazy"><b>Manioc&nbsp;?</b></span>
+  <span class="c c3"><img src="img/jeu/salle.webp" alt="" loading="lazy"><b>Deniz</b></span>
+ </a>
+</div></section>
 
 <section class="eq-sec voy" id="voyages" aria-labelledby="voy-titre"><div class="env">
  <div class="titre"><p class="kick caps">Deux plats, deux voyages</p><h2 class="ub" id="voy-titre">L'Asie, passée par <em>l'Amérique du Sud</em></h2><p data-r="voy_intro">Le chef aime raconter ces deux plats. Ils sont nés de migrations&nbsp;: des Chinois, puis des Japonais, arrivés de l'autre côté du Pacifique avec leur cuisine. Ils sont à la carte&nbsp;: venez goûter l'histoire.</p></div>
@@ -1047,7 +1062,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
  <p class="pied-legal"><a href="bons-cadeaux/">Bons cadeaux</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
 <div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
-<script src="eq.js?v=1112a" defer></script>
+<script src="eq.js?v=1112b" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[
