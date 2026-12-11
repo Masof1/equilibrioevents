@@ -333,7 +333,7 @@ function merci(d,r){
  $('#m-titre').innerHTML='Merci '+esc(d.prenom)+'&nbsp;!';
  if(r.virement){var v=r.virement;
   $('#m-texte').innerHTML='Il ne reste qu\'un virement pour votre bon de <b>'+v.montant+'&nbsp;€</b>. Ces informations sont aussi dans votre e-mail.';
-  var dl=$('#m-vir');dl.innerHTML=ligne('Montant',v.montant+' €')+ligne('Compte (IBAN)',v.iban,v.iban.replace(/\s/g,''))+ligne('Au nom de',v.titulaire)+ligne('Communication',v.ref,v.ref);dl.hidden=false;
+  var dl=$('#m-vir');dl.innerHTML=ligne('Montant',v.montant+' €')+ligne('Compte (IBAN)',v.iban,v.iban.replace(/\s/g,''))+(v.titulaire?ligne('Au nom de',v.titulaire):'')+ligne('Communication',v.ref,v.ref);dl.hidden=false;
   $('#m-suite').textContent='Dès que le virement arrive, Hirwin vous envoie le bon par e-mail, à '+d.email+'.';
  }else{
   $('#m-texte').innerHTML='Votre demande de bon de <b>'+r.montant+'&nbsp;€</b> est arrivée chez Equilibrio (référence <b>'+esc(r.ref)+'</b>).';

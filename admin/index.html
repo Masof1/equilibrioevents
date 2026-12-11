@@ -483,7 +483,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
   <h2 class="sous">Votre compte pour les virements</h2>
   <div class="carte">
    <label class="ch">Numéro de compte (IBAN)<input id="b-iban" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="BE00 0000 0000 0000"></label>
-   <label class="ch">Au nom de<small>Vide&nbsp;: «&nbsp;Cocina Y Pasion By Equilibrio SRL&nbsp;»</small><input id="b-tit" maxlength="70" autocomplete="off" placeholder="Cocina Y Pasion By Equilibrio SRL"></label>
+   <label class="ch">Au nom de<small>Vide&nbsp;: aucun nom affiché au client</small><input id="b-tit" maxlength="70" autocomplete="off" placeholder="Le nom inscrit sur le compte"></label>
    <p class="rib-t">Ce que le client voit après sa demande</p>
    <div class="rib" id="b-rib" aria-live="polite"></div>
    <p class="note-s" style="margin:12px 0 14px">Le client le voit après sa demande pour faire le virement. Il recopie la référence du bon dans la communication, ce qui vous permet de retrouver son paiement.</p>
@@ -590,7 +590,7 @@ function heureH(h){var p=String(h).split(':');return (+p[0])+' h'+(p[1]&&p[1]!==
 function classe(st){return {'confirmée':'confirmee','refusée':'refusee','annulée':'annulee'}[st]||''}
 function fiche(x){var tel=String(x.tel).replace(/[^\d+]/g,''),c=classe(x.statut);
  return '<div class="fiche '+c+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+x.couverts+' pers.</small></b><span class="pastille '+c+'">'+esc(x.statut)+'</span></div>'
- +'<div class="qui">'+esc(x.prenom+' '+x.nom)+' · <a href="tel:'+esc(tel)+'">'+esc(x.tel)+'</a></div>'
+ +'<div class="qui">'+esc(x.prenom+' '+x.nom)+(tel?' · <a href="tel:'+esc(tel)+'">'+esc(x.tel)+'</a>':(x.email?' · <a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':''))+'</div>'
  +(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
  +(x.statut==='à confirmer'?'<div class="act"><button type="button" class="oui" data-st="confirmée">Confirmer</button><button type="button" class="non" data-st="refusée">Refuser</button></div><div class="petit">Le client reçoit un mail dès que vous touchez.</div>'
   :'')+mailBloc(x)+(x.statut==='confirmée'?'<button type="button" class="lien-annul" data-st="annulée">Le client a annulé</button>':'')
@@ -929,7 +929,7 @@ $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data
   dessinerResas()})});
 
 /* Bons cadeaux : demandes, statuts, compte pour les virements */
-var BN=null,BNC=false,BNF='traiter',STB={'en attente du virement':{c:'att',t:'Virement attendu'},'payé':{c:'paye',t:'Payé · à envoyer'},'bon envoyé':{c:'env',t:'Bon envoyé'},'annulé':{c:'annul',t:'Annulé'}},TIT_DEF='Cocina Y Pasion By Equilibrio SRL';
+var BN=null,BNC=false,BNF='traiter',STB={'en attente du virement':{c:'att',t:'Virement attendu'},'payé':{c:'paye',t:'Payé · à envoyer'},'bon envoyé':{c:'env',t:'Bon envoyé'},'annulé':{c:'annul',t:'Annulé'}},TIT_DEF='';/* soir-1112 : aucun titulaire par défaut */
 function euro(n){return String(n)+' €'}
 function fmtIban(s){return String(s||'').replace(/[^0-9a-z]/gi,'').toUpperCase().slice(0,34).replace(/(.{4})/g,'$1 ').trim()}
 function ibanOkC(s){s=String(s).replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s))return false;var t=s.slice(4)+s.slice(0,4),r=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i),v=c>=65?String(c-55):t.charAt(i);for(var j=0;j<v.length;j++)r=(r*10+(+v.charAt(j)))%97}return r===1}
@@ -964,7 +964,7 @@ function rendreBons(){remplirBons();dessinerBons();chargerBons().then(dessinerBo
  $('#b-liste').innerHTML='<div class="cl-err">'+esc((e&&e.erreur)||'La liste n\'a pas pu s\'ouvrir. Vérifiez la connexion.')+'<button type="button" id="b-re">Réessayer</button></div>'})}
 function txtActif(on){$('#b-actif-txt').textContent=on?'Allumé : le site propose les bons cadeaux (25, 50, 75 ou 100 €).':'Éteint : les clients ne peuvent plus demander de bon.'}
 function ribApercu(){var iv=fmtIban($('#b-iban').value),tt=$('#b-tit').value.trim()||TIT_DEF;
- $('#b-rib').innerHTML='<div><small>Virement à</small><b>'+esc(tt)+'</b></div><div><small>Numéro de compte (IBAN)</small>'+(iv?'<b class="iban">'+esc(iv)+'</b>':'<b class="sans">Pas encore enregistré&nbsp;: vous enverrez vos coordonnées à chaque client.</b>')+'</div><div><small>Communication</small><b>Sa référence, par exemple <span style="white-space:nowrap">BON-AB123</span></b></div>'}
+ $('#b-rib').innerHTML=(tt?'<div><small>Virement à</small><b>'+esc(tt)+'</b></div>':'')+'<div><small>Numéro de compte (IBAN)</small>'+(iv?'<b class="iban">'+esc(iv)+'</b>':'<b class="sans">Pas encore enregistré&nbsp;: vous enverrez vos coordonnées à chaque client.</b>')+'</div><div><small>Communication</small><b>Sa référence, par exemple <span style="white-space:nowrap">BON-AB123</span></b></div>'}
 function remplirBons(){var r=D.reglages,on=r.bons_actif!=='non';$('#b-actif').setAttribute('aria-checked',on);txtActif(on);$('#b-iban').value=fmtIban(r.bons_iban);$('#b-tit').value=r.bons_titulaire||'';ribApercu();compteAuto($('#b-tit'))}
 $('#b-actif').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtActif(on);
  enregistrer(null,{bons_actif:on?'oui':'non'},on?'Les bons cadeaux sont en vente sur le site.':'Bons cadeaux en pause : les clients ne peuvent plus en demander.').then(function(ok){if(!ok){b.setAttribute('aria-checked',!on);txtActif(!on)}})};
