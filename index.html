@@ -51,6 +51,10 @@ img{display:block;max-width:100%}
 .eq-liens{display:flex;align-items:center;gap:24px}
 .eq-liens a{text-decoration:none;font-size:15px;font-weight:600;color:var(--doux);transition:color .2s}
 .eq-liens a:hover{color:var(--indigo)}
+/* audit-1112 : barre du haut sur une ligne */
+.eq-liens{gap:20px}.eq-liens a{white-space:nowrap}
+@media (min-width:1061px) and (max-width:1279px){.eq-liens{gap:14px}.eq-liens a{font-size:14px}.eq-liens a[href^="tel:"]{display:none}}
+.eq-liens:has(a[data-lien-jeu]:not([hidden])) a[href^="tel:"]{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:16.5px;padding:13px 24px;border-radius:999px;min-height:54px;border:0;cursor:pointer;transition:background .2s,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .btn svg{width:19px;height:19px;flex:none}
 .btn:active{transform:scale(.97)}
@@ -1081,7 +1085,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
  <p class="pied-legal"><a href="bons-cadeaux/">Bons cadeaux</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
 <div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
-<script src="eq.js?v=1112g-jm-tf" defer></script>
+<script src="eq.js?v=1112g-jm-tf-au" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[

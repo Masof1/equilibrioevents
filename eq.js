@@ -15,7 +15,7 @@ function cle(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+
 function jour0(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
 function lit(k){var m=String(k||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
 function dateLongue(d){return JL[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]}
-function dateCourte(d){return d.getDate()+' '+MO[d.getMonth()]}
+function dateCourte(d){return (d.getDate()===1?'1er':d.getDate())+' '+MO[d.getMonth()]}
 function hh(m){var h=Math.floor(m/60),n=m%60;return h+' h'+(n?' '+('0'+n).slice(-2):'')}
 function plages(s){return String(s||'').split(/[\/,;]/).map(function(x){var m=x.match(/(\d{1,2})[:h.](\d{2})?\s*[-–]\s*(\d{1,2})[:h.]?(\d{2})?/);return m?[(+m[1])*60+(+m[2]||0),(+m[3])*60+(+m[4]||0)]:null}).filter(Boolean)}
 var R=DEF.reglages,CONGES=null;
