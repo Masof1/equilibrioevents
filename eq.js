@@ -60,10 +60,10 @@ function liens(){
 }
 
 /* ---------- Jeu de l'équipe : pendant les congés, ou toute l'année si Hirwin l'allume ; toujours juste sous la carte (retouches-1112, visio du 11/12) ;
-   annoncé « dès le 26 décembre » jusqu'au 25/12 (bouton inactif) ; aperçus ?conge=demo et ?jeu=demo ---------- */
+   actif tout de suite (le « dès le 26 décembre » est retiré le 11/12 ~16 h : le « à partir du 26 » d'Hirwin parlait du menu des fêtes) ; aperçus ?conge=demo et ?jeu=demo ---------- */
 var DEMO_CG=/[?&]conge=demo\b/.test(location.search),DEMO_JT=/[?&]jeu=demo\b/.test(location.search),JEU_DES=new Date(2026,11,26);
 function jeu(){
- var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj,avant=tj&&!DEMO_JT&&auj<JEU_DES;
+ var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj,avant=false;
  z.hidden=!on;$$('[data-lien-jeu],[data-lien-jeu-menu]').forEach(function(a){a.hidden=!on});
  document.body.classList.toggle('en-conges',cg);z.classList.toggle('toujours',tj);z.classList.toggle('bientot',avant);if(!on)return;
  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)'),lien=$('#eq-jeu-lien'),txtLien=lien&&[].filter.call(lien.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})[0];
@@ -119,8 +119,12 @@ function appliquer(d){
  R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
  var a=lit(R.conges_debut),b=lit(R.conges_fin);CONGES=a&&b&&b>=a?{a:a,b:b}:null;
  if(DEMO_CG){var t0=jour0(new Date());CONGES={a:t0,b:new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+13)}}
- horaires();statut();bandeau();liens();textes();slots(d);carte(d);photos(d);logo(d);jeu();if(window.EQ_RESA)window.EQ_RESA.maj();
+ horaires();statut();bandeau();liens();textes();slots(d);carte(d);photos(d);logo(d);jeu();fetes();if(window.EQ_RESA)window.EQ_RESA.maj();
 }
+
+/* ---------- Menu des fêtes (traiteur, dépliant du 11/12) : visible jusqu'au 28/12, dernier jour de commande ; aperçu ?fetes=fin ---------- */
+var FETES_FIN=new Date(2026,11,28);
+function fetes(){var f=$('#fetes');if(!f)return;var fini=/[?&]fetes=fin\b/.test(location.search)||jour0(new Date())>FETES_FIN;f.hidden=fini;$$('[data-lien-fetes]').forEach(function(a){a.hidden=fini})}
 
 /* ---------- Réservation ---------- */
 function resa(el){
