@@ -59,12 +59,14 @@ function liens(){
  $$('[data-social]').forEach(function(a){a.href=ig||fb;var l=a.querySelector('[data-social-nom]');if(l)l.textContent=ig?'Instagram':'Facebook'});
 }
 
-/* ---------- Jeu de l'équipe : pendant les congés, ou toute l'année si Hirwin l'allume ; toujours juste sous la carte (retouches-1112, visio du 11/12) ;
+/* ---------- Jeu de l'équipe : pendant les congés, ou toute l'année si Hirwin l'allume. Place (Mathys, 11/12 ~16 h 05) : congés déclarés = juste sous la carte (#menu),
+   avec le lien « Le jeu » de la barre et le bloc de liaison ; les autres jours = tout en bas (après #infos), lien et liaison cachés, comme avant ;
    actif tout de suite (le « dès le 26 décembre » est retiré le 11/12 ~16 h : le « à partir du 26 » d'Hirwin parlait du menu des fêtes) ; aperçus ?conge=demo et ?jeu=demo ---------- */
 var DEMO_CG=/[?&]conge=demo\b/.test(location.search),DEMO_JT=/[?&]jeu=demo\b/.test(location.search),JEU_DES=new Date(2026,11,26);
 function jeu(){
  var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj,avant=false;
- z.hidden=!on;$$('[data-lien-jeu],[data-lien-jeu-menu]').forEach(function(a){a.hidden=!on});
+ z.hidden=!on;$$('[data-lien-jeu],[data-lien-jeu-menu]').forEach(function(a){a.hidden=!cg});
+ var ou=cg?$('#menu'):$('#infos');if(on&&ou&&ou.nextElementSibling!==z)ou.parentNode.insertBefore(z,ou.nextSibling);
  document.body.classList.toggle('en-conges',cg);z.classList.toggle('toujours',tj);z.classList.toggle('bientot',avant);if(!on)return;
  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)'),lien=$('#eq-jeu-lien'),txtLien=lien&&[].filter.call(lien.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})[0];
  if(!lien.dataset.txt&&txtLien)lien.dataset.txt=txtLien.textContent;
