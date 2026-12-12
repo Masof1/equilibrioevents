@@ -28,7 +28,7 @@ function horaires(){
  tb.innerHTML=ordre.map(function(j){var m=plages(R['midi_'+j]),s=plages(R['soir_'+j]);
   function c(p,t){return p.length?'<td>'+p.map(function(x){return hh(x[0])+' – '+hh(x[1])}).join('<br>')+'</td>':'<td class="ferme">'+t+'</td>'}
   var ferme=!m.length&&!s.length;
-  return '<tr'+(j===auj?' class="auj"':'')+'><th>'+JL[j]+'</th>'+c(m,ferme?'fermé':'—')+c(s,ferme?'fermé':'—')+'</tr>'}).join('');
+  return '<tr'+(j===auj?' class="auj"':'')+'><th>'+JL[j]+'</th>'+c(m,'fermé')+c(s,'fermé')+'</tr>'}).join('');
  var fermes=ordre.filter(function(j){return !services(j).length}).map(function(j){return JL[j]});
  var fj=fermes.length?'Fermé le '+fermes.join(' et le '):'Ouvert tous les jours';
  $$('[data-fermes]').forEach(function(e){e.textContent=fj});

@@ -361,6 +361,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 .orig::after{content:"→";transition:transform .2s}
 .orig:hover::after{transform:translateX(3px)}
 .plat.boisson .img{background:#1c1a37}
+/* G-0197 : à l'ordinateur, les 2 boissons remplissent la dernière rangée */ @media (min-width:1061px){.eq-menu .plat.boisson{grid-column:span 2}}
 .suivre-carte{grid-column:span 2;background:var(--indigo);color:#fff;border-radius:var(--r);padding:34px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;position:relative;overflow:hidden}
 .suivre-carte::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,23,93,.55),transparent 70%)}
 .suivre-carte .ico{width:34px;height:34px;color:var(--jaune)}
@@ -759,7 +760,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 </style>
 <style id="zigzag">
 /* Carte du moment en zigzag au bureau (demande d'Hirwin, 03/12) : carte 1 | titre + notes 1-2, puis notes 3-4 + boutons | carte 2 */
-@media (min-width:861px){
+@media (min-width:1061px){ /* G-0197 : 861 → 1061 */
  .eq-cdm3:not(:has(.cdm-pages.plus)){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p1 titre" "p1 n1" "p1 n2" "n3 p2" "n4 p2" "pied p2" "maj p2" "vide2 p2";grid-template-rows:auto auto 1fr auto auto auto auto 1fr;column-gap:64px;row-gap:14px;align-items:start}
  .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-txt,.eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-notes,.eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-pages{display:contents}
  .eq-cdm3:not(:has(.cdm-pages.plus)) .cdm-txt>.titre{grid-area:titre;margin-bottom:10px;align-self:end}
@@ -967,8 +968,8 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
   <article class="plat"><div class="img"><img <img data-slot="plats-8" data-slot-sec="La carte en photos" data-slot-nom="Asperges et maïs" src="img/v2/bol-asperges.webp" srcset="img/v2/bol-asperges-700.webp 700w, img/v2/bol-asperges.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Asperges et maïs</h3><p>En plat de terre cuite, à partager.</p></div></article>
   <article class="plat"><span class="tag j">Le dessert</span><div class="img"><img <img data-slot="plats-9" data-slot-sec="La carte en photos" data-slot-nom="Le dessert du moment" src="img/v2/creme-brulee.webp" srcset="img/v2/creme-brulee-700.webp 700w, img/v2/creme-brulee.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Crème caramélisée, carambole et boule de sorbet" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Le dessert du moment</h3><p>Crème caramélisée, carambole, sorbet.</p></div></article>
   <div class="equi"><svg class="balance" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8v46M18 56h28M12 16h40"/><circle cx="32" cy="8" r="3" fill="currentColor"/><path d="M12 16 4 34h16zM52 16l-8 18h16z"/><path d="M4 34a8 5 0 0 0 16 0M44 34a8 5 0 0 0 16 0"/></svg><div><h3>Ici et là-bas, en équilibre</h3><p>La cuisine est à la fois gourmande et colorée, alliant à merveille des produits locaux aux saveurs du monde, créant ainsi une expérience culinaire tout simplement sublime.</p></div></div>
-  <article class="plat boisson"><div class="img"><img <img data-slot="plats-10" data-slot-sec="La carte en photos" data-slot-nom="Le cocktail fumé" src="img/v2/cocktail-fume.webp" srcset="img/v2/cocktail-fume-700.webp 700w, img/v2/cocktail-fume.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
-  <article class="plat boisson"><div class="img"><img <img data-slot="plats-11" data-slot-sec="La carte en photos" data-slot-nom="Citron vert et sel" src="img/v2/margarita.webp" srcset="img/v2/margarita-700.webp 700w, img/v2/margarita.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
+  <article class="plat boisson"><div class="img"><img <img data-slot="plats-10" data-slot-sec="La carte en photos" data-slot-nom="Le cocktail fumé" src="img/v2/cocktail-fume.webp" srcset="img/v2/cocktail-fume-700.webp 700w, img/v2/cocktail-fume.webp 1100w" sizes="(max-width:640px) 50vw, 50vw" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
+  <article class="plat boisson"><div class="img"><img <img data-slot="plats-11" data-slot-sec="La carte en photos" data-slot-nom="Citron vert et sel" src="img/v2/margarita.webp" srcset="img/v2/margarita-700.webp 700w, img/v2/margarita.webp 1100w" sizes="(max-width:640px) 50vw, 50vw" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
  </div>
 </div></section>
 
@@ -1086,7 +1087,7 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
  <p class="pied-legal"><a href="bons-cadeaux/">Bons cadeaux</a> · <a href="mentions-legales.html">Mentions légales</a><span class="pied-sep"> · </span><span class="pied-l2"><a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></span></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
 <div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
-<script src="eq.js?v=1112g-jm-tf-au" defer></script>
+<script src="eq.js?v=1212-g0197" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[
