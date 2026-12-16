@@ -39,7 +39,7 @@ function statut(){
  else{var s=services(j),i;
   for(i=0;i<s.length;i++)if(h>=s[i][0]&&h<s[i][1]){t='Ouvert maintenant · jusqu\'à '+hh(s[i][1]);c='Ouvert jusqu\'à '+hh(s[i][1]);ouvert=true;break}
   if(!t)for(i=0;i<s.length;i++)if(h<s[i][0]){t=(s[i][0]<17*60?'Ouvre ce midi à ':'Ouvre ce soir à ')+hh(s[i][0]);c='Ouvre à '+hh(s[i][0]);break}
-  if(!t)for(var k=1;k<15;k++){var dd=new Date(auj);dd.setDate(dd.getDate()+k);var ss=services(dd.getDay());if(ss.length&&!enConges(dd)){t='Fermé pour le moment · rouvre '+(k===1?'demain':JL[dd.getDay()])+' à '+hh(ss[0][0]);c='Rouvre '+(k===1?'demain':JC[dd.getDay()])+' à '+hh(ss[0][0]);break}}}
+  if(!t)for(var k=1;k<15;k++){var dd=new Date(auj);dd.setDate(dd.getDate()+k);var ss=services(dd.getDay());if(ss.length&&!enConges(dd)){t='Ouvre '+(k===1?'demain':JL[dd.getDay()])+' à '+hh(ss[0][0])+' · réservez dès maintenant';c='Rouvre '+(k===1?'demain':JC[dd.getDay()])+' à '+hh(ss[0][0]);break}}}
  $$('.statut,.statut2,.b-etat').forEach(function(e){e.classList.toggle('ouvert',ouvert);var sp=e.querySelector('span'),v=e.classList.contains('b-etat')?c:t;if(sp&&v)sp.textContent=v});
 }
 function bandeau(){
