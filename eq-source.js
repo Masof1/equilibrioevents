@@ -10,6 +10,7 @@
   if(lire())return;
   var q=new URLSearchParams(location.search),o={},r='';
   ['source','medium','campaign','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o[k]=v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60)});
+  var AL={fb:'facebook',ig:'instagram',an:'audience_network',msg:'messenger'};if(o.source&&AL[o.source])o.source=AL[o.source];   // Meta {{site_source_name}}
   if(!o.source){try{r=new URL(document.referrer).hostname}catch(e){}
    if(/(^|\.)instagram\.com$/.test(r))o.source='instagram';else if(/(^|\.)(facebook\.com|fb\.me|fb\.com)$/.test(r))o.source='facebook';
    else if(/(^|\.)google\./.test(r))o.source='google';else if(/(^|\.)whatsapp\./.test(r))o.source='whatsapp';
