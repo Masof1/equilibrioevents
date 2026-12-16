@@ -393,6 +393,7 @@ var JEU={
  validite:30 /* jours, à partir du jour où l'on gagne */
 };
 </script>
+<script src="../eq-source.js?v=1612"></script>
 <script>
 (function(){
 'use strict';
@@ -810,7 +811,7 @@ function posterTicket(corps){
 function envoyerTicket(t){
  if(!INS)return;var o=INS;INS=null;try{sessionStorage.removeItem(CLE_INS)}catch(e){}
  if(o.demo||t.demo||APERCU)return;
- var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,code:t.code};
+ var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,code:t.code,src:window.eqSource&&eqSource()};
  try{localStorage.setItem(CLE_ATT,JSON.stringify(corps))}catch(e){}
  posterTicket(corps);
 }

@@ -296,6 +296,7 @@ img{display:block;max-width:100%}
 <footer class="pied"><div class="env"><b>Equilibrio</b>Cuisine latino-belge · Restaurant et traiteur · Rue du Collège 3, 5000 Namur · <a href="tel:+32493557727" style="white-space:nowrap">0493 55 77 27</a>
  <p class="leg"><a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p></div></footer>
 
+<script src="../eq-source.js?v=1612"></script>
 <script>
 (function(){
 'use strict';
@@ -317,7 +318,7 @@ function montrerErreur(t,champ){err.textContent=t;err.classList.add('vis');if(ch
 function occupe(o){envoi=o;btn.disabled=o;btn.innerHTML=o?'<span class="tourne" aria-hidden="true"></span>Envoi…':'Recevoir les coordonnées du virement'}
 f.addEventListener('submit',function(e){
  e.preventDefault();if(envoi)return;err.classList.remove('vis');
- var d={type:'bon',montant:montant(),prenom:$('#b-prenom').value.trim(),nom:$('#b-nom').value.trim(),email:$('#b-email').value.trim(),tel:$('#b-tel').value.trim(),pour:$('#b-pour').value.trim(),mot:$('#b-mot').value.trim(),site:f.site.value};
+ var d={type:'bon',montant:montant(),prenom:$('#b-prenom').value.trim(),nom:$('#b-nom').value.trim(),email:$('#b-email').value.trim(),tel:$('#b-tel').value.trim(),pour:$('#b-pour').value.trim(),mot:$('#b-mot').value.trim(),site:f.site.value,src:window.eqSource&&eqSource()};
  if(!d.montant)return montrerErreur('Choisissez un montant.');
  if(!d.prenom)return montrerErreur('Indiquez votre prénom.','prenom');
  if(!d.nom)return montrerErreur('Indiquez votre nom.','nom');

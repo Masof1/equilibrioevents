@@ -173,7 +173,7 @@ function resa(el){
  function rendu(){var sx=(el.querySelector('.k-defile')||{}).scrollLeft;el.innerHTML='<div class="k-corps">'+etapes()+corps()+'</div><aside class="k-resume" aria-live="polite">'+resume()+'</aside>';var d2=el.querySelector('.k-defile');if(d2&&sx)d2.scrollLeft=sx;anim=false}
  function envoyer(){
   if(S.f.site)return;S.envoi=true;S.err='';rendu();
-  var corps={type:'resa',jour:cle(S.date),heure:S.heure,couverts:S.n,prenom:S.f.prenom,nom:S.f.nom,tel:S.f.tel,email:S.f.email,note:S.f.note||'',site:S.f.site||''};
+  var corps={type:'resa',jour:cle(S.date),heure:S.heure,couverts:S.n,prenom:S.f.prenom,nom:S.f.nom,tel:S.f.tel,email:S.f.email,note:S.f.note||'',site:S.f.site||'',src:window.eqSource&&eqSource()};
   var ctl=window.AbortController?new AbortController():null,minu=setTimeout(function(){if(ctl)ctl.abort()},25000);
   fetch(API,{method:'POST',body:JSON.stringify(corps),signal:ctl&&ctl.signal}).then(function(r){return r.json()}).then(function(d){clearTimeout(minu);S.envoi=false;
    if(d&&d.ok){S.ok=d;S.e=2;anim=true;rendu();el.scrollIntoView({block:'nearest',behavior:reduit?'auto':'smooth'})}
