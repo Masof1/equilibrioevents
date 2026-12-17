@@ -124,6 +124,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
 .fiche .act .oui{background:var(--vert);color:#fff}
 .fiche .act .non{background:transparent;box-shadow:inset 0 0 0 2px var(--trait);color:var(--indigo)}
 .fiche .act .non.sur{background:#8a0b3c;color:#fff;box-shadow:none}
+.fiche .act .oui.sur{background:var(--magenta-f)}.fiche .act .plein{grid-column:1/-1}
+.fiche .bn-err{background:#fff0f0;border-radius:10px;padding:9px 12px;font-size:14px;color:#8a1a1a;box-shadow:inset 0 0 0 1.5px #e9b4b4}
+.fiche .env-ok{color:var(--vert);font-weight:700}
+.fiche .act button .tourne{display:inline-block;vertical-align:-3px;margin-right:8px}
 .fiche .petit{font-size:13px;color:var(--doux)}
 .fiche .lien-annul{background:none;border:0;color:var(--doux);font-weight:700;font-size:13.5px;text-decoration:underline;justify-self:start;min-height:36px;padding:0}
 .reglage{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -474,7 +478,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
  <!-- Bons cadeaux (11/12/2026) -->
  <section class="panneau" id="p-bons">
   <h1>Bons cadeaux</h1>
-  <p class="aide">Un client demande un bon sur le site, puis fait un virement. Vous suivez ici chaque demande&nbsp;: virement reçu, puis bon envoyé.</p>
+  <p class="aide">Un client demande un bon sur le site, puis fait un virement. Vous suivez ici chaque demande&nbsp;: dès que le virement est reçu, touchez le bouton vert et le bon part tout seul chez le client.</p>
   <div class="carte"><div class="reglage"><div><b>Vendre des bons sur le site</b><span id="b-actif-txt"></span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Vendre des bons cadeaux sur le site" id="b-actif"></button></div></div>
   <h2 class="sous">Les demandes</h2>
   <div class="cl-chiffres" id="b-chiffres" aria-live="polite"></div>
@@ -945,9 +949,10 @@ function ficheBon(x){var s=STB[x.statut]||STB['en attente du virement'],nom=(x.p
   +'<div class="qui">De '+esc(nom)+(tl?' · '+tl:'')+'</div><div class="petit">'+esc(x.email)+'</div>'
   +(x.mot?'<div class="mot">« '+esc(x.mot)+' »</div>':'')
   +'<div class="petit">Demandé le '+esc(quandMail(x.recue))+(x.maj&&x.maj!==x.recue?' · mis à jour le '+esc(quandMail(x.maj)):'')+'</div>';
- if(st==='en attente du virement')h+='<div class="act"><button type="button" class="oui" data-bs="payé">Virement reçu</button><button type="button" class="non" data-bs="annulé">Annuler</button></div><div class="petit">Quand le virement arrive avec la communication '+esc(x.ref)+', touchez «&nbsp;Virement reçu&nbsp;».</div>';
- else if(st==='payé')h+='<a class="btn-s" href="'+mailto+'">Écrire à '+esc(x.prenom)+' pour envoyer le bon</a><div class="act"><button type="button" class="oui" data-bs="bon envoyé">Bon envoyé</button><button type="button" class="non" data-bs="annulé">Annuler</button></div><div class="petit">Envoyez-lui son bon par mail, puis touchez «&nbsp;Bon envoyé&nbsp;».</div>';
- else if(st==='bon envoyé')h+='<a class="lien-annul" href="'+mailto+'">Écrire de nouveau à '+esc(x.prenom)+'</a><button type="button" class="lien-annul" data-bs="payé">Remettre à «&nbsp;payé&nbsp;»</button>';
+ var em=esc(x.email),err=x.erreur?'<div class="bn-err" role="alert"><b>Le bon n\'est pas parti.</b> '+esc(String(x.erreur).replace(/^[^·]*·\s*/,''))+'</div>':'';
+ if(st==='en attente du virement')h+='<div class="act"><button type="button" class="oui plein" data-bs="payé">Virement reçu · envoyer le bon</button><button type="button" class="non plein" data-bs="annulé">Annuler</button></div><div class="petit">Quand le virement arrive avec la communication '+esc(x.ref)+', touchez le bouton vert&nbsp;: le bon part tout seul à '+em+', avec une copie pour vous.</div>';
+ else if(st==='payé')h+=err+'<div class="act"><button type="button" class="oui plein" data-envoi="1"'+(x.envoi?' data-renvoi="1"':'')+'>'+(x.envoi?'Renvoyer le bon à ':'Envoyer le bon à ')+esc(x.prenom)+'</button><button type="button" class="non plein" data-bs="annulé">Annuler</button></div><div class="petit">'+(x.erreur?'':x.envoi?'Ce bon est déjà parti une fois. ':'Le virement est noté, le bon n\'est pas encore parti. ')+'Il part à '+em+' avec une copie pour vous.</div><button type="button" class="lien-annul" data-bs="bon envoyé">Déjà envoyé à la main</button>';
+ else if(st==='bon envoyé')h+='<div class="petit env-ok">'+(/à la main/.test(x.envoi||'')?'Envoyé à la main le ':'Bon envoyé le ')+esc(quandMail(x.envoi||x.maj))+(/à la main/.test(x.envoi||'')?'':' à '+em+' · copie reçue')+'</div><button type="button" class="lien-annul" data-envoi="1" data-renvoi="1">Renvoyer le bon à '+esc(x.prenom)+'</button><button type="button" class="lien-annul" data-bs="payé">Remettre à «&nbsp;payé&nbsp;»</button>';
  else h+='<button type="button" class="lien-annul" data-bs="en attente du virement">Remettre en attente du virement</button>';
  return h+'</div>'}
 function dessinerBons(){var z=$('#b-liste'),fl=$('#b-filtres'),ch=$('#b-chiffres');
@@ -978,12 +983,20 @@ $('#b-compte-ok').onclick=function(){var iv=fmtIban($('#b-iban').value),tt=$('#b
 $('#p-bons').addEventListener('click',function(e){
  var f=e.target.closest('[data-bf]');if(f){BNF=f.dataset.bf;dessinerBons();return}
  if(e.target.id==='b-re'){rendreBons();return}
- var b=e.target.closest('[data-bs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.bs,x=(BN||[]).filter(function(y){return y.n===n})[0];if(!x)return;
- if(st==='annulé'&&!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Toucher pour annuler';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent='Annuler'}},3500);return}
- fi.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
- appel({op:'bon-statut',ligne:n,ref:x.ref,statut:st}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.code)deconnexion();dessinerBons();return}
-  x.statut=d.statut||st;x.maj=nowStr();dessinerBons();badgeBons();
-  toast(st==='payé'?'Virement noté. Envoyez maintenant son bon à '+x.prenom+'.':st==='bon envoyé'?'Bon marqué comme envoyé à '+x.prenom+'.':st==='annulé'?'Demande annulée.':'Remis en attente.')})});
+ var b=e.target.closest('[data-bs],[data-envoi]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.bs,x=(BN||[]).filter(function(y){return y.n===n})[0];if(!x)return;
+var env=!!b.dataset.envoi,auto=st==='payé'&&x.statut==='en attente du virement';
+ if((st==='annulé'||env||auto)&&!b.classList.contains('sur')){b.dataset.t=b.textContent;b.classList.add('sur');b.textContent=st==='annulé'?'Toucher pour annuler':b.dataset.renvoi?'Toucher pour renvoyer le bon':'Toucher pour confirmer l\'envoi';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=b.dataset.t}},3500);return}
+ fi.querySelectorAll('button').forEach(function(y){y.disabled=true});
+ if(env||auto)b.innerHTML='<span class="tourne" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>Envoi du bon…';else b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
+ appel(env?{op:'bon-envoyer',ligne:n,ref:x.ref,renvoyer:!!b.dataset.renvoi}:{op:'bon-statut',ligne:n,ref:x.ref,statut:st}).then(function(d){
+  if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
+  if(d.statut)x.statut=d.statut;x.maj=nowStr();
+  if(!d.ok){if(d.statut==='payé')x.erreur=nowStr()+' · '+(d.erreur||'');dessinerBons();badgeBons();toast(d.erreur||'Pas enregistré, réessayez.',true);return}
+  if(d.envoi&&!d.deja){x.envoi=nowStr()+' · '+x.email;x.erreur=''}
+  else if(d.deja){x.envoi=d.envoi||x.envoi}
+  else if(st==='bon envoyé'&&!x.envoi)x.envoi=nowStr()+' · à la main';
+  dessinerBons();badgeBons();
+  toast(d.deja?'Ce bon est déjà parti à '+x.email+'. Rien n\'a été renvoyé.':d.envoi?'Bon envoyé à '+x.email+(d.copie===false?'. La copie pour vous n\'est pas partie (voir le journal des envois).':' (copie à vous).'):st==='bon envoyé'?'Noté : bon envoyé à la main à '+x.prenom+'.':st==='annulé'?'Demande annulée.':'Remis en attente.')}).catch(function(){dessinerBons();toast('Pas de réponse du serveur. Le bon est peut-être déjà parti : rouvrez Bons cadeaux avant de réessayer.',true)})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ouvre-sec]');if(b){SEC=b.dataset.ouvreSec;montre('sec',true,{sec:SEC})}});
 
 /* Deux plats, deux voyages : chaque champ montre le texte actuel de la page en gris ; vide = texte d'origine */
