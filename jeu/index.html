@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://equilibrioevents.com/og.jpg">
 <meta name="theme-color" content="#f6b514">
 <link rel="preload" href="../_kit/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_kit/polices/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_kit/polices/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin></noscript>
-<!-- Jeu « Qui aime quoi ? » (v3, 03/12/2026). L'équipe, les plats, les photos et les 3 cadeaux se règlent dans l'espace d'Hirwin
+<!-- Jeu « Qui aime quoi ? » (v3, 03/12/2026). L'équipe, les plats, les photos et les 3 cadeaux se règlent dans l'espace d'Hirwin
      (réglages jeu_equipe, jeu_plats, jeu_c1/2/3, emplacements jeu-*) ; sans réglage, les exemples de JEU plus bas.
      Aperçus : ?demo=1 (congés), ?toujours=demo (toute l'année). -->
 <style>
@@ -29,7 +29,7 @@ img{display:block;max-width:100%}
 
 /* ---------- Tête : la table jaune ---------- */
 .tete{position:relative;background:var(--jaune);overflow:hidden;isolation:isolate;padding:calc(12px + env(safe-area-inset-top)) 18px 20px}
-.tete::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 96px,rgba(130,80,0,.12) 96px 100px),radial-gradient(60% 80% at 90% 10%,rgba(255,236,170,.8),transparent 70%)}
+.tete::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 96px,rgba(130,80,0,.12) 96px 100px)}
 .barre-h{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto}
 .retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,253,247,.6);border:1px solid rgba(28,26,55,.15);font-weight:800;font-size:16px;text-decoration:none}
 .retour svg{width:18px;height:18px}
@@ -92,13 +92,13 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portrait.dessin{display:grid;place-items:center}
 .portrait.dessin svg{width:86%;height:86%}
-.portrait.d-bar{background:radial-gradient(80% 70% at 50% 30%,#2f5f9e,#1f4f8f)}
-.portrait.d-cuisine{background:radial-gradient(80% 70% at 50% 30%,#2ea06d,#1f8a5b)}
-.portrait.mono{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 30%,#d8306f,var(--indigo))}
+.portrait.d-bar{background:none}
+.portrait.d-cuisine{background:none}
+.portrait.mono{display:grid;place-items:center;background:none}
 .portrait.mono span{font:400 clamp(56px,16vw,92px)/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--jaune)}
-.portrait.mono.m1{background:radial-gradient(80% 70% at 50% 30%,#2f5f9e,var(--bleu))}
-.portrait.mono.m2{background:radial-gradient(80% 70% at 50% 30%,#2ea06d,var(--vert))}
-.portrait.mono.m3{background:radial-gradient(80% 70% at 50% 30%,#f07a45,var(--orange))}
+.portrait.mono.m1{background:none}
+.portrait.mono.m2{background:none}
+.portrait.mono.m3{background:none}
 .nom{padding:10px 6px 0;min-width:0}
 .nom b{display:block;font:700 16px/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
 .nom span{display:block;font-size:13px;color:var(--doux);font-weight:600;margin-top:2px}
@@ -287,7 +287,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr-pour{display:block;margin-top:6px;font-size:13px}
 .inscr-pour b{color:var(--indigo);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}.inscr-case input::after{transition:none}}
-/* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
+/* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
 </style>
 <link rel="stylesheet" href="../_kit/nav.css?v=1812-pages">
 </head>

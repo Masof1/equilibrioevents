@@ -56,11 +56,12 @@
 <main>
 <section data-fetes-tete class="pg-tete"><div class="env">
  <div class="pg-txt"><nav class="pg-fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../../traiteur/">Salle et traiteur</a></li><li aria-current="page">Traiteur des fêtes</li></ol></nav>
-  <h1 class="ub">Le 30 et le 31 décembre, c'est Hirwin qui cuisine</h1><p>Des tapas de fête à emporter, à composer pour toute la tablée&nbsp;: un menu classique, un menu végétarien, des options véganes.</p></div><figure class="pg-arche"><img src="../../img/v2/empanadas.webp" srcset="../../img/v2/empanadas-700.webp 700w, ../../img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 34vw, 300px" alt="Empanadas dorées, crudités et petite sauce" width="1100" height="1650" style="object-position:50% 80%" fetchpriority="high"></figure>
+  <h1 class="ub">Le 30 et le 31 décembre, c'est Hirwin qui cuisine</h1><p>Des tapas de fête à emporter, à composer pour toute la tablée&nbsp;: un menu classique, un menu végétarien, des options véganes.</p><a class="btn creux fetes-tot" href="#fetes" data-fc>Commander</a></div><figure class="pg-arche"><img src="../../img/v2/empanadas.webp" srcset="../../img/v2/empanadas-700.webp 700w, ../../img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 34vw, 300px" alt="Empanadas dorées, crudités et petite sauce" width="1100" height="1650" style="object-position:50% 80%" fetchpriority="high"></figure>
 </div></section>
 <div class="tissage" aria-hidden="true"></div>
-<section class="eq-sec eq-fetes" style="--fc-haut:68px" id="fetes" aria-labelledby="fetes-titre"><div class="env">
+<section class="eq-sec eq-fetes" style="--fc-haut:0px" id="fetes" aria-labelledby="fetes-titre"><div class="env">
  <div class="fetes-tete"><ul class="fetes-infos"><li><svg aria-hidden="true"><use href="#i-horloge"/></svg><span><b>Commandez avant le 28 décembre</b>au plus tard</span></li><li><svg aria-hidden="true"><use href="#i-boutique"/></svg><span><b>Retrait le mer. 30 ou le jeu. 31</b>entre 10&nbsp;h et 19&nbsp;h</span></li><li><svg aria-hidden="true"><use href="#i-lieu"/></svg><span><b>Rue du Collège 3</b>5000 Namur</span></li></ul></div>
+ <h2 class="voy-vh">Les formules et le menu</h2>
  <div class="fetes-formules">
   <div class="formule"><p class="f-nom">Formule Découverte</p><p class="f-prix"><b>38&nbsp;€</b>/pers.</p><p class="f-det">4 tapas au choix</p></div>
   <div class="formule or"><p class="f-nom">Formule Gourmande</p><p class="f-prix"><b>50&nbsp;€</b>/pers.</p><p class="f-det">6 tapas au choix</p></div>
@@ -92,5 +93,5 @@
 <script src="../../_kit/v2.js" defer></script>
 <script src="../../_kit/nav.js?v=1812-pages" defer></script>
 <script src="../../fetes.js?v=1812-pages" defer></script>
-<script>/* la barre du bas lance la commande en ligne dès qu'elle est prête */addEventListener('load',function(){var g=document.querySelector('.fc-go'),b=document.getElementById('fc-go'),k=document.getElementById('kb-commander');if(!k||!g||g.hidden||!b)return;k.textContent='Commander';k.href='#fetes';k.addEventListener('click',function(e){e.preventDefault();b.click()})})</script>
+<script>/* la barre du bas lance la commande en ligne dès qu'elle est prête */addEventListener('load',function(){var g=document.querySelector('.fc-go'),b=document.getElementById('fc-go'),k=document.getElementById('kb-commander');if(!k||!g||g.hidden||!b)return;k.textContent='Commander';k.href='#fetes';[k,document.querySelector('[data-fc]')].forEach(function(x){if(x)x.addEventListener('click',function(e){e.preventDefault();b.click()})})})</script>
 </body></html>

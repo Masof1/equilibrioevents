@@ -71,7 +71,7 @@ function ordre(){return A().f==='C'?[1,3,4,5]:[1,2,3,4,5]}
 function aller(n,retour){E.e=n;if(!retour)history.pushState({fc:n},'');alerte();rendre();montrer()}
 function suivante(){var m=A();if(E.e===1)return m.f==='C'?3:2;if(E.e===2)return 3;if(E.e===3)return E.jour&&E.heure?5:4;return 5}
 function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,h=(e?Z:S).getBoundingClientRect().top;
- if(h<0||h>innerHeight*.3)(e?Z:S).scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
+ if(h<70||h>innerHeight*.3)(e?Z:S).scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
 addEventListener('popstate',function(ev){var n=ev.state&&ev.state.fc||0;if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();n=0}if(envoi)return;if(n>3)nettoie();while(n>1&&!A().f)n=1;aller(n,true)});
 
 /* ---------- Rendu ---------- */
@@ -145,6 +145,7 @@ function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'
 function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
 
 /* ---------- Envoi ---------- */
+function empreinte(t){var a=5381,b=52711;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)+t.length}
 function occupe(o){envoi=o;clearTimeout(tLent);ok.disabled=o;form.setAttribute('aria-busy',o);$$('#fc-form input,#fc-form textarea,#fc-form .fc-lien,[data-retour]').forEach(function(x){x.disabled=o});
  ok.innerHTML=o?'<i class="fc-tourne" aria-hidden="true"></i>Envoi…':'Envoyer ma commande';if(o)tLent=setTimeout(function(){ok.innerHTML='<i class="fc-tourne" aria-hidden="true"></i>Encore quelques secondes…'},3500)}
 form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;alerte();
@@ -160,7 +161,8 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;al
  if(s)return alerte('La formule '+F[s].nom+' se prépare dès 2 personnes. Touchez « Modifier » pour en ajouter une.');
  if(!E.jour||!E.heure)return aller(4);
  var d={type:'commande',menus:E.menus.map(function(m){return m.f==='C'?{f:'C',q:m.q}:{f:m.f,p:m.p,t:m.t}}),jour:E.jour,heure:E.heure,prenom:v('prenom'),nom:v('nom'),email:v('email'),tel:v('tel'),note:v('note'),site:form.site.value,src:window.eqSource&&window.eqSource()};
- var sig=JSON.stringify(d);if(UID.sig!==sig)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;
+ /* même commande renvoyée (coupure, page rechargée) : même numéro d'envoi, le serveur n'en garde qu'une. Seule une empreinte est gardée, pas les données */
+ var sig=empreinte(JSON.stringify(d));try{if(!UID.id)UID=JSON.parse(sessionStorage.getItem('eq-fetes-envoi')||'{}')}catch(x){}if(UID.sig!==sig)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;try{sessionStorage.setItem('eq-fetes-envoi',JSON.stringify(UID))}catch(x){}
  if(navigator.onLine===false)return alerte('Vous n\'êtes pas connecté à internet. Votre commande reste ici : réessayez dès que le réseau revient.');
  occupe(true);var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},40000);
  fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){clearTimeout(mi);occupe(false);
@@ -173,7 +175,7 @@ function merci(d,r){
  $('#fc-merci').innerHTML='<svg class="fc-fait" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><h3 tabindex="-1">Merci '+esc(d.prenom)+', Hirwin a votre commande</h3>'
   +'<p>Il la relit et vous la confirme par e-mail à <b>'+esc(d.email)+'</b>.'+(r.accuse?' Le détail vient de vous être envoyé.':'')+'</p>'
   +'<div class="fc-recap"><p class="fc-quand"><b>'+jTxt(d.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(d.heure)+'</b></p><p class="fc-l2">Rue du Collège 3, 5000 Namur</p>'+E.menus.map(function(x){return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p><p class="fc-l2">'+noms(x).join(', ')+'</p></div>'}).join('')+'<p class="fc-total"><span>Total</span><b>'+eur(r.total||total())+'</b></p>'+(r.ref?'<p class="fc-l2">Référence '+esc(r.ref)+'</p>':'')+'</div><button type="button" class="fc-lien" id="fc-fin">Revenir au menu des fêtes</button>';
- UID={};E.e=6;history.replaceState({fc:6},'');rendre();try{sessionStorage.removeItem('eq-fetes')}catch(e){}montrer()}
+ UID={};E.e=6;history.replaceState({fc:6},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
 
 /* ---------- Ce qui flotte en bas de l'écran ----------
    Pendant la commande : la barre « 3 sur 6 · Continuer » tant que sa place n'est pas visible. Sur téléphone, au menu : le bouton « Commander » lui-même, quand il sort de l'écran.
