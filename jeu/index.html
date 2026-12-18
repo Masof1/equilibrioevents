@@ -288,9 +288,25 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr-pour{display:block;margin-top:6px;font-size:13px}
 .inscr-pour b{color:var(--indigo);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}.inscr-case input::after{transition:none}}
+/* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
 </style>
+<link rel="stylesheet" href="../_kit/nav.css?v=1812-pages">
 </head>
 <body>
+<header class="nv"><div class="nv-in">
+ <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+ <a class="nv-logo eq-marque a-logo" href="../" aria-label="Equilibrio, accueil"><img class="logo" src="../img/logo-equilibrio.png" alt="Equilibrio" width="150" height="146"></a>
+ <nav class="nv-liens" aria-label="Navigation principale"><ul><li class="gr"><a href="../carte/">La carte</a><button type="button" class="nv-plus" aria-expanded="false" aria-label="Pages de « La carte »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="nv-sous"><li><a href="../carte/">La carte du moment</a></li><li><a href="../carte/#carte">En photos</a></li><li><a href="../carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="../carte/nos-produits/">Nos produits</a></li></ul></li><li><a href="../restaurant/">Le restaurant</a></li><li class="gr"><a href="../traiteur/">Salle et traiteur</a><button type="button" class="nv-plus" aria-expanded="false" aria-label="Pages de « Salle et traiteur »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="nv-sous"><li><a href="../traiteur/#salle">La salle à l'étage</a></li><li><a href="../traiteur/#traiteur">Le traiteur chez vous</a></li><li data-lien-fetes><a href="../traiteur/fetes/">Traiteur des fêtes</a></li></ul></li><li data-lien-jeu><a href="../jeu/" aria-current="page">Le jeu</a></li><li data-lien-bons><a href="../bons-cadeaux/">Bons cadeaux</a></li><li><a href="../reserver/#infos">Horaires et accès</a></li></ul><a class="nv-tel" href="tel:+32493557727">0493 55 77 27</a><a class="nv-resa" href="../reserver/">Réserver une table</a></nav>
+ <a class="nv-jeu" href="../jeu/" data-lien-jeu aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Le jeu</a>
+</div></header>
+<dialog class="nv-p" id="nv-p" aria-label="Menu">
+ <div class="ht"><button type="button" data-nv-ferme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Fermer</button><a href="../" aria-label="Accueil"><img src="../img/logo-equilibrio.png" alt="" width="47" height="46"></a></div>
+ <div class="co">
+  <div class="tus"><a class="tu re" href="../reserver/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.7"/></svg>Réserver une table</a><a class="tu je" href="../jeu/" data-lien-jeu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg><span>Le jeu<small>Un cadeau à gagner</small></span></a><a class="tu bo" href="../bons-cadeaux/" data-lien-bons><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13.5h18M12 9v11"/><path d="M12 9c-4.5 0-6-1.6-5.4-3.4C7.200 3.700 10.600 4 12 9zM12 9c4.500 0 6-1.600 5.400-3.400C16.800 3.700 13.400 4 12 9z"/></svg><span>Bons cadeaux<small>De 25 à 100&nbsp;€</small></span></a></div>
+  <nav aria-label="Toutes les pages"><ul class="li"><li><a href="../carte/">La carte</a><ul><li><a href="../carte/#carte">En photos</a></li><li class="lg"><a href="../carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="../carte/nos-produits/">Nos produits</a></li></ul></li><li><a href="../restaurant/">Le restaurant</a></li><li><a href="../traiteur/">Salle et traiteur</a><ul><li><a href="../traiteur/#salle">La salle à l'étage</a></li><li><a href="../traiteur/#traiteur">Le traiteur chez vous</a></li><li data-lien-fetes class="lg"><a href="../traiteur/fetes/">Traiteur des fêtes</a></li></ul></li><li><a href="../reserver/#infos">Horaires et accès</a></li></ul></nav>
+  <p class="pi"><a href="tel:+32493557727">0493 55 77 27</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener">WhatsApp</a></p>
+ </div>
+</dialog>
 <header class="tete">
  <div class="barre-h">
   <a class="retour" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Le site</a>
@@ -339,7 +355,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
  <p class="regle" id="regle"></p>
  <a class="agenda" id="agenda" download="equilibrio-reouverture.ics" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v4M10 15h4"/></svg>Me rappeler la réouverture</a>
  <div class="actions">
-  <a class="gros" id="reserver" href="../#reserver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Réserver une table</span></a>
+  <a class="gros" id="reserver" href="../reserver/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Réserver une table</span></a>
   <button type="button" class="gros ind" id="partager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Défier un ami</button>
   <button type="button" class="gros creux" id="rejouer" hidden>Rejouer</button>
   <button type="button" class="rejouer-demo" id="rejouer-demo" hidden>Rejouer l'aperçu (efface ce ticket d'essai)</button>
@@ -829,4 +845,5 @@ fetch(API).then(function(r){return r.json()}).then(function(d){
 }).catch(function(){});
 })();
 </script>
+<script src="../_kit/nav.js?v=1812-pages" defer></script>
 </body></html>

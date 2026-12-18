@@ -2,10 +2,11 @@
    Serveur : Google Apps Script (compte Mathys), source cash/clients/equilibrio/serveur/Code.gs */
 (function(){
 'use strict';
+var RAC=new URL('.',document.currentScript.src).href;   /* racine du site, depuis n'importe quelle sous-page */
 var API='https://script.google.com/macros/s/AKfycbzgZawvwCCx422HWRS9OVxZZA3gacCVsxzL70LTnNrcWsO4JefFVEjhS7r1O39ecMU6/exec';
 var IG='https://www.instagram.com/equilibrionamur/',TEL='0493 55 77 27',TELI='+32493557727';
 var JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],JC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-var DEF={reglages:{midi_0:'',soir_0:'',midi_1:'',soir_1:'',midi_2:'',soir_2:'18:30-21:00',midi_3:'11:30-14:30',soir_3:'18:30-21:00',midi_4:'11:30-14:30',soir_4:'18:30-21:30',midi_5:'11:30-15:00',soir_5:'18:30-21:30',midi_6:'11:30-15:00',soir_6:'18:30-21:30',conges_debut:'',conges_fin:'',conges_message:'',annonce:'',instagram:'',facebook:'https://www.facebook.com/equilibrionamur',max_couverts:'16'},carte:[],photos:[],logo:''};
+var DEF={reglages:{jeu_toujours:'oui',midi_0:'',soir_0:'',midi_1:'',soir_1:'',midi_2:'',soir_2:'18:30-21:00',midi_3:'11:30-14:30',soir_3:'18:30-21:00',midi_4:'11:30-14:30',soir_4:'18:30-21:30',midi_5:'11:30-15:00',soir_5:'18:30-21:30',midi_6:'11:30-15:00',soir_6:'18:30-21:30',conges_debut:'',conges_fin:'',conges_message:'',annonce:'',instagram:'',facebook:'https://www.facebook.com/equilibrionamur',max_couverts:'16'},carte:[],photos:[],logo:''};
 var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -59,15 +60,13 @@ function liens(){
  $$('[data-social]').forEach(function(a){a.href=ig||fb;var l=a.querySelector('[data-social-nom]');if(l)l.textContent=ig?'Instagram':'Facebook'});
 }
 
-/* ---------- Jeu de l'équipe : pendant les congés, ou toute l'année si Hirwin l'allume. Place (Mathys, 11/12 ~16 h 05) : congés déclarés = juste sous la carte (#menu),
-   avec le lien « Le jeu » de la barre et le bloc de liaison ; les autres jours = tout en bas (après #infos), lien et liaison cachés, comme avant ;
-   actif tout de suite (le « dès le 26 décembre » est retiré le 11/12 ~16 h : le « à partir du 26 » d'Hirwin parlait du menu des fêtes) ; aperçus ?conge=demo et ?jeu=demo ---------- */
+/* ---------- Jeu de l'équipe : toute l'année si Hirwin l'allume, sinon pendant les congés. Place (18/12) : juste sous la carte, et dans le menu de chaque page ; aperçus ?conge=demo et ?jeu=demo ---------- */
 var DEMO_CG=/[?&]conge=demo\b/.test(location.search),DEMO_JT=/[?&]jeu=demo\b/.test(location.search),JEU_DES=new Date(2026,11,26);
+function lienAnnonce(cg){var an=$('#eq-annonce');if(cg&&an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href=RAC+'jeu/';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}}
 function jeu(){
- var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj,avant=false;
- z.hidden=!on;$$('[data-lien-jeu],[data-lien-jeu-menu]').forEach(function(a){a.hidden=!cg});
- var ou=cg?$('#menu'):$('#infos');if(on&&ou&&ou.nextElementSibling!==z)ou.parentNode.insertBefore(z,ou.nextSibling);
- document.body.classList.toggle('en-conges',cg);z.classList.toggle('toujours',tj);z.classList.toggle('bientot',avant);if(!on)return;
+ var z=$('#eq-jeu'),auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj,avant=false;
+ /* 18/12 : le jeu reste juste sous la carte et dans le menu de toutes les pages, congés ou pas (des clientes ne l'avaient pas trouvé) */
+ $$('[data-lien-jeu]').forEach(function(a){a.hidden=!on});document.body.classList.toggle('en-conges',cg);lienAnnonce(cg);if(!z)return;z.hidden=!on;z.classList.toggle('toujours',tj);z.classList.toggle('bientot',avant);if(!on)return;
  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)'),lien=$('#eq-jeu-lien'),txtLien=lien&&[].filter.call(lien.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})[0];
  if(!lien.dataset.txt&&txtLien)lien.dataset.txt=txtLien.textContent;
  if(cg){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);$('#eq-jeu-quand').textContent='En congés · retour le '+dateCourte(r)}
@@ -81,8 +80,7 @@ function jeu(){
   $('#eq-jeu-titre').innerHTML='Qui aime <em>quoi</em>&nbsp;? Jouez avec nous';
   if(p)p.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais : moins il vous faut d\'essais, plus le cadeau est beau. Il vous attend à votre prochaine visite, pendant 30 jours.';
  }
- var an=$('#eq-annonce');if(cg&&an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
- var u='jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');
+ var u=RAC+'jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');
  $$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){if(avant){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}else{a.href=u;a.removeAttribute('aria-disabled')}});
  if(txtLien)txtLien.textContent=avant?'Le jeu ouvre le 26 décembre':lien.dataset.txt;
 }
@@ -101,7 +99,7 @@ function photos(d){
  var z=$('#eq-photos');if(!z||!d.photos||!d.photos.length)return;
  var reel=z.querySelector('.reel');z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');$$('img',z).forEach(function(i){i.addEventListener('error',function(){var f=i.closest('figure');if(f)f.remove()})});if(reel)z.insertBefore(reel,z.firstChild);
 }
-function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=(d.logo==='1BjIy2NkAz3pVpoP5Yh8-62xMsEhXv-Jj'?'img/logo-equilibrio.png':img(d.logo,400));a.classList.add('a-logo')}else if(i){i.src='img/logo-equilibrio.png'}})}
+function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=(d.logo==='1BjIy2NkAz3pVpoP5Yh8-62xMsEhXv-Jj'?RAC+'img/logo-equilibrio.png':img(d.logo,400));a.classList.add('a-logo')}else if(i){i.src=RAC+'img/logo-equilibrio.png'}})}
 
 /* ---------- v3 : textes réglables par Hirwin (data-r), photos par section (data-slot) ---------- */
 function textes(){
@@ -113,7 +111,7 @@ function textes(){
   e.forEach(function(x,i){if(i){var k=document.createElement('i');k.setAttribute('aria-hidden','true');p.appendChild(k)}var s=document.createElement('span');s.textContent=x;p.appendChild(s)})});
  $$('[data-pim]').forEach(function(s){if(!s.hasAttribute('data-defaut'))s.setAttribute('data-defaut',s.hidden?'non':'oui');var v=R[s.getAttribute('data-pim')];s.hidden=(v==='oui'||v==='non'?v:s.getAttribute('data-defaut'))!=='oui'});
  $$('img[data-alt]').forEach(function(i){if(!i.hasAttribute('data-alt0'))i.setAttribute('data-alt0',i.alt);var v=String(R[i.getAttribute('data-alt')]||'').trim();i.alt=v||i.getAttribute('data-alt0')});
- var of=document.getElementById('offrir');if(of)of.hidden=R.bons_actif==='non';$$('a[href="bons-cadeaux/"]').forEach(function(a){if(!a.closest('#offrir'))a.hidden=R.bons_actif==='non'});
+ var of=document.getElementById('offrir');if(of)of.hidden=R.bons_actif==='non';$$('[data-lien-bons]').forEach(function(a){a.hidden=R.bons_actif==='non'});
 }
 function slots(d){var em=d.emplacements||{};$$('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(!i.hasAttribute('data-orig')){i.setAttribute('data-orig',i.getAttribute('src'));i.setAttribute('data-orig-set',i.getAttribute('srcset')||'')}
  if(em[k]){if(!i.dataset.repli){i.dataset.repli=1;i.addEventListener('error',function(){if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}i.setAttribute('srcset',img(em[k],1400)+' 1400w');i.src=img(em[k],1400)}else if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}
@@ -126,7 +124,7 @@ function appliquer(d){
 
 /* ---------- Menu des fêtes (traiteur, dépliant du 11/12) : visible jusqu'au 28/12, dernier jour de commande ; aperçu ?fetes=fin ---------- */
 var FETES_FIN=new Date(2026,11,28);
-function fetes(){var f=$('#fetes');if(!f)return;var fini=/[?&]fetes=fin\b/.test(location.search)||jour0(new Date())>FETES_FIN;f.hidden=fini;$$('[data-lien-fetes]').forEach(function(a){a.hidden=fini})}
+function fetes(){var f=$('#fetes'),fini=/[?&]fetes=fin\b/.test(location.search)||jour0(new Date())>FETES_FIN;if(f)f.hidden=fini;$$('[data-fetes-fini]').forEach(function(a){a.hidden=!fini});$$('[data-lien-fetes]').forEach(function(a){a.hidden=fini})}
 
 /* ---------- Réservation ---------- */
 function resa(el){
@@ -209,7 +207,7 @@ function visio(){
  function grand(b){var g=b.getAttribute('data-src');if(g)return g;var x=b.querySelector('img');var ss=(x.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];return ss||x.currentSrc||x.src}
  document.addEventListener('click',function(e){var b=e.target.closest('.cdm-page');var bo=e.target.closest('[data-boissons]');
   if(b){L=$$('#eq-carte-pages .cdm-page').map(function(p){return {src:grand(p),alt:p.querySelector('img').alt}});i=+b.getAttribute('data-page')||0;voir();dl.showModal();return}
-  if(bo){L=[{src:'img/v3/menu-p1-hd.webp',alt:'Apéritifs, softs et cocktails d\'Equilibrio'},{src:'img/v3/menu-p4-hd.webp',alt:'La carte des vins, digestifs et boissons chaudes'}];i=0;voir();dl.showModal()}});
+  if(bo){L=[{src:RAC+'img/v3/menu-p1-hd.webp',alt:'Apéritifs, softs et cocktails d\'Equilibrio'},{src:RAC+'img/v3/menu-p4-hd.webp',alt:'La carte des vins, digestifs et boissons chaudes'}];i=0;voir();dl.showModal()}});
  dl.addEventListener('close',function(){document.body.classList.remove('visio-ouverte')});
  dl.addEventListener('click',function(e){var v=e.target.closest('[data-v]');if(e.target===dl||(v&&v.dataset.v==='x')){dl.close();return}if(v&&!v.disabled){i=Math.max(0,Math.min(L.length-1,i+ +v.dataset.v));voir()}});
  dl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){i=Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowRight'?1:-1)));voir()}});

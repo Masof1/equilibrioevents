@@ -783,7 +783,7 @@ function dessinerPlats(){var z=$('#j-plats');$('#j-npl').textContent='· '+JE.pl
 function dessinerReacs(){var em=D.emplacements||{};
  $('#j-reacs').innerHTML=[['jeu-bravo','Quand c\'est juste',J_DEF.bravo],['jeu-rate','Quand c\'est raté','']].map(function(x){var e=em[x[0]],src=e?img(e,400):x[2];
   return '<figure class="slot" data-slot="'+x[0]+'"><div class="sv">'+(src?'<img src="'+esc(src)+'" alt="">':'<span style="position:absolute;inset:0;display:grid;place-items:center;background:var(--indigo);color:var(--jaune);font:400 34px/1 \'Instrument Serif\',Georgia,serif;font-style:italic">¡Ay!</span>')+(e?'<span class="etq">Votre photo</span>':'')+'<span class="att">Envoi…</span></div><figcaption>'+x[1]+'</figcaption><button type="button" class="btn-s" data-remplacer-r="'+x[0]+'">'+(src&&e?'Changer':'Choisir une photo')+'</button>'+(e?'<button type="button" class="btn-s creux" data-originale-r="'+x[0]+'">Remettre l\'origine</button>':'')+'</figure>'}).join('')}
-function txtToujours(on){$('#j-toujours-txt').textContent=on?'Allumé : le jeu s\'affiche en bas du site, toute l\'année.':'Éteint : le jeu ne s\'affiche que pendant vos congés.'}
+function txtToujours(on){$('#j-toujours-txt').textContent=on?'Allumé : le jeu s\'affiche sous la carte et dans le menu, toute l\'année.':'Éteint : le jeu ne s\'affiche que pendant vos congés.'}
 function rendreJeu(){var r=D.reglages;$('#j-toujours').setAttribute('aria-checked',r.jeu_toujours==='oui');txtToujours(r.jeu_toujours==='oui');
  [1,2,3].forEach(function(i){var v=r['jeu_c'+i];$('#j-c'+i).value=v==null?J_DEF.c[i-1]:v});
  if(!JE)lireJeu();dessinerEquipe();dessinerPlats();dessinerReacs();hauteurs($('#p-jeu'))}
