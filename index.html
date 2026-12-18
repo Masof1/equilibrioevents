@@ -46,7 +46,8 @@ va(location.hash.slice(1));addEventListener('hashchange',function(){va(location.
  <symbol id="i-groupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></symbol>
 </svg>
 
-<p class="eq-annonce" id="eq-annonce" role="status" hidden><span></span></p>
+<p class="eq-annonce" id="eq-annonce" role="status"><span>Congés du 24 décembre au 25 décembre · réouverture le samedi 26 décembre<span class="a-msg"> · Le restaurant est privatisé le 24 décembre et 25 congé</span></span></p>
+<script>/* le bandeau garde sa place dès l'ouverture : dernier état connu de cet appareil, sinon celui du jour de la mise en ligne */(function(){var b=document.getElementById('eq-annonce'),h=null;try{h=localStorage.getItem('eq-bandeau')}catch(e){}if(h!==null){b.innerHTML=h||'<span></span>';b.hidden=!h}else{var d=new Date(),j=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(j>'2026-12-25')b.hidden=true}})()</script>
 <header class="nv"><div class="nv-in">
  <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
  <a class="nv-logo eq-marque a-logo" href="#" aria-label="Equilibrio, retour en haut"><img class="logo" src="img/logo-equilibrio.png" alt="Equilibrio" width="150" height="146"></a>
@@ -123,7 +124,8 @@ va(location.hash.slice(1));addEventListener('hashchange',function(){va(location.
  <div class="ac-txt"><h2 class="ub" id="lieu-titre">Rue du Collège, au cœur de Namur</h2><p>Une maison chargée d'histoires, une terrasse sur la rue, de la musique latine, et une équipe aux petits soins. À l'étage, une salle rien que pour vous, jusqu'à 20 personnes.</p><a class="btn creux" href="restaurant/">Voir le restaurant</a><p class="ac-lien" id="evenements"><a href="traiteur/">Salle à l'étage et traiteur</a></p></div>
 </section>
 <section class="ac ac-avis" id="avis" aria-labelledby="avis-titre"><div class="env">
- <h2 class="ub" id="avis-titre">« Un magnifique voyage culinaire sans quitter Namur »</h2>
+ <h2 class="ub" id="avis-titre">« un magnifique voyage culinaire sans quitter Namur »</h2>
+ <p class="ac-auteur">Steph P., avis Google</p>
  <p class="ac-note"><span class="et" aria-hidden="true">★★★★★</span><b>4,8 sur 5</b><a href="https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1" target="_blank" rel="noopener">Lire les 364 avis Google</a></p>
  <div class="ac-mots"><blockquote><p>« Il nous accueille avec gentillesse, comme des amis. »</p><cite><img src="img/avis/nathalie-l.webp" alt="" width="36" height="36" loading="lazy">Nathalie L.</cite></blockquote><blockquote><p>« Les plats sont aussi beaux que délicieux, préparés avec des ingrédients frais et parfaitement assaisonnés. »</p><cite><img src="img/avis/fridgeirr-g.webp" alt="" width="36" height="36" loading="lazy">Fridgeirr G.</cite></blockquote><blockquote><p>« Le personnel et le chef sont toujours souriants, disponibles et aux petits soins. »</p><cite><img src="img/avis/stephanie-c.webp" alt="" width="36" height="36" loading="lazy">stéphanie c.</cite></blockquote></div>
 </div></section>

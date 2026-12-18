@@ -37,7 +37,7 @@ img{display:block;max-width:100%}
 .chrono svg{width:16px;height:16px;color:var(--jaune)}
 .intro{max-width:620px;margin:12px auto 0}
 .intro .ferme{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;padding:7px 13px;border-radius:999px;font-size:13px;letter-spacing:.12em;max-width:100%}
-.ferme i{width:8px;height:8px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 3px rgba(28,26,55,.35)}
+.ferme i{width:8px;height:8px;border-radius:50%;background:var(--jaune)}
 .intro h1{margin:10px 0 8px;font:700 var(--t56)/1.06 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em}
 .intro h1 em{font-style:italic;color:var(--indigo)}
 .intro>p:not(.ferme){font-size:16px;font-weight:600;color:#2b2540;max-width:44ch;line-height:1.45}
@@ -249,27 +249,27 @@ body.porte #chrono{visibility:hidden}
 @media (max-width:374px){.paliers{gap:6px}.paliers li{padding:9px 8px 10px;border-radius:18px}.paliers small{font-size:13px;letter-spacing:.04em}.paliers li>b{font-size:13px}}
 @media (max-width:359px){.equipe{gap:10px}.plat img{width:50px;height:50px}.plat span{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reac.vis,.reac{transition:opacity .2s ease!important;transform:translate(-50%,0)!important}}
-</style><style id="roles-longs">/* phrases des personnages (Word d'Hirwin) : cartes plus hautes, phrase entière */.equipe:not(.n3) .carte{aspect-ratio:3/4.6}.equipe:not(.n3) .nom span{font-size:12.5px;line-height:1.3}@media (min-width:560px){.equipe:not(.n3) .carte{aspect-ratio:3/5.9}.equipe:not(.n3) .nom span{font-size:11.5px}}</style>
+</style><style id="roles-longs">/* phrases des personnages (Word d'Hirwin) : cartes plus hautes, phrase entière */.equipe:not(.n3) .carte{aspect-ratio:3/4.6}.equipe:not(.n3) .nom span{font-size:13px;line-height:1.3}@media (min-width:560px){.equipe:not(.n3) .carte{aspect-ratio:3/5.9}.equipe:not(.n3) .nom span{font-size:13px}}</style>
 <style id="inscr-css">/* Inscription par e-mail avant de jouer (04/12/2026) */
 .inscr{display:none;max-width:620px;margin:0 auto;padding:18px 16px calc(36px + env(safe-area-inset-bottom));position:relative;z-index:1}
 body.porte .inscr{display:block}
 body.porte #jeu,body.porte #plateau{display:none!important}
-.inscr form{background:var(--papier);border-radius:24px;padding:22px 18px 18px;box-shadow:0 24px 44px -30px rgba(80,40,0,.75),0 0 0 1px var(--trait)}
-.inscr h2{margin:0;font:700 clamp(21px,5.6vw,25px)/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance}
-.inscr-sous{margin:6px 0 18px;font-size:15px;color:var(--doux);line-height:1.45}
-.inscr-ch{display:block;font-weight:800;font-size:14px;margin:0 0 7px;color:var(--indigo)}
-.inscr input[type=email]{display:block;width:100%;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid rgba(28,26,55,.22);background:#fff;color:var(--indigo);font-weight:600;font-size:16.5px;line-height:1.2;font-family:inherit;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.inscr form{background:var(--papier);border-radius:18px;padding:22px 18px 18px;box-shadow:0 24px 44px -30px rgba(28,26,55,.75),0 0 0 1px var(--trait)}
+.inscr h2{margin:0;font:700 var(--t22)/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance}
+.inscr-sous{margin:6px 0 18px;font-size:16px;color:var(--doux);line-height:1.45}
+.inscr-ch{display:block;font-weight:800;font-size:16px;margin:0 0 7px;color:var(--indigo)}
+.inscr input[type=email]{display:block;width:100%;min-height:56px;padding:0 16px;border-radius:18px;border:2px solid rgba(28,26,55,.22);background:#fff;color:var(--indigo);font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
 .inscr input[type=email]::placeholder{color:rgba(28,26,55,.6);font-weight:500}
-.inscr input[type=email]:focus{outline:0;border-color:var(--magenta);box-shadow:0 0 0 4px rgba(200,23,93,.16)}
+.inscr input[type=email]:focus{outline:0;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(28,26,55,.16)}
 .inscr input[aria-invalid=true]{border-color:var(--magenta-f);background:#fff8fa}
-.inscr-msg{margin:8px 2px 0;font-size:14px;line-height:1.45;font-weight:600;color:var(--magenta-f);min-height:0}
+.inscr-msg{margin:8px 2px 0;font-size:16px;line-height:1.45;font-weight:600;color:var(--magenta-f);min-height:0}
 .inscr-msg:empty{display:none}
-.inscr-msg.info{color:var(--indigo);background:var(--sable);border-radius:14px;padding:12px 14px;font-weight:600}
+.inscr-msg.info{color:var(--indigo);background:var(--sable);border-radius:18px;padding:12px 14px;font-weight:600}
 .inscr-msg.info b{color:var(--magenta-f)}
 .inscr-msg button{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:800;color:var(--magenta-f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
-.inscr-case{display:flex;gap:12px;align-items:flex-start;margin:14px -8px 0;padding:10px 8px;border-radius:14px;cursor:pointer;font-size:14.5px;line-height:1.4;color:var(--indigo);transition:background .15s}
+.inscr-case{display:flex;gap:12px;align-items:flex-start;margin:14px -8px 0;padding:10px 8px;border-radius:18px;cursor:pointer;font-size:16px;line-height:1.4;color:var(--indigo);transition:background .15s}
 .inscr-case:active{background:rgba(28,26,55,.05)}
-.inscr-case input{flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:2px solid rgba(28,26,55,.35);background:#fff;-webkit-appearance:none;appearance:none;display:grid;place-items:center;transition:background .15s,border-color .15s;cursor:pointer}
+.inscr-case input{flex:none;width:24px;height:24px;margin:0;border-radius:4px;border:2px solid rgba(28,26,55,.35);background:#fff;-webkit-appearance:none;appearance:none;display:grid;place-items:center;transition:background .15s,border-color .15s;cursor:pointer}
 .inscr-case input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
 .inscr-case input:checked{background:var(--magenta);border-color:var(--magenta)}
 .inscr-case input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
@@ -281,7 +281,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr .gros[disabled]{opacity:.75;cursor:progress}
 .inscr-tourne{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:inscr-t .7s linear infinite}
 @keyframes inscr-t{to{transform:rotate(360deg)}}
-.inscr-mention{margin:14px 2px 0;font-size:12.5px;line-height:1.5;color:var(--doux);text-align:center}
+.inscr-mention{margin:14px 2px 0;font-size:13px;line-height:1.5;color:var(--doux);text-align:center}
 .inscr-mention a{color:var(--indigo);font-weight:700;text-underline-offset:2px}
 .inscr .pot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .inscr-pour{display:block;margin-top:6px;font-size:13px}
@@ -435,6 +435,7 @@ var ASSIETTE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3
 
 /* ---------- Réglages d'Hirwin (cache du site + serveur) ---------- */
 var SITE=null;try{SITE=JSON.parse(localStorage.getItem('eq-site-v2')||'null')}catch(e){}
+if(!SITE)SITE={"reglages": {"conges_debut": "2026-12-24", "conges_fin": "2026-12-25", "conges_message": "Le restaurant est privatisé le 24 décembre et 25 congé", "jeu_toujours": "oui", "jeu_c1": "Un tapas offert", "jeu_c2": "−10 % sur l'addition", "jeu_c3": "−5 % sur l'addition", "jeu_equipe": "[{\"nom\":\"Hirwin\",\"role\":\"Passionné par l'art d vous régalér\",\"plat\":\"plantain\"},{\"nom\":\"Deniz\",\"role\":\"prêt à captiver vos âmes\",\"plat\":\"pisco\"},{\"nom\":\"Anthony\",\"role\":\"El cocinero de corazón\",\"plat\":\"ceviche\"},{\"nom\":\"La Majo\",\"role\":\"La Jefa inspiration sans un mot\",\"plat\":\"manioc\"}]", "jeu_plats": "[{\"id\":\"manioc\",\"nom\":\"Muchín de manioc\",\"court\":\"Manioc\",\"indice\":\"quelque chose de doré, fourré au fromage\",\"fait\":\"Le manioc ne vient pas d'Afrique : il a été domestiqué en Amazonie, à sa lisière sud. Il n'a traversé l'océan qu'ensuite.\",\"ici\":\"Chez Equilibrio, il devient le muchín : une croquette fourrée au fromage, avec la sauce à l'ail maison.\"},{\"id\":\"ceviche\",\"nom\":\"Le ceviche\",\"court\":\"Ceviche\",\"indice\":\"quelque chose de frais, au citron\",\"fait\":\"Le ceviche trouve ses racines avec des peuples utilisaient des techniques de fermentation et de macération pour transformer le poisson frais, souvent avec des jus acides ou des boissons fermentées comme la chicha de maïs, afin d’attendrir la chair et développer des arômes uniques\",\"ici\":\"Le poisson est sélectionné avec soin pour sa qualité et sa fraîcheur. Il est servi avec des chips de plantain, du maïs grillé et des petits oignons, offrant un goût authentique comme celui que l'on trouve sur la côte.\"},{\"id\":\"pisco\",\"nom\":\"Le pisco sour\",\"court\":\"Pisco sour\",\"indice\":\"quelque chose qui se boit, avec de la mousse\",\"fait\":\"Le pisco est une eau-de-vie de raisin des Andes. Battu avec du citron vert et un blanc d'œuf, il devient le pisco sour.\",\"ici\":\"C'est l'apéritif de la maison, celui que citent les avis.\"},{\"id\":\"plantain\",\"nom\":\"La banane plantain\",\"court\":\"Plantain\",\"indice\":\"une banane… qui ne se mange pas crue\",\"fait\":\"La banane plantain arrive aux Amériques en 1516, plantée à Saint-Domingue. Aujourd'hui, l'Équateur est le premier exportateur de bananes au monde.\",\"ici\":\"Un produit de base que nous utilisons et vous présentons de différentes manières pour que vous puissiez l’apprécier : cuit à l’eau, grillé, râpé ou en fines tranches frites. Ce délice est devenu un incontournable en Équateur.\"}]"}, "emplacements": {"jeu-bravo": "1-3i_iHRaVprXywxfVoEWuVkOG9GlBs1r", "jeu-rate": "143vHoW8Dx7Tkj7Z1FuSIgftPzSlDOJKb", "jeu-equipe-4": "1rI7QiD0XfGwGJpJCG3Cdwl0kPqsVGVfm", "jeu-equipe-1": "187zhlS0ug5NIFD_uRTKPluIzWwC217Z2", "jeu-equipe-3": "12vh9AH4edVR-EUqpNReMpioIGODrPSKd", "jeu-equipe-2": "1MuOMl3iZgVjRUQ36l-Q8mmUqDArBunG9"}};   /* réglages d'Hirwin au 18/12, le temps que le serveur réponde */
 var CFG=null; // {equipe, plats(index id → plat), cadeaux, bravo, rate}
 function txt(v,max){return String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,max||300)}
 function de(nom){return (/^[aeiouyhàâéèêëîïôöûü]/i.test(nom)?'d\'':'de ')+nom}

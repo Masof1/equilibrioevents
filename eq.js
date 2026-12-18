@@ -7,6 +7,8 @@ var API='https://script.google.com/macros/s/AKfycbzgZawvwCCx422HWRS9OVxZZA3gacCV
 var IG='https://www.instagram.com/equilibrionamur/',TEL='0493 55 77 27',TELI='+32493557727';
 var JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],JC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 var DEF={reglages:{jeu_toujours:'oui',midi_0:'',soir_0:'',midi_1:'',soir_1:'',midi_2:'',soir_2:'18:30-21:00',midi_3:'11:30-14:30',soir_3:'18:30-21:00',midi_4:'11:30-14:30',soir_4:'18:30-21:30',midi_5:'11:30-15:00',soir_5:'18:30-21:30',midi_6:'11:30-15:00',soir_6:'18:30-21:30',conges_debut:'',conges_fin:'',conges_message:'',annonce:'',instagram:'',facebook:'https://www.facebook.com/equilibrionamur',max_couverts:'8'},carte:[],photos:[],logo:''};
+/* réglages d'Hirwin au 18/12 : affichés le temps que le serveur réponde */
+var DEPART={"reglages": {"midi_0": "", "soir_0": "", "midi_1": "", "soir_1": "", "midi_2": "", "soir_2": "18:30-21:00", "midi_3": "11:30-14:30", "soir_3": "18:30-21:00", "midi_4": "11:30-14:30", "soir_4": "18:30-21:30", "midi_5": "11:30-15:00", "soir_5": "18:30-21:30", "midi_6": "11:30-15:00", "soir_6": "18:30-21:30", "conges_debut": "2026-12-24", "conges_fin": "2026-12-25", "conges_message": "Le restaurant est privatisé le 24 décembre et 25 congé", "annonce": "", "max_couverts": "8", "jeu_toujours": "oui", "jeu_c1": "Un tapas offert", "jeu_c2": "−10 % sur l'addition", "jeu_c3": "−5 % sur l'addition"}, "carte": [], "photos": [], "logo": ""};
 var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -119,7 +121,8 @@ function appliquer(d){
  R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
  var a=lit(R.conges_debut),b=lit(R.conges_fin);CONGES=a&&b&&b>=a?{a:a,b:b}:null;
  if(DEMO_CG){var t0=jour0(new Date());CONGES={a:t0,b:new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+13)}}
- horaires();statut();bandeau();liens();textes();slots(d);carte(d);photos(d);logo(d);jeu();fetes();if(window.EQ_RESA)window.EQ_RESA.maj();
+ var an=$('#eq-annonce');if(an)an.innerHTML='<span></span>';horaires();statut();bandeau();liens();textes();slots(d);carte(d);photos(d);logo(d);jeu();fetes();if(window.EQ_RESA)window.EQ_RESA.maj();
+ if(an&&!DEMO_CG)try{localStorage.setItem('eq-bandeau',an.hidden?'':an.innerHTML)}catch(e){}   /* la prochaine page le pose à sa hauteur dès l'ouverture */
 }
 
 /* ---------- Menu des fêtes (traiteur, dépliant du 11/12) : visible jusqu'au 28/12, dernier jour de commande ; aperçu ?fetes=fin ---------- */
@@ -242,6 +245,6 @@ visio();carrousel();plan();
 var cache=null;try{cache=JSON.parse(localStorage.getItem('eq-site-v2')||'null')}catch(e){}
 var el=$('#k-resa');if(el)window.EQ_RESA=resa(el);
 barreHaut();
-appliquer(cache||DEF);
+appliquer(cache||DEPART);
 fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){try{localStorage.setItem('eq-site-v2',JSON.stringify(d))}catch(e){}appliquer(d)}}).catch(function(){});
 })();

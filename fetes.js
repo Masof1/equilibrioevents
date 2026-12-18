@@ -1,5 +1,5 @@
 /* Commande en ligne du traiteur des fêtes (18/12/2026). Autonome : lit le menu de #fetes et ouvre la commande par étapes dans #fetes-commande, une décision à la fois.
-   Sans JavaScript, ou si un plat du menu n'est pas reconnu, la page garde le menu et la ligne téléphone, WhatsApp, e-mail ; le bouton « Commander » reste caché.
+   Sans JavaScript, ou si un plat du menu n'est pas reconnu, la page garde le menu et la ligne téléphone, WhatsApp, e-mail ; le bouton « Commander » reste caché.
    Prix et total : recalculés par le serveur (commandeFetes). Changer un plat ou un prix = le changer aux trois endroits (page, ici, serveur) ; le banc le vérifie. */
 (function(){
 'use strict';
@@ -46,7 +46,7 @@ Z.innerHTML='<div class="fc-tete"><button type="button" class="fc-retour" data-r
  +'<div class="fc-etape" data-e="1"><h3 tabindex="-1" id="fc-t1">Quelle formule&nbsp;?</h3><div class="fc-tuiles">'+tuile('D','Découverte',eur(38)+'<small> par personne</small>','4 tapas au choix')+tuile('G','Gourmande',eur(50)+'<small> par personne</small>','6 tapas au choix')+tuile('C','À la carte','8 à 12&nbsp;€<small> le tapa</small>','Juste ce que vous voulez')+'</div></div>'
  +'<div class="fc-etape" data-e="2"><h3 tabindex="-1">Pour combien de personnes&nbsp;?</h3><p class="fc-sous" id="fc-s2"></p><div class="fc-pas fc-grand" role="group" aria-label="Nombre de personnes">'+pas('data-p="-1"',' id="fc-p" aria-live="polite"',['Une personne de moins','Une personne de plus'])+'</div></div>'
  +'<div class="fc-etape" data-e="3"><h3 tabindex="-1" id="fc-t3"></h3><p class="fc-sous" id="fc-s3"></p><div class="fc-onglets" role="group" aria-label="Menu affiché"><button type="button" data-o="c">Classique</button><button type="button" data-o="v">Végétarien</button></div><div class="fc-menus"></div></div>'
- +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> la chercher&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p>'
+ +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> chercher votre commande&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p>'
  +'<div class="fc-ch fc-heure" id="fc-bloc-heure"><label for="fc-heure">Vers quelle heure&nbsp;?</label><select id="fc-heure">'+heures+'</select><p class="fc-err" id="fc-e-heure" hidden></p></div></div>'
  +'<div class="fc-etape" data-e="5"><h3 tabindex="-1">À quel nom&nbsp;?</h3><form id="fc-form" novalidate><div class="fc-champs">'
  +champ('prenom','Prénom','','maxlength="40" autocomplete="given-name"')+champ('nom','Nom','','maxlength="60" autocomplete="family-name"')
@@ -61,7 +61,7 @@ Z.innerHTML='<div class="fc-tete"><button type="button" class="fc-retour" data-r
 [].forEach.call(C.querySelectorAll('.fetes-carte'),function(c,j){
  var v=c.classList.contains('vege'),d=document.createElement('div');d.className='fc-menu '+(v?'v':'c');
  d.innerHTML='<div class="fc-mt"><h4>'+c.querySelector('h3').innerHTML+'</h4><button type="button" class="fc-lien" data-tout></button></div><ul>'+[].map.call(c.querySelectorAll('li'),function(l,i){var k=l.getAttribute('data-t'),id='fc-x'+j+i,t=l.querySelector('div');
-  return '<li data-t="'+k+'"><input type="checkbox" id="'+id+'" value="'+k+'" aria-labelledby="'+id+'-n"><label class="fc-voile" for="'+id+'" aria-hidden="true"></label><div class="fc-plat"><b id="'+id+'-n">'+t.querySelector('b').innerHTML+'</b>'+(t.querySelector('.vg')?' <i class="vg">végane</i>':'')+'<span>'+t.querySelector('span').innerHTML+'</span></div><em>'+eur(P[k][1])+'</em><div class="fc-pas fc-qte" role="group" aria-labelledby="'+id+'-n">'+pas('data-q="-1" data-k="'+k+'"','',['Une portion de moins','Une portion de plus'])+'</div></li>'}).join('')+'</ul>';
+  return '<li data-t="'+k+'"><input type="checkbox" id="'+id+'" value="'+k+'" aria-labelledby="'+id+'-n"><label class="fc-voile" for="'+id+'" aria-hidden="true"></label><div class="fc-plat"><b id="'+id+'-n">'+t.querySelector('b').innerHTML+'</b>'+(t.querySelector('.vg')?' <i class="vg">végane</i>':'')+'<span>'+t.querySelector('span').innerHTML+(v&&C.querySelector('.fetes-carte:not(.vege) li[data-t="'+k+'"]')?'. Aussi dans le menu classique.':'')+'</span></div><em>'+eur(P[k][1])+'</em><div class="fc-pas fc-qte" role="group" aria-labelledby="'+id+'-n">'+pas('data-q="-1" data-k="'+k+'"','',['Une portion de moins','Une portion de plus'])+'</div></li>'}).join('')+'</ul>';
  $('.fc-menus').appendChild(d)});
 var form=$('#fc-form'),ok=$('#fc-ok'),MOT=$('#fc-mot').textContent,LI=$$('.fc-menu li'),onglet='c';
 $('.fc-go').hidden=false;
@@ -88,13 +88,12 @@ function rendre(){
  if(e===2){$('#fc-p').textContent=m.p;$('#fc-s2').textContent='Formule '+F[m.f].nom+(minP()===2?', dès 2 personnes.':'.');$('.fc-grand [data-p="-1"]').disabled=m.p<=minP();$('.fc-grand [data-p="1"]').disabled=m.p>=MAX_P}
  if(e===3){
   $('#fc-t3').textContent=c?'Choisissez vos tapas':'Choisissez '+F[m.f].n+' tapas';
-  $('#fc-s3').textContent=c?'Autant de portions que vous voulez.':m.p>1?'Dans un menu ou dans les deux. Chaque personne reçoit les '+F[m.f].n+'.':'Dans un menu ou dans les deux.';
+  $('#fc-s3').textContent=c?'Autant de portions que vous voulez.':m.p>1?'Piochez dans le menu classique, le végétarien ou les deux. Tout le monde reçoit les mêmes '+F[m.f].n+'.':'Piochez dans le menu classique, le végétarien ou les deux.';
   $('.fc-menus').className='fc-menus '+(c?'carte ':'formule-n ')+'o-'+onglet;
   LI.forEach(function(l){var k=l.getAttribute('data-t'),q=m.q[k]||0,x=l.querySelector('input'),pris=c?q>0:m.t.indexOf(k)>=0,u=l.querySelector('.fc-qte');
    x.checked=!c&&pris;x.disabled=c;l.classList.toggle('pris',pris);u.querySelector('output').textContent=q;u.classList.toggle('zero',!q);u.querySelector('[data-q="-1"]').disabled=!q;u.querySelector('[data-q="1"]').disabled=q>=MAX_Q});
   $$('[data-tout]').forEach(function(b){b.hidden=m.f!=='G';b.textContent=cles(b).every(function(k){return m.t.indexOf(k)>=0})?'Tout décocher':'Prendre les 6'});
-  $$('[data-o]').forEach(function(b){var ks=cles($('.fc-menu.'+b.dataset.o+' [data-tout]')),n=c?ks.reduce(function(s,k){return s+(m.q[k]||0)},0):ks.filter(function(k){return m.t.indexOf(k)>=0}).length;
-   b.setAttribute('aria-pressed',b.dataset.o===onglet);b.innerHTML=(b.dataset.o==='c'?'Classique':'Végétarien')+(n?' <span>'+n+'</span>':'')})}
+  $$('[data-o]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===onglet)})}
  if(e===4){$$('[name="fc-jour"]').forEach(function(r){r.checked=r.value===E.jour});$('#fc-heure').value=E.heure;$('#fc-bloc-heure').hidden=!E.jour}
  if(e===5)ticket();
  etat();var s=$('#fc-suite');s.textContent=e===3&&mq?(c?'Ajoutez un tapa':mq>0?'Encore '+pl(mq,'tapa'):'Décochez '+pl(-mq,'tapa')):'Continuer';s.classList.toggle('attend',e===3&&mq!==0);s.setAttribute('aria-disabled',e===3&&mq!==0);
@@ -110,7 +109,7 @@ function ticket(){var plusieurs=E.menus.length>1,carte=E.menus.some(function(x){
  $('#fc-lignes').innerHTML=E.menus.map(function(x,i){if(!x.f)return '';var r=manque(x),n=noms(x);
   return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p>'+(n.length?'<p class="fc-l2">'+n.join(', ')+'</p>':'')+(r?'<p class="fc-l3">'+(r<0?'Il y a '+pl(-r,'tapa')+' de trop':x.f==='C'?'Aucun tapa choisi':'Il manque '+pl(r,'tapa'))+'</p>':'')
    +'<p class="fc-l4"><button type="button" class="fc-lien" data-modif="'+i+'" aria-label="Modifier : '+titre(x)+'">Modifier</button>'+(plusieurs?'<button type="button" class="fc-lien" data-retire="'+i+'" aria-label="Retirer : '+titre(x)+'">Retirer</button>':'')+'</p></div>'}).join('');
- $('#fc-plus').innerHTML=E.menus.length<MAX_M?'<button type="button" class="fc-lien" data-ajout="">Ajouter un autre menu</button>'+(carte?'':'<button type="button" class="fc-lien" data-ajout="C">Ajouter un tapa à la carte</button>'):'';
+ $('#fc-plus').innerHTML=E.menus.length<MAX_M?'<button type="button" class="fc-lien" data-ajout="">Ajouter une formule avec d\'autres tapas</button>'+(carte?'':'<button type="button" class="fc-lien" data-ajout="C">Ajouter un tapa à la carte</button>'):'';
  $('#fc-total').innerHTML=eur(total())}
 
 /* ---------- Gestes ---------- */
@@ -157,8 +156,8 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;al
  if(v('tel')&&v('tel').replace(/\D/g,'').length<8)faux.push(['tel','Ce numéro semble incomplet. Corrigez-le ou laissez-le vide.']);
  faux.forEach(function(f){erreur(f[0],f[1])});
  if(faux.length){var c=$('#fc-'+faux[0][0]);c.focus({preventScroll:true});c.closest('.fc-ch').scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'});return}
- if(x)return alerte((x.f?titre(x):'Un menu')+' : '+(x.f==='C'||!x.f?'rien n\'est choisi.':manque(x)>0?'il manque '+pl(manque(x),'tapa')+'.':'il y a '+pl(-manque(x),'tapa')+' de trop.')+' Touchez « Modifier ».');
- if(s)return alerte('La formule '+F[s].nom+' se prépare dès 2 personnes. Touchez « Modifier » pour en ajouter une.');
+ if(x)return alerte((x.f?titre(x):'Un menu')+' : '+(x.f==='C'||!x.f?'rien n\'est choisi.':manque(x)>0?'il manque '+pl(manque(x),'tapa')+'.':'il y a '+pl(-manque(x),'tapa')+' de trop.')+' Appuyez sur « Modifier ».');
+ if(s)return alerte('La formule '+F[s].nom+' se prépare dès 2 personnes. Appuyez sur « Modifier » pour en ajouter une.');
  if(!E.jour||!E.heure)return aller(4);
  var d={type:'commande',menus:E.menus.map(function(m){return m.f==='C'?{f:'C',q:m.q}:{f:m.f,p:m.p,t:m.t}}),jour:E.jour,heure:E.heure,prenom:v('prenom'),nom:v('nom'),email:v('email'),tel:v('tel'),note:v('note'),site:form.site.value,src:window.eqSource&&window.eqSource()};
  /* même commande renvoyée (coupure, page rechargée) : même numéro d'envoi, le serveur n'en garde qu'une. Seule une empreinte est gardée, pas les données */
@@ -170,7 +169,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;al
   if(r&&(r.champ==='jour'||r.champ==='heure')){aller(4);erreur(r.champ,r.erreur);return}
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
- }).catch(function(){clearTimeout(mi);occupe(false);alerte('La connexion a coupé. Votre commande reste ici. Touchez « Envoyer ma commande » à nouveau : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})});
+ }).catch(function(){clearTimeout(mi);occupe(false);alerte('La connexion a coupé. Votre commande reste ici. Appuyez à nouveau sur « Envoyer ma commande » : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})});
 function merci(d,r){
  $('#fc-merci').innerHTML='<svg class="fc-fait" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><h3 tabindex="-1">Merci '+esc(d.prenom)+', Hirwin a votre commande</h3>'
   +'<p>Il la relit et vous la confirme par e-mail à <b>'+esc(d.email)+'</b>.'+(r.accuse?' Le détail vient de vous être envoyé.':'')+'</p>'
@@ -178,8 +177,8 @@ function merci(d,r){
  UID={};E.e=6;history.replaceState({fc:6},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
 
 /* ---------- Ce qui flotte en bas de l'écran ----------
-   Pendant la commande : la barre « 3 sur 6 · Continuer » tant que sa place n'est pas visible. Sur téléphone, au menu : le bouton « Commander » lui-même, quand il sort de l'écran.
-   La barre « Appeler · Réserver » du site se cache pendant ce temps. (position:sticky est neutralisé par l'overflow du site, d'où le calcul.) */
+   Pendant la commande : la barre « 3 sur 6 · Continuer » tant que sa place n'est pas visible. Sur téléphone, au menu : le bouton « Commander » lui-même, quand il sort de l'écran.
+   La barre « Appeler · Réserver » du site se cache pendant ce temps. (position:sticky est neutralisé par l'overflow du site, d'où le calcul.) */
 var tS=0;function suivre(){if(tS)return;tS=requestAnimationFrame(function(){tS=0;var H=innerHeight,z=Z.getBoundingClientRect(),f=$('.fc-fente').getBoundingClientRect(),g=$('.fc-go').getBoundingClientRect(),r=S.getBoundingClientRect(),cours=E.e>0,dedans=r.top<H*.5&&r.bottom>H*.5;
  S.classList.toggle('fc-flotte',cours&&E.e>1&&E.e<5&&z.top<H*.6&&f.bottom>H-8);
  S.classList.toggle('fc-go-flotte',!cours&&!S.classList.contains('fc-pause')&&matchMedia('(max-width:860px)').matches&&dedans&&(g.top<0||g.bottom>H-8));

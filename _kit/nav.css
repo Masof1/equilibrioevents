@@ -98,7 +98,8 @@ html{scroll-padding-top:76px}
 .nv-resa:active,.nv-menu:active,.nv-jeu:active,.nv-p .tu:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.nv-resa:hover{background:#a91049}.nv-menu svg path{transition:transform .18s var(--sort)}.nv-menu:hover svg path{transform:translateX(2px)}}
 @media (max-width:1060px){.nv-in{height:62px}.nv-logo img{height:46px;max-width:130px}}
-@media (max-width:640px){.nv-in{padding:0 14px 0 18px;gap:8px}.nv .nv-jeu{display:inline-flex}.nv-resa{display:none}}   /* au téléphone, Réserver est dans la barre du bas */
+@media (max-width:640px){.nv-in{padding:0 14px 0 18px;gap:8px}}
+@media (max-width:560px){.nv .nv-jeu{display:inline-flex}.nv-resa{display:none}}   /* au téléphone, Réserver est dans la barre du bas */
 
 /* Le panneau : sort de la gauche, là où se trouve le bouton Menu */
 .nv-p{--j:#f6b514;--m:#c8175d;--mf:#9e0f48;--i:#1c1a37;--c:#fff7e6;--p:#fffdf7;--s:#fbebc6;--d:#5d5870;--t:rgba(28,26,55,.13);--tiroir:cubic-bezier(.32,.72,0,1);

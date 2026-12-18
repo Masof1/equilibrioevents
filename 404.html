@@ -3,8 +3,8 @@
 <title>Equilibrio · Namur</title><meta name="robots" content="noindex">
 <script>
 /* Adresses de l'ancien site : on mène à la bonne partie de la page, étiquettes utm gardées. */
-(function(){var p=location.pathname.toLowerCase(),v=/carte|menu|plat/.test(p)?'#menu':/reserv|book|table/.test(p)?'#reserver':/traiteur|event|evenement|groupe|salle/.test(p)?'#evenements':/contact|horaire|acces|info/.test(p)?'#infos':/restaurant|propos|lieu/.test(p)?'#lieu':/cadeau|bon-/.test(p)?'bons-cadeaux/':'';
-location.replace('/'+(v.charAt(0)=='#'?location.search+v:v+location.search))})()
+(function(){var p=location.pathname.toLowerCase(),v=/produit/.test(p)?'carte/nos-produits/':/carte|menu|plat/.test(p)?'carte/':/reserv|book|table/.test(p)?'reserver/':/fete|noel/.test(p)?'traiteur/fetes/':/traiteur|event|evenement|groupe|salle/.test(p)?'traiteur/':/contact|horaire|acces|info/.test(p)?'reserver/#infos':/restaurant|propos|lieu|equipe/.test(p)?'restaurant/':/cadeau|bon-/.test(p)?'bons-cadeaux/':/jeu/.test(p)?'jeu/':'',k=v.split('#');
+location.replace('/'+k[0]+location.search+(k[1]?'#'+k[1]:''))})()
 </script>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;font:18px/1.5 system-ui,sans-serif;background:#fffaf3;color:#2b211c;text-align:center;padding:24px}a{color:#b3124f;font-weight:600;padding:12px}</style></head>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;font:18px/1.5 system-ui,sans-serif;background:#fff7e6;color:#1c1a37;text-align:center;padding:24px}a{color:#1c1a37;font-weight:600;padding:12px}</style></head>
 <body><p>Cette page a changé d'adresse.</p><a href="/">Aller sur le site d'Equilibrio</a></body></html>

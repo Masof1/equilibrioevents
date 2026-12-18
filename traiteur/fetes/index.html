@@ -38,7 +38,8 @@
  <symbol id="i-groupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></symbol>
 </svg>
 
-<p class="eq-annonce" id="eq-annonce" role="status" hidden><span></span></p>
+<p class="eq-annonce" id="eq-annonce" role="status"><span>Congés du 24 décembre au 25 décembre · réouverture le samedi 26 décembre<span class="a-msg"> · Le restaurant est privatisé le 24 décembre et 25 congé</span></span></p>
+<script>/* le bandeau garde sa place dès l'ouverture : dernier état connu de cet appareil, sinon celui du jour de la mise en ligne */(function(){var b=document.getElementById('eq-annonce'),h=null;try{h=localStorage.getItem('eq-bandeau')}catch(e){}if(h!==null){b.innerHTML=h||'<span></span>';b.hidden=!h}else{var d=new Date(),j=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(j>'2026-12-25')b.hidden=true}})()</script>
 <header class="nv"><div class="nv-in">
  <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
  <a class="nv-logo eq-marque a-logo" href="../../" aria-label="Equilibrio, accueil"><img class="logo" src="../../img/logo-equilibrio.png" alt="Equilibrio" width="150" height="146"></a>
@@ -54,6 +55,9 @@
 </dialog>
 
 <main>
+<section class="pg-tete nu" data-fetes-fini hidden><div class="env">
+ <div class="pg-txt"><h1 class="ub">Les commandes des fêtes sont closes</h1><p>Merci à tous ceux qui ont commandé. Pour un autre événement, Hirwin cuisine aussi chez vous, toute l'année.</p><div class="actions"><a class="btn mag" href="../../traiteur/">Voir le traiteur</a><a class="btn creux" href="../../reserver/"><svg><use href="#i-table"/></svg>Réserver une table</a></div></div>
+</div></section>
 <section data-fetes-tete class="pg-tete"><div class="env">
  <div class="pg-txt"><nav class="pg-fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../../traiteur/">Salle et traiteur</a></li><li aria-current="page">Traiteur des fêtes</li></ol></nav>
   <h1 class="ub">Le 30 et le 31 décembre, c'est Hirwin qui cuisine</h1><p>Des tapas de fête à emporter, à composer pour toute la tablée&nbsp;: un menu classique, un menu végétarien, des options véganes.</p><a class="btn creux fetes-tot" href="#fetes" data-fc>Commander</a></div><figure class="pg-arche"><img src="../../img/v2/empanadas.webp" srcset="../../img/v2/empanadas-700.webp 700w, ../../img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 34vw, 300px" alt="Empanadas dorées, crudités et petite sauce" width="1100" height="1650" style="object-position:50% 80%" fetchpriority="high"></figure>
@@ -65,7 +69,7 @@
  <div class="fetes-formules">
   <div class="formule"><p class="f-nom">Formule Découverte</p><p class="f-prix"><b>38&nbsp;€</b>/pers.</p><p class="f-det">4 tapas au choix</p></div>
   <div class="formule or"><p class="f-nom">Formule Gourmande</p><p class="f-prix"><b>50&nbsp;€</b>/pers.</p><p class="f-det">6 tapas au choix</p></div>
-  <p class="f-note">Formules dès 2 personnes. Ou à la carte, chaque tapa à son prix. <b>Dans chaque formule, une invitation et des cadeaux</b> pour revenir savourer notre festin d'hiver après les fêtes.</p>
+  <p class="f-note">Formules dès 2 personnes. Ou à la carte, chaque tapa à son prix. <b>Avec chaque formule, vous recevez une invitation et des cadeaux</b>, pour revenir goûter notre festin d'hiver après les fêtes.</p>
   <div class="fc-go" hidden><button class="btn mag" type="button" id="fc-go">Commander</button></div>
   <p class="fetes-aide">Une question&nbsp;? <a href="tel:+32493557727">0493&nbsp;55&nbsp;77&nbsp;27</a> ou <a href="https://wa.me/32493557727?text=Bonjour%2C%20une%20question%20sur%20le%20menu%20des%20f%C3%AAtes%20%3A%20" target="_blank" rel="noopener">WhatsApp</a></p>
  </div>
@@ -75,10 +79,10 @@
  </div>
  <div id="fetes-commande" hidden></div>
  <div class="fetes-pied">
-  <div class="fetes-depliant"><a href="../../img/fetes/depliant-1.webp" target="_blank" rel="noopener"><img src="../../img/fetes/depliant-1.webp" alt="Dépliant du menu des fêtes, page des plats" loading="lazy" width="1600" height="1131"></a><a href="../../img/fetes/depliant-2.webp" target="_blank" rel="noopener"><img src="../../img/fetes/depliant-2.webp" alt="Dépliant du menu des fêtes, page des réservations" loading="lazy" width="1600" height="1131"></a><span>Le dépliant</span></div>
+  <div class="fetes-depliant"><a href="../../img/fetes/depliant-1.webp" target="_blank" rel="noopener"><img src="../../img/fetes/depliant-1.webp" alt="Dépliant du menu des fêtes, page des plats" loading="lazy" width="1600" height="1131"></a><span>Voir le dépliant</span></div>
  </div>
 </div></section>
-<section class="eq-sec" data-fetes-fini hidden><div class="env"><div class="titre"><h2 class="ub">Les commandes des fêtes sont closes</h2><p>Merci à tous ceux qui ont commandé. Pour un autre événement, Hirwin cuisine aussi chez vous, toute l'année.</p></div><div class="actions"><a class="btn mag" href="../../traiteur/">Voir le traiteur</a><a class="btn creux" href="../../reserver/"><svg><use href="#i-table"/></svg>Réserver une table</a></div></div></section><section class="pg-suite" aria-label="À voir aussi"><div class="env portes"><a class="porte" href="../../carte/"><span class="porte-img"><img src="../../img/v2/croquettes-fleur-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>La carte du moment</b><span>Ce qu'on mange cette saison</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="porte" href="../../traiteur/#salle"><span class="porte-img"><img src="../../img/v3/etage-mariage-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>La salle à l'étage</b><span>Jusqu'à 20 personnes, rien qu'à vous</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<section class="pg-suite" aria-label="À voir aussi"><div class="env portes"><a class="porte" href="../../carte/"><span class="porte-img"><img src="../../img/v2/croquettes-fleur-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>La carte du moment</b><span>Ce qu'on mange cette saison</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="porte" href="../../traiteur/#salle"><span class="porte-img"><img src="../../img/v3/etage-mariage-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>La salle à l'étage</b><span>Jusqu'à 20 personnes, rien qu'à vous</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
 
 </main>
 
