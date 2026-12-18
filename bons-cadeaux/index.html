@@ -12,21 +12,20 @@
 <meta property="og:locale" content="fr_BE">
 <meta name="theme-color" content="#f6b514">
 <link rel="icon" href="../img/logo-equilibrio.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
+<link rel="preload" href="../_kit/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_kit/polices/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_kit/polices/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Page « Bons cadeaux » (11/12/2026, demande d'Hirwin en visio) : demande enregistrée sur le serveur (type « bon »), virement avec référence,
      bon envoyé par e-mail par Hirwin après réception. Stripe plus tard (formule Vitrine vivante). Visuels : emplacements bon-1..3 (espace d'Hirwin › Photos). -->
 <style>
 :root{--jaune:#f6b514;--jaune-c:#ffd45c;--magenta:#c8175d;--magenta-f:#9e0f48;--orange:#e8571e;--vert:#1f8a5b;--bleu:#1f4f8f;--indigo:#1c1a37;--creme:#fff7e6;--papier:#fffdf7;--sable:#fbebc6;--doux:#5d5870;--trait:rgba(28,26,55,.13);--r:22px}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--creme);color:var(--indigo);font:17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--creme);color:var(--indigo);font:17px/1.6 Manrope,"Manrope R",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--jaune);color:var(--indigo)}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:4px}
 img{display:block;max-width:100%}
-.ub{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06}
-.se{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.ub{font-family:Unbounded,"Unbounded R",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06}
+.se{font-family:"Instrument Serif","Instrument R",Georgia,serif;font-style:italic;font-weight:400}
 .caps{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .env{max-width:1180px;margin:auto;padding:0 28px}
 .tissage{height:22px;background:linear-gradient(180deg,var(--magenta) 0 22%,var(--orange) 22% 36%,var(--jaune) 36% 50%,var(--vert) 50% 64%,var(--bleu) 64% 78%,var(--magenta) 78% 100%)}
@@ -35,11 +34,11 @@ img{display:block;max-width:100%}
 .tete .env{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
 .marque{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marque img{width:40px;height:39px}
-.marque b{font:400 30px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--magenta)}
+.marque b{font:400 30px/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--magenta)}
 .tete nav{display:flex;align-items:center;gap:22px}
 .tete nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--doux)}
 .tete nav a:hover{color:var(--indigo)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 16.5px/1.2 Manrope,system-ui,sans-serif;padding:13px 24px;border-radius:999px;min-height:54px;border:0;cursor:pointer;transition:background .2s,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 16.5px/1.2 Manrope,"Manrope R",system-ui,sans-serif;padding:13px 24px;border-radius:999px;min-height:54px;border:0;cursor:pointer;transition:background .2s,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
 .btn:active{transform:scale(.97)}
 .btn.mag{background:var(--magenta);color:#fff;box-shadow:0 18px 32px -16px rgba(158,15,72,.8)}
 .btn.mag:hover{background:var(--magenta-f)}
@@ -50,7 +49,7 @@ img{display:block;max-width:100%}
 .ouv{padding:64px 0 40px}
 .ouv .env{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .ouv h1{font-size:clamp(36px,5.2vw,64px)}
-.ouv h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--magenta);letter-spacing:0}
+.ouv h1 em{font-family:"Instrument Serif","Instrument R",Georgia,serif;font-style:italic;font-weight:400;color:var(--magenta);letter-spacing:0}
 .ouv .kick{color:var(--magenta);margin-bottom:16px}
 .ouv p.lead{font-size:19px;color:#3b3550;margin-top:20px;max-width:34em}
 .ouv .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -63,11 +62,11 @@ img{display:block;max-width:100%}
 .bon .corps{position:relative;padding:clamp(16px,3.4%,30px) clamp(18px,5%,40px);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .bon .corps::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(246,181,20,.28),transparent);z-index:-1}
 .bon .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.bon .nom{font:400 clamp(26px,4.4vw,42px)/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--jaune)}
+.bon .nom{font:400 clamp(26px,4.4vw,42px)/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--jaune)}
 .bon .type{font-size:clamp(9.5px,1.2vw,12px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);text-align:right;line-height:1.5}
-.bon .montant{font:800 clamp(44px,8vw,86px)/.95 Unbounded,system-ui,sans-serif;letter-spacing:-.04em}
+.bon .montant{font:800 clamp(44px,8vw,86px)/.95 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.04em}
 .bon .montant small{font-size:.45em;letter-spacing:0;margin-left:4px;color:var(--jaune)}
-.bon .pour{font:400 clamp(17px,2.4vw,24px)/1.15 "Instrument Serif",Georgia,serif;font-style:italic;color:#fff;min-height:1.15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bon .pour{font:400 clamp(17px,2.4vw,24px)/1.15 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:#fff;min-height:1.15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bon .mot{font-size:clamp(11.5px,1.4vw,14px);line-height:1.4;color:rgba(255,255,255,.82);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
 .bon .bas{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:clamp(9.5px,1.15vw,12px);color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.04em}
 .bon.mag{background:var(--magenta-f)} .bon.mag .nom{color:var(--jaune-c)}
@@ -82,11 +81,11 @@ img{display:block;max-width:100%}
 .titre{max-width:720px;margin-bottom:30px}
 .titre .kick{color:var(--magenta);margin-bottom:10px}
 .titre h2{font-size:clamp(28px,3.6vw,42px)}
-.titre h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--magenta);letter-spacing:0}
+.titre h2 em{font-family:"Instrument Serif","Instrument R",Georgia,serif;font-style:italic;font-weight:400;color:var(--magenta);letter-spacing:0}
 .titre p{color:#3b3550;margin-top:12px}
 .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:e}
 .etapes li{list-style:none;background:var(--papier);border:1px solid var(--trait);border-radius:var(--r);padding:24px 24px 22px;counter-increment:e}
-.etapes li::before{content:counter(e);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--jaune);font:800 17px Unbounded,system-ui;margin-bottom:14px}
+.etapes li::before{content:counter(e);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--jaune);font:800 17px Unbounded,"Unbounded R",system-ui;margin-bottom:14px}
 .etapes b{display:block;font-size:18px;margin-bottom:4px}
 .etapes p{color:var(--doux);font-size:15.5px}
 .etapes{padding:0}
@@ -94,14 +93,14 @@ img{display:block;max-width:100%}
 .form-zone{display:grid;grid-template-columns:1fr minmax(320px,440px);gap:44px;align-items:start}
 .carte-f{background:var(--papier);border:1px solid var(--trait);border-radius:26px;padding:30px;box-shadow:0 30px 60px -50px rgba(28,26,55,.6)}
 .bloc-f+.bloc-f{margin-top:28px;padding-top:26px;border-top:1px dashed var(--trait)}
-.bloc-f h3{font:700 19px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.bloc-f h3{font:700 19px/1.2 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .bloc-f h3 span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--indigo);color:#fff;font-size:14px}
 .montants{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:0;padding:0}
 .montants legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .montants label{position:relative;cursor:pointer}
 .montants input{position:absolute;opacity:0;inset:0}
 .montants .tuile{display:flex;flex-direction:column;gap:4px;padding:16px 12px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--trait);transition:box-shadow .18s,background .18s,transform .16s cubic-bezier(.2,.8,.2,1);min-height:104px}
-.montants .tuile b{font:800 26px/1 Unbounded,system-ui,sans-serif;letter-spacing:-.03em}
+.montants .tuile b{font:800 26px/1 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.03em}
 .montants .tuile b small{font-size:.55em;margin-left:2px}
 .montants .tuile span{font-size:13px;line-height:1.3;color:var(--doux);font-weight:600}
 .montants label:hover .tuile{box-shadow:inset 0 0 0 2px rgba(200,23,93,.45)}
@@ -114,7 +113,7 @@ img{display:block;max-width:100%}
 .ch{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:700}
 .ch.large{grid-column:1/-1}
 .ch small{font-weight:600;color:var(--doux)}
-.ch input,.ch textarea{font:500 16.5px/1.4 Manrope,system-ui,sans-serif;color:var(--indigo);background:#fff;border:0;border-radius:14px;padding:13px 15px;box-shadow:inset 0 0 0 1.5px rgba(28,26,55,.22);transition:box-shadow .16s;width:100%;min-height:50px}
+.ch input,.ch textarea{font:500 16.5px/1.4 Manrope,"Manrope R",system-ui,sans-serif;color:var(--indigo);background:#fff;border:0;border-radius:14px;padding:13px 15px;box-shadow:inset 0 0 0 1.5px rgba(28,26,55,.22);transition:box-shadow .16s;width:100%;min-height:50px}
 .ch textarea{resize:vertical;min-height:84px}
 .ch input:focus,.ch textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--magenta)}
 .ch [aria-invalid="true"]{box-shadow:inset 0 0 0 2px #d23b2f;background:#fff6f5}
@@ -137,14 +136,14 @@ img{display:block;max-width:100%}
 @keyframes monte{from{opacity:0;transform:translateY(12px)}}
 .merci .coche{width:58px;height:58px;border-radius:50%;background:var(--vert);display:grid;place-items:center;margin-bottom:16px}
 .merci .coche svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.merci h3{font:700 24px/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.merci h3{font:700 24px/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em}
 .merci p{color:#3b3550;margin-top:10px}
 .vir{margin-top:20px;border-radius:18px;background:var(--creme);box-shadow:inset 0 0 0 1.5px var(--trait);overflow:hidden}
 .vir div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}
 .vir div+div{border-top:1px solid var(--trait)}
 .vir dt{font-size:13px;color:var(--doux);font-weight:700}
 .vir dd{margin:2px 0 0;font-weight:800;font-size:17px;word-break:break-word}
-.copier{flex:none;font:700 13.5px Manrope,system-ui;border:0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(28,26,55,.2);color:var(--indigo);min-height:38px}
+.copier{flex:none;font:700 13.5px Manrope,"Manrope R",system-ui;border:0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(28,26,55,.2);color:var(--indigo);min-height:38px}
 .copier.ok{background:var(--vert);color:#fff;box-shadow:none}
 /* Nos bons */
 .galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -157,7 +156,7 @@ img{display:block;max-width:100%}
 .faq p{color:var(--doux);font-size:15.5px}
 /* Pied */
 .pied{background:var(--indigo);color:rgba(255,255,255,.78);padding:36px 0 110px;font-size:15px}
-.pied b{display:block;font:400 30px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--jaune);margin-bottom:10px}
+.pied b{display:block;font:400 30px/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--jaune);margin-bottom:10px}
 .pied a{color:#fff}
 .pied .leg{margin-top:14px;font-size:13.5px;color:rgba(255,255,255,.55)}
 @media (max-width:900px){
@@ -179,7 +178,7 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../_kit/nav.css?v=1812-pages">
-<style>/* 18/12 : le bouton du formulaire tient sur une ligne au téléphone */@media (max-width:640px){form .btn{padding-inline:12px;font-size:15.5px;letter-spacing:-.01em}}</style>
+<style>/* 18/12 : le bouton du formulaire tient sur une ligne au téléphone */@media (max-width:640px){form .btn{padding-inline:10px;font-size:15px;letter-spacing:-.015em}}</style>
 </head><body>
 <header class="nv"><div class="nv-in">
  <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>

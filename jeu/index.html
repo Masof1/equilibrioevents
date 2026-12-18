@@ -8,8 +8,7 @@
 <meta property="og:description" content="Un jeu d'une minute, un cadeau à la fin.">
 <meta property="og:image" content="https://equilibrioevents.com/og.jpg">
 <meta name="theme-color" content="#f6b514">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="../_kit/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_kit/polices/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_kit/polices/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin></noscript>
 <!-- Jeu « Qui aime quoi ? » (v3, 03/12/2026). L'équipe, les plats, les photos et les 3 cadeaux se règlent dans l'espace d'Hirwin
      (réglages jeu_equipe, jeu_plats, jeu_c1/2/3, emplacements jeu-*) ; sans réglage, les exemples de JEU plus bas.
      Aperçus : ?demo=1 (congés), ?toujours=demo (toute l'année). -->
@@ -18,13 +17,13 @@
  --ressort:cubic-bezier(.34,1.45,.64,1);--sortie:cubic-bezier(.23,1,.32,1);--plateau-h:190px}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--creme);color:var(--indigo);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--creme);color:var(--indigo);font:16px/1.5 Manrope,"Manrope R",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body.glisse{user-select:none;-webkit-user-select:none;cursor:grabbing}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:10px}
 img{display:block;max-width:100%}
-.ub{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.ub{font-family:Unbounded,"Unbounded R",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
 .caps{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 [hidden]{display:none!important}
 
@@ -39,7 +38,7 @@ img{display:block;max-width:100%}
 .intro{max-width:620px;margin:12px auto 0}
 .intro .ferme{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;padding:7px 13px;border-radius:999px;font-size:11px;letter-spacing:.12em;max-width:100%}
 .ferme i{width:8px;height:8px;border-radius:50%;background:var(--magenta);box-shadow:0 0 0 3px rgba(200,23,93,.35)}
-.intro h1{margin:10px 0 8px;font:400 clamp(44px,12vw,80px)/.95 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.02em}
+.intro h1{margin:10px 0 8px;font:400 clamp(44px,12vw,80px)/.95 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;letter-spacing:-.02em}
 .intro h1 em{font-style:italic;color:var(--magenta-f)}
 .intro>p:not(.ferme){font-size:16px;font-weight:600;color:#2b2540;max-width:44ch;line-height:1.45}
 /* Les 3 paliers de cadeaux */
@@ -64,7 +63,7 @@ img{display:block;max-width:100%}
 /* ---------- Plateau de jeu ---------- */
 main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30px + env(safe-area-inset-bottom))}
 .consigne{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.consigne h2{font:700 17px/1.25 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.consigne h2{font:700 17px/1.25 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.01em}
 .score{display:flex;gap:6px;flex:none}
 .score i{width:12px;height:12px;rotate:45deg;border-radius:2px;background:rgba(28,26,55,.14);transition:background .3s,transform .4s var(--ressort)}
 .score i.on{background:var(--magenta);transform:scale(1.15)}
@@ -96,12 +95,12 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .portrait.d-bar{background:radial-gradient(80% 70% at 50% 30%,#2f5f9e,#1f4f8f)}
 .portrait.d-cuisine{background:radial-gradient(80% 70% at 50% 30%,#2ea06d,#1f8a5b)}
 .portrait.mono{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 30%,#d8306f,var(--magenta-f))}
-.portrait.mono span{font:400 clamp(56px,16vw,92px)/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--jaune)}
+.portrait.mono span{font:400 clamp(56px,16vw,92px)/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--jaune)}
 .portrait.mono.m1{background:radial-gradient(80% 70% at 50% 30%,#2f5f9e,var(--bleu))}
 .portrait.mono.m2{background:radial-gradient(80% 70% at 50% 30%,#2ea06d,var(--vert))}
 .portrait.mono.m3{background:radial-gradient(80% 70% at 50% 30%,#f07a45,var(--orange))}
 .nom{padding:10px 6px 0;min-width:0}
-.nom b{display:block;font:700 16px/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.nom b{display:block;font:700 16px/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
 .nom span{display:block;font-size:13px;color:var(--doux);font-weight:600;margin-top:2px}
 .equipe.n3 .nom{padding:8px 3px 0}.equipe.n3 .nom b{font-size:13px}.equipe.n3 .nom span{font-size:11.5px;line-height:1.25}
 .dos{transform:rotateY(180deg) translateZ(1px);background:var(--indigo);color:#fff;display:flex;flex-direction:column}
@@ -109,14 +108,14 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
  linear-gradient(45deg,transparent 33%,rgba(246,181,20,.9) 33% 67%,transparent 67%) 0 0/22px 22px,
  linear-gradient(-45deg,transparent 33%,rgba(246,181,20,.9) 33% 67%,transparent 67%) 0 0/22px 22px,
  linear-gradient(180deg,var(--magenta),var(--magenta-f))}
-.dos .tisse::after{content:"Equilibrio";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--papier);color:var(--magenta);font:400 26px/1 "Instrument Serif",Georgia,serif;font-style:italic;padding:12px 16px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.dos .tisse::after{content:"Equilibrio";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--papier);color:var(--magenta);font:400 26px/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;padding:12px 16px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 .equipe.n3 .dos .tisse::after{font-size:18px;padding:9px 11px}
 .dos .plat-img{position:relative;flex:1;overflow:hidden}
 .dos .plat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dos .plat-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(28,26,55,.92))}
 .dos .lbl{position:absolute;left:12px;right:12px;bottom:12px;z-index:1}
 .dos .lbl small{display:block;color:var(--jaune);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.dos .lbl b{display:block;font:700 15.5px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em;margin-top:3px}
+.dos .lbl b{display:block;font:700 15.5px/1.2 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.01em;margin-top:3px}
 .equipe.n3 .dos .lbl{left:8px;right:8px;bottom:8px}.equipe.n3 .dos .lbl small{font-size:9.5px;letter-spacing:.08em}.equipe.n3 .dos .lbl b{font-size:12.5px}
 .coche{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--jaune);color:var(--indigo);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
 .coche svg{width:18px;height:18px}
@@ -161,13 +160,13 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .reac.vis{opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .2s ease-out,transform .5s var(--ressort)}
 .reac .rv{position:relative;flex:none;width:68px;height:68px;border-radius:18px;overflow:hidden;background:var(--sable)}
 .reac .rv img{width:100%;height:100%;object-fit:cover}
-.reac .rv .ay{position:absolute;inset:0;display:grid;place-items:center;background:var(--indigo);color:var(--jaune);font:400 30px/1 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.02em}
+.reac .rv .ay{position:absolute;inset:0;display:grid;place-items:center;background:var(--indigo);color:var(--jaune);font:400 30px/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;letter-spacing:-.02em}
 .reac .rv .ay::after{content:"";position:absolute;inset:6px;border-radius:13px;border:1.5px dashed rgba(246,181,20,.45)}
 .reac .rv i{position:absolute;right:4px;bottom:4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--jaune);color:var(--indigo);box-shadow:0 3px 8px -2px rgba(0,0,0,.4)}
 .reac .rv i svg{width:13px;height:13px}
 .reac.rate .rv i{background:var(--magenta);color:#fff}
 .reac .rt{min-width:0}
-.reac .rt b{display:block;font:400 25px/1.05 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--magenta-f)}
+.reac .rt b{display:block;font:400 25px/1.05 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--magenta-f)}
 .reac.bravo .rt b{color:var(--vert)}
 .reac .rt span{display:block;font-size:14.5px;font-weight:600;line-height:1.38;margin-top:2px}
 .reac .rt span em{font-style:normal;font-weight:800;color:var(--magenta-f)}
@@ -184,7 +183,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .f-tete{display:flex;gap:14px;align-items:center}
 .f-tete img{width:74px;height:74px;border-radius:18px;object-fit:cover;flex:none}
 .f-tete small{display:block;color:var(--vert);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.f-tete h3{font:700 19px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin-top:3px}
+.f-tete h3{font:700 19px/1.2 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em;margin-top:3px}
 .savoir{margin-top:16px;background:var(--sable);border-radius:18px;padding:14px 16px}
 .savoir b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:4px}
 .savoir p{font-size:16px;line-height:1.5}
@@ -199,7 +198,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .fin{display:none;max-width:620px;margin:0 auto;padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
 .fin.vis{display:block;animation:monte .7s var(--sortie) both}
 @keyframes monte{from{opacity:0;transform:translateY(24px)}}
-.fin h2{font:400 clamp(46px,13vw,72px)/.95 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.02em}
+.fin h2{font:400 clamp(46px,13vw,72px)/.95 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;letter-spacing:-.02em}
 .fin.revu h2{font-size:clamp(40px,11vw,62px)}
 .fin .resume{font-size:16.5px;font-weight:600;color:#2b2540;margin-top:8px}
 .cadeau{position:relative;width:100%;aspect-ratio:1.34/1;max-height:340px;margin:20px 0 4px;perspective:1200px;display:block;border-radius:24px}
@@ -209,22 +208,22 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .cadeau .face{background:var(--magenta);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;box-shadow:0 30px 60px -30px rgba(158,15,72,.9)}
 .cadeau .face::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,var(--jaune) 46% 54%,transparent 54%),linear-gradient(0deg,transparent 44%,var(--jaune) 44% 56%,transparent 56%)}
 .cadeau .face .bx{display:block;position:relative;background:var(--magenta);padding:12px 18px;border-radius:16px}
-.cadeau .face b{display:block;font:700 19px/1.2 Unbounded,system-ui,sans-serif}
+.cadeau .face b{display:block;font:700 19px/1.2 Unbounded,"Unbounded R",system-ui,sans-serif}
 .cadeau .face .bx>span{display:block;font-size:14px;font-weight:700;opacity:.85;margin-top:4px}
 .cadeau:not(.ouvert){animation:appelle 2.4s 1s ease-in-out infinite}
 @keyframes appelle{0%,100%{transform:rotate(0)}8%{transform:rotate(-2deg)}16%{transform:rotate(2deg)}24%{transform:rotate(0)}}
 .cadeau .dos{background:var(--papier);color:var(--indigo);box-shadow:0 0 0 2px var(--jaune),0 30px 60px -30px rgba(158,15,72,.7);padding:18px 18px 16px;display:flex;flex-direction:column;text-align:left}
 .cadeau .dos .tissage{position:absolute;left:0;right:0;top:0;height:14px;border-radius:24px 24px 0 0}
 .cadeau .dos small{margin-top:8px;color:var(--magenta-f)}
-.cadeau .dos h3{font:400 clamp(32px,9vw,46px)/1 "Instrument Serif",Georgia,serif;font-style:italic;margin-top:4px}
+.cadeau .dos h3{font:400 clamp(32px,9vw,46px)/1 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;margin-top:4px}
 .cadeau .dos p{font-size:14px;color:var(--doux);font-weight:600;margin-top:2px}
 .signe{display:flex;align-items:center;gap:12px;margin:10px 0 0}
 .signe img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--sable)}
 .signe>span{display:block;line-height:1.25}
-.signe i{display:block;font:400 20px/1.15 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--indigo)}
+.signe i{display:block;font:400 20px/1.15 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;color:var(--indigo)}
 .signe b{display:block;font-size:12.5px;font-weight:800;color:var(--magenta-f);margin-top:3px}
 .code{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1.5px dashed rgba(28,26,55,.25);padding-top:10px}
-.code b{font:700 22px/1 Unbounded,system-ui,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.code b{font:700 22px/1 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .code span{font-size:12.5px;font-weight:700;color:var(--doux);text-align:right;line-height:1.3}
 .code span strong{color:var(--indigo);font-weight:800}
 .regle{font-size:13.5px;color:var(--doux);margin:12px 2px 0;line-height:1.5}
@@ -235,7 +234,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .cadeau:not(.ouvert)~.regle,.cadeau:not(.ouvert)~.agenda{visibility:hidden}
 .rejouer-demo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto 0;font-weight:800;font-size:14px;color:var(--doux);text-decoration:underline;text-underline-offset:3px}
 .produits{margin-top:28px}
-.produits h3{font:700 16px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:10px}
+.produits h3{font:700 16px/1.2 Unbounded,"Unbounded R",system-ui,sans-serif;margin-bottom:10px}
 .produits ul{list-style:none;padding:0;display:grid;gap:8px}
 .produits li{display:flex;gap:12px;align-items:center;background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:8px 12px 8px 8px;font-size:14px;line-height:1.4}
 .produits img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}
@@ -256,7 +255,7 @@ body.porte #chrono{visibility:hidden}
 body.porte .inscr{display:block}
 body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr form{background:var(--papier);border-radius:24px;padding:22px 18px 18px;box-shadow:0 24px 44px -30px rgba(80,40,0,.75),0 0 0 1px var(--trait)}
-.inscr h2{margin:0;font:700 clamp(21px,5.6vw,25px)/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance}
+.inscr h2{margin:0;font:700 clamp(21px,5.6vw,25px)/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance}
 .inscr-sous{margin:6px 0 18px;font-size:15px;color:var(--doux);line-height:1.45}
 .inscr-ch{display:block;font-weight:800;font-size:14px;margin:0 0 7px;color:var(--indigo)}
 .inscr input[type=email]{display:block;width:100%;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid rgba(28,26,55,.22);background:#fff;color:var(--indigo);font-weight:600;font-size:16.5px;line-height:1.2;font-family:inherit;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}

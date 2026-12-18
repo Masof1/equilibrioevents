@@ -6,7 +6,7 @@ var RAC=new URL('.',document.currentScript.src).href;   /* racine du site, depui
 var API='https://script.google.com/macros/s/AKfycbzgZawvwCCx422HWRS9OVxZZA3gacCVsxzL70LTnNrcWsO4JefFVEjhS7r1O39ecMU6/exec';
 var IG='https://www.instagram.com/equilibrionamur/',TEL='0493 55 77 27',TELI='+32493557727';
 var JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],JC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-var DEF={reglages:{jeu_toujours:'oui',midi_0:'',soir_0:'',midi_1:'',soir_1:'',midi_2:'',soir_2:'18:30-21:00',midi_3:'11:30-14:30',soir_3:'18:30-21:00',midi_4:'11:30-14:30',soir_4:'18:30-21:30',midi_5:'11:30-15:00',soir_5:'18:30-21:30',midi_6:'11:30-15:00',soir_6:'18:30-21:30',conges_debut:'',conges_fin:'',conges_message:'',annonce:'',instagram:'',facebook:'https://www.facebook.com/equilibrionamur',max_couverts:'16'},carte:[],photos:[],logo:''};
+var DEF={reglages:{jeu_toujours:'oui',midi_0:'',soir_0:'',midi_1:'',soir_1:'',midi_2:'',soir_2:'18:30-21:00',midi_3:'11:30-14:30',soir_3:'18:30-21:00',midi_4:'11:30-14:30',soir_4:'18:30-21:30',midi_5:'11:30-15:00',soir_5:'18:30-21:30',midi_6:'11:30-15:00',soir_6:'18:30-21:30',conges_debut:'',conges_fin:'',conges_message:'',annonce:'',instagram:'',facebook:'https://www.facebook.com/equilibrionamur',max_couverts:'8'},carte:[],photos:[],logo:''};
 var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -78,7 +78,7 @@ function jeu(){
  else{
   $('#eq-jeu-quand').textContent='Le jeu de l\'équipe';
   $('#eq-jeu-titre').innerHTML='Qui aime <em>quoi</em>&nbsp;? Jouez avec nous';
-  if(p)p.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais : moins il vous faut d\'essais, plus le cadeau est beau. Il vous attend à votre prochaine visite, pendant 30 jours.';
+  if(p)p.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais, et le cadeau vous attend à votre prochaine visite.';
  }
  var u=RAC+'jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');
  $$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){if(avant){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}else{a.href=u;a.removeAttribute('aria-disabled')}});
