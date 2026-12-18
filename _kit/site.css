@@ -324,11 +324,6 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 .mot p{font-size:var(--t22);line-height:1.38;font-weight:700;position:relative;max-width:40ch}
 .mot cite{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-style:normal;font-size:16px;font-weight:600;color:rgba(255,255,255,.9)}
 .mot cite img{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
-.equi{grid-column:span 2;background:var(--jaune);border-radius:var(--r);padding:30px 34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
-.balance{width:110px;height:110px;color:var(--indigo)}
-.equi h3{font:700 var(--t22)/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.01em}
-.equi p{font-size:var(--t18);font-weight:600;line-height:1.45;margin-top:8px;color:#2b2540}
-.equi cite{display:block;font-style:normal;font-size:13px;font-weight:600;color:#5a4a1a;margin-top:6px}
 #reserver{background:linear-gradient(180deg,var(--sable),var(--creme));border-top:1px solid var(--trait)}
 .eq-habitue{display:flex;align-items:center;gap:14px;max-width:700px;margin:-20px auto 38px;background:var(--papier);border:1px solid var(--trait);border-radius:999px;padding:10px 24px 10px 10px;box-shadow:0 18px 40px -30px rgba(0,0,0,.5)}
 .eq-habitue img{width:42px;height:42px;border-radius:50%;flex:none}
@@ -427,10 +422,6 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 .tag{left:10px;top:10px;font-size:13px;padding:5px 9px}
 .mot{padding:26px 22px 30px}
 .mot .q{font-size:32px;height:30px}
-.equi{padding:24px 20px;grid-template-columns:minmax(0,1fr);gap:12px}
-.balance{width:56px;height:56px}
-.equi h3{font-size:20px}
-.equi p{font-size:16px}
 .eq-habitue{border-radius:18px;margin-top:-12px;align-items:flex-start}
 .fait{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;padding:18px}
 .fait svg{grid-row:span 2;margin:2px 0 0}
@@ -1082,11 +1073,11 @@ body,#menu,#carte,#origines,#avis,#infos,#reserver,.pg-suite,.pg #menu,.pg #cart
 .eq-lieu::before,.voy::before,.eq-fetes::before{content:none}
 .eq-hero::before,.pg-tete::before{background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(130,80,0,.13) 118px 122px)}
 .eq-annonce{background:var(--indigo);font-size:16px}
-.plat,.mot,.equi,.regime,.prod[class],.voy-carte[class],.bloc[class],.porte,.cdm-note,.eq-habitue,.fiche[class]{background:var(--papier);color:var(--indigo);border:1px solid var(--trait);box-shadow:none}
+.plat,.mot,.regime,.prod[class],.voy-carte[class],.bloc[class],.porte,.cdm-note,.eq-habitue,.fiche[class]{background:var(--papier);color:var(--indigo);border:1px solid var(--trait);box-shadow:none}
 .prod .ici,.voy-ici,.prod.f-plantain .ici,.puces li,.bloc.traiteur .puces li{background:var(--creme)}
 .voy-carte.chifa .voy-img,.prod-img{background:var(--papier)}
 .mot::before,.mot .q{display:none}
-.mot cite,.equi cite{color:var(--doux)}
+.mot cite{color:var(--doux)}
 .mot cite img{border:0}
 .prod .lat,.voy-sous{font:500 16px/1.4 Manrope,"Manrope R",system-ui,sans-serif;color:var(--doux)}
 .voy-an{font:700 var(--t22)/1 Unbounded,"Unbounded R",system-ui,sans-serif;font-style:normal}
@@ -1218,7 +1209,6 @@ button.orig{border:0;background:none;padding:0;font:800 13px/1.2 Manrope,"Manrop
 .eq-menu .plat.boisson .img{min-height:440px}
 }
 @media (min-width:1061px){.eq-menu .mot p{font-size:var(--t40);line-height:1.16;letter-spacing:-.02em;max-width:none;text-wrap:balance}
-.eq-menu .equi p{font-size:var(--t22);line-height:1.4}
 .eq-menu:not(:has(.equi)) .plat.boisson{grid-column:span 1}
 .eq-menu:not(:has(.equi)) .plat.boisson .img{min-height:200px}
 }
