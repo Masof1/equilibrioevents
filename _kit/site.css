@@ -841,6 +841,9 @@ html{scroll-padding-top:76px}
 .pg #menu{border-bottom:0}
 .pg #carte,.pg #origines{background:var(--creme)}
 .pg #menu+#carte{padding-top:84px}
+.pg #k-resa:empty{min-height:700px}   /* place gardée pendant que le module se dessine */
+@media (max-width:860px){.pg #k-resa:empty{min-height:1020px}}
+@media (max-width:500px){.pg #k-resa:empty{min-height:1200px}}
 .pg-duo .duo{margin-top:0}
 .pg-duo .portes{margin-top:20px}
 .pg-duo .bloc{scroll-margin-top:90px}
@@ -857,6 +860,7 @@ html{scroll-padding-top:76px}
 }
 @media (max-width:1060px) and (min-width:641px){.lieu-grille.court{grid-template-columns:repeat(3,minmax(0,1fr))}.lieu-grille.court .lg-facade{grid-column:auto}}
 @media (max-width:640px){
+ .pg .a-msg{display:none}
  .lieu-grille.court .lg-facade{aspect-ratio:4/3.4}
  .cdm-court{gap:26px}.cdm-court .titre{margin-bottom:22px}.cdm-court .eq-cdm-pied .btn{width:100%}
  .portes{grid-template-columns:minmax(0,1fr);gap:12px}

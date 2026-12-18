@@ -44,11 +44,11 @@ function statut(){
  $$('.statut,.statut2,.b-etat').forEach(function(e){e.classList.toggle('ouvert',ouvert);var sp=e.querySelector('span'),v=e.classList.contains('b-etat')?c:t;if(sp&&v)sp.textContent=v});
 }
 function bandeau(){
- var b=$('#eq-annonce');if(!b)return;var txt='',auj=jour0(new Date());
+ var b=$('#eq-annonce');if(!b)return;var msg='',txt='',auj=jour0(new Date());
  if(CONGES&&auj<=CONGES.b){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
-  txt=(auj>=CONGES.a?'En congés jusqu\'au '+dateCourte(CONGES.b):'Congés du '+dateCourte(CONGES.a)+' au '+dateCourte(CONGES.b))+' · réouverture le '+dateLongue(r)+(R.conges_message?' · '+R.conges_message:'')}
+  txt=(auj>=CONGES.a?'En congés jusqu\'au '+dateCourte(CONGES.b):'Congés du '+dateCourte(CONGES.a)+' au '+dateCourte(CONGES.b))+' · réouverture le '+dateLongue(r);msg=R.conges_message||''}
  else if(R.annonce)txt=R.annonce;
- b.hidden=!txt;b.querySelector('span').textContent=txt;
+ b.hidden=!txt;var sp=b.querySelector('span');sp.textContent=txt;if(msg){var m=document.createElement('span');m.className='a-msg';m.textContent=' · '+msg;sp.appendChild(m)}   /* au téléphone, les sous-pages gardent les dates seules */
 }
 function liens(){
  var fb=R.facebook||DEF.reglages.facebook,ig=R.instagram||IG;
