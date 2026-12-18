@@ -258,9 +258,9 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr h2{margin:0;font:700 var(--t22)/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance}
 .inscr-sous{margin:6px 0 18px;font-size:16px;color:var(--doux);line-height:1.45}
 .inscr-ch{display:block;font-weight:800;font-size:16px;margin:0 0 7px;color:var(--indigo)}
-.inscr input[type=email]{display:block;width:100%;min-height:56px;padding:0 16px;border-radius:18px;border:2px solid rgba(28,26,55,.22);background:#fff;color:var(--indigo);font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
-.inscr input[type=email]::placeholder{color:rgba(28,26,55,.6);font-weight:500}
-.inscr input[type=email]:focus{outline:0;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(28,26,55,.16)}
+.inscr input:is([type=email],#inscr-prenom){display:block;width:100%;min-height:56px;padding:0 16px;border-radius:18px;border:2px solid rgba(28,26,55,.22);background:#fff;color:var(--indigo);font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.inscr input:is([type=email],#inscr-prenom)::placeholder{color:rgba(28,26,55,.6);font-weight:500}
+.inscr input:is([type=email],#inscr-prenom):focus{outline:0;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(28,26,55,.16)}
 .inscr input[aria-invalid=true]{border-color:var(--magenta-f);background:#fff8fa}
 .inscr-msg{margin:8px 2px 0;font-size:16px;line-height:1.45;font-weight:600;color:var(--magenta-f);min-height:0}
 .inscr-msg:empty{display:none}
@@ -290,6 +290,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 /* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
 </style>
 <link rel="stylesheet" href="../_kit/nav.css?v=1812-pages">
+<style>.inscr-ch2{margin-top:16px}.inscr-anniv{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.inscr-anniv legend{padding:0}.inscr-anniv small{font-weight:500;color:var(--doux);margin-left:6px}.inscr-anniv select{min-height:52px;min-width:0;border:2px solid rgba(28,26,55,.22);border-radius:16px;background:#fff;color:var(--indigo);font:600 16px/1.2 inherit;font-family:inherit;padding:0 14px}.inscr-case{border:2px solid rgba(28,26,55,.16);padding:13px 14px!important;margin:18px 0 0!important;background:#fff}.inscr-case:has(input:checked){border-color:var(--magenta)}</style>
 </head>
 <body>
 <header class="nv"><div class="nv-in">
@@ -322,12 +323,15 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 
 <section class="inscr" id="inscr" aria-labelledby="inscr-t">
  <form id="inscr-f" novalidate>
-  <h2 id="inscr-t" tabindex="-1">Votre e-mail, et c'est parti</h2>
+  <h2 id="inscr-t" tabindex="-1">Qui joue&nbsp;?</h2>
   <p class="inscr-sous">Votre cadeau sera gardé à votre nom.</p>
-  <label class="inscr-ch" for="inscr-mail">Votre e-mail</label>
+  <label class="inscr-ch" for="inscr-prenom">Votre prénom</label>
+  <input id="inscr-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="40" enterkeyhint="next" aria-describedby="inscr-msg-p">
+  <p class="inscr-msg" id="inscr-msg-p" role="alert"></p>
+  <label class="inscr-ch inscr-ch2" for="inscr-mail">Votre e-mail</label>
   <input id="inscr-mail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder="prenom@gmail.com" enterkeyhint="go" aria-describedby="inscr-msg">
   <p class="inscr-msg" id="inscr-msg" role="alert" aria-live="assertive"></p>
-  <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Recevoir les nouvelles d'Equilibrio</b>&nbsp;: soirées, nouveaux plats.<small>Un mail de temps en temps, désinscription à tout moment.</small></span></label>
+  <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Prévenez-moi avant tout le monde</b>&nbsp;: nouveaux plats, soirées, menus de fêtes.<small>Un mail de temps en temps, désinscription à tout moment.</small></span></label>
   <input class="pot" name="site" id="inscr-pot" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="gros" type="submit" id="inscr-ok"><span>Jouer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <p class="inscr-mention">Une adresse, un cadeau tous les 30&nbsp;jours. Le lendemain de votre visite, on vous écrit un petit merci. Votre adresse reste chez Equilibrio, jamais revendue. <a href="../confidentialite.html#jeu">Confidentialité</a></p>
@@ -407,7 +411,8 @@ var JEU={
  validite:30 /* jours, à partir du jour où l'on gagne */
 };
 </script>
-<script src="../eq-source.js?v=1612"></script>
+<script src="../eq-source.js?v=1812"></script>
+<script src="../parcours.js?v=1812" defer></script>
 <script>
 (function(){
 'use strict';
@@ -795,7 +800,9 @@ function ouvrirJeu(o){INS=o;try{sessionStorage.setItem(CLE_INS,JSON.stringify(o)
  requestAnimationFrame(function(){hauteurPlateau();var j=$('#jeu').getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+j.top-8),behavior:reduit?'auto':'smooth'});annonce('C\'est parti : glissez chaque plat sur la personne qui le préfère.')})}
 function dejaIns(d){var L=lit(d.lim);if(!L)return esc(d.erreur||'Cette adresse a déjà son cadeau.');
  return 'Cette adresse a déjà son cadeau, valable jusqu\'au <b>'+esc(dateCourte(L))+'</b>. Il est sur le téléphone où vous avez joué&nbsp;: montrez-le à votre prochaine visite. Nouvelle partie possible dès le '+esc(dateCourte(plus(L,1)))+'.'}
-$('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();
+function qui(){return {prenom:$('#inscr-prenom').value.trim(),anniversaire:''}}
+$('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=qui();
+ $('#inscr-msg-p').textContent=Q.prenom?'':'Écrivez votre prénom pour jouer.';if(!Q.prenom){$('#inscr-prenom').focus();return}
  var m=$('#inscr-mail'),v=m.value.trim().toLowerCase(),nouv=$('#inscr-nouv').checked;m.value=v;
  if(!v){msgIns('Écrivez votre e-mail pour jouer.');m.focus();return}
  if(!mailOk(v)){msgIns('Cette adresse semble incomplète. Vérifiez-la, par exemple prenom@gmail.com.');m.focus();return}
@@ -805,12 +812,12 @@ $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();
   $('#inscr-corr').onclick=function(){m.value=bon;suggere=bon;msgIns('');m.focus()};return}
  if(APERCU){ouvrirJeu({email:v,nouvelles:nouv,partie:'',demo:true});return}
  attenteIns(true);
- var fini=false,secours=function(){if(fini)return;fini=true;attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:''})},tm=setTimeout(secours,8000);
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'inscription',email:v,nouvelles:nouv,site:$('#inscr-pot').value})})
+ var fini=false,secours=function(){if(fini)return;fini=true;attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:'',prenom:Q.prenom,anniversaire:Q.anniversaire})},tm=setTimeout(secours,8000);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'inscription',email:v,nouvelles:nouv,prenom:Q.prenom,anniversaire:Q.anniversaire,src:window.eqSource&&eqSource(),site:$('#inscr-pot').value})})
  .then(function(r){return r.json()}).then(function(d){if(fini)return;
   if(d&&d.deja){fini=true;clearTimeout(tm);attenteIns(false);msgIns(dejaIns(d),true);return}
   if(d&&d.champ){fini=true;clearTimeout(tm);attenteIns(false);msgIns(esc(d.erreur));m.focus();return}
-  fini=true;clearTimeout(tm);attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:(d&&d.ok&&d.partie)||''});   // serveur occupé : on joue, l'adresse part avec le cadeau
+  fini=true;clearTimeout(tm);attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:(d&&d.ok&&d.partie)||'',prenom:Q.prenom,anniversaire:Q.anniversaire});   // serveur occupé : on joue, l'adresse part avec le cadeau
  }).catch(secours);
 });
 $('#inscr-mail').addEventListener('input',function(){if($('#inscr-msg').innerHTML){msgIns('');suggere=''}});
@@ -826,7 +833,7 @@ function posterTicket(corps){
 function envoyerTicket(t){
  if(!INS)return;var o=INS;INS=null;try{sessionStorage.removeItem(CLE_INS)}catch(e){}
  if(o.demo||t.demo||APERCU)return;
- var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,code:t.code,src:window.eqSource&&eqSource()};
+ var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,prenom:o.prenom||'',anniversaire:o.anniversaire||'',code:t.code,src:window.eqSource&&eqSource()};
  try{localStorage.setItem(CLE_ATT,JSON.stringify(corps))}catch(e){}
  posterTicket(corps);
 }

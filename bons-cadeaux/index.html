@@ -198,6 +198,7 @@ h1,h2{text-wrap:balance}
 @media (max-width:640px){.tissage{height:38px}form .btn{width:100%;padding-inline:14px}}
 .montants .tuile b small,.ch small{font-size:13px}
 </style>
+<style>.eq-nouv{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer;text-align:left}.eq-nouv input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin:2px 0 0;padding:0;accent-color:currentColor}.eq-nouv small{display:block;font-size:13px;opacity:.8;margin-top:2px;font-weight:400}.eq-nouv.sous{margin-top:14px;font-size:16px;font-weight:500}</style>
 </head><body>
 <header class="nv"><div class="nv-in">
  <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
@@ -275,6 +276,7 @@ h1,h2{text-wrap:balance}
     <div class="envoi">
      <p class="erreur" id="b-erreur" role="alert"></p>
      <button class="btn mag" type="submit" id="b-ok">Recevoir le numéro de compte</button>
+     <label class="eq-nouv sous"><input id="b-nouv" name="sans_nouvelles" type="checkbox"><span>Je ne veux pas recevoir les nouveautés d'Equilibrio<small>Sinon, un mail de temps en temps, avec un lien pour se désinscrire.</small></span></label>
      <p>Rien n'est payé en ligne&nbsp;: vous faites le virement depuis votre banque.</p>
     </div>
    </form>
@@ -324,7 +326,8 @@ h1,h2{text-wrap:balance}
  <nav aria-label="Plan du site"><ul class="nv-plan" id="plan"><li><a href="../">Accueil</a></li><li><a href="../carte/">La carte</a></li><li><a href="../carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="../carte/nos-produits/">Nos produits</a></li><li><a href="../restaurant/">Le restaurant</a></li><li><a href="../traiteur/">Salle et traiteur</a></li><li data-lien-fetes><a href="../traiteur/fetes/">Traiteur des fêtes</a></li><li data-lien-jeu><a href="../jeu/">Le jeu</a></li><li data-lien-bons><a href="../bons-cadeaux/">Bons cadeaux</a></li><li><a href="../reserver/">Réserver</a></li><li><a href="../reserver/#infos">Horaires et accès</a></li></ul></nav>
   <p class="leg"><a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p></div></footer>
 
-<script src="../eq-source.js?v=1612"></script>
+<script src="../eq-source.js?v=1812"></script>
+<script src="../parcours.js?v=1812" defer></script>
 <script>
 (function(){
 'use strict';
@@ -346,7 +349,7 @@ function montrerErreur(t,champ){err.textContent=t;err.classList.add('vis');if(ch
 function occupe(o){envoi=o;btn.disabled=o;btn.innerHTML=o?'<span class="tourne" aria-hidden="true"></span>Envoi…':'Recevoir le numéro de compte'}
 f.addEventListener('submit',function(e){
  e.preventDefault();if(envoi)return;err.classList.remove('vis');
- var d={type:'bon',montant:montant(),prenom:$('#b-prenom').value.trim(),nom:$('#b-nom').value.trim(),email:$('#b-email').value.trim(),tel:$('#b-tel').value.trim(),pour:$('#b-pour').value.trim(),mot:$('#b-mot').value.trim(),site:f.site.value,src:window.eqSource&&eqSource()};
+ var d={type:'bon',montant:montant(),prenom:$('#b-prenom').value.trim(),nom:$('#b-nom').value.trim(),email:$('#b-email').value.trim(),tel:$('#b-tel').value.trim(),pour:$('#b-pour').value.trim(),mot:$('#b-mot').value.trim(),sans_nouvelles:$('#b-nouv').checked,site:f.site.value,src:window.eqSource&&eqSource()};
  if(!d.montant)return montrerErreur('Choisissez un montant.');
  if(!d.prenom)return montrerErreur('Indiquez votre prénom.','prenom');
  if(!d.nom)return montrerErreur('Indiquez votre nom.','nom');
