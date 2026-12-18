@@ -20,9 +20,10 @@
 <link rel="preload" as="image" href="img/v2/arche-bol.webp" imagesrcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" imagesizes="(max-width:640px) 62vw, 30vw">
 <!-- v2 du 01/12/2026 : photos du Drive partagé par Equilibrio (photographes du restaurant ; jamais le dossier du 25 janvier). Réglages lus sur le serveur Google Apps Script du site (eq.js). Noms de plats : uniquement ceux que citent les avis Google (cités mot pour mot). « Restaurant · Traiteur » : lu sur la vitrine (photo de la façade). Plan : Google Maps intégré (01/12/2026). -->
 <link rel="stylesheet" href="_kit/site.css?v=1812-pages">
-<script>document.documentElement.classList.add('js');/* anciennes ancres parties dans une sous-page : on y emmène, étiquettes de suivi gardées */
-(function(h){var v={'regime':'carte/#regime','voyages':'carte/deux-voyages/','ceviche-tiradito':'carte/deux-voyages/#ceviche-tiradito','origines':'carte/nos-produits/'}[h]||(/^f-[a-z]+$/.test(h)?'carte/nos-produits/#'+h:'');
-if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}})(location.hash.slice(1))</script>
+<script>document.documentElement.classList.add('js');/* ancres parties dans une sous-page (réseaux, e-mails, QR) : on y emmène, étiquettes de suivi gardées */
+(function(){function va(h){var v={'reserver':'reserver/','fetes':'traiteur/fetes/','fetes-commande':'traiteur/fetes/#fetes-commande','regime':'carte/#regime','voyages':'carte/deux-voyages/','ceviche-tiradito':'carte/deux-voyages/#ceviche-tiradito','origines':'carte/nos-produits/'}[h]||(/^f-[a-z]+$/.test(h)?'carte/nos-produits/#'+h:'');
+if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}}
+va(location.hash.slice(1));addEventListener('hashchange',function(){va(location.hash.slice(1))})})()</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -49,13 +50,13 @@ if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''
 <header class="nv"><div class="nv-in">
  <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
  <a class="nv-logo eq-marque a-logo" href="#" aria-label="Equilibrio, retour en haut"><img class="logo" src="img/logo-equilibrio.png" alt="Equilibrio" width="150" height="146"></a>
- <nav class="nv-liens" aria-label="Navigation principale"><ul><li class="gr"><a href="carte/">La carte</a><button type="button" class="nv-plus" aria-expanded="false" aria-label="Pages de « La carte »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="nv-sous"><li><a href="carte/">La carte du moment</a></li><li><a href="carte/#carte">En photos</a></li><li><a href="carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="carte/nos-produits/">Nos produits</a></li></ul></li><li><a href="restaurant/">Le restaurant</a></li><li class="gr"><a href="traiteur/">Salle et traiteur</a><button type="button" class="nv-plus" aria-expanded="false" aria-label="Pages de « Salle et traiteur »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="nv-sous"><li><a href="traiteur/#salle">La salle à l'étage</a></li><li><a href="traiteur/#traiteur">Le traiteur chez vous</a></li><li data-lien-fetes><a href="traiteur/fetes/">Traiteur des fêtes</a></li></ul></li><li data-lien-jeu><a href="jeu/">Le jeu</a></li><li data-lien-bons><a href="bons-cadeaux/">Bons cadeaux</a></li><li><a href="#infos">Horaires et accès</a></li></ul><a class="nv-tel" href="tel:+32493557727">0493 55 77 27</a><a class="nv-resa" href="#reserver">Réserver une table</a></nav>
+ <nav class="nv-liens" aria-label="Navigation principale"><ul><li class="gr"><a href="carte/">La carte</a><button type="button" class="nv-plus" aria-expanded="false" aria-label="Pages de « La carte »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="nv-sous"><li><a href="carte/">La carte du moment</a></li><li><a href="carte/#carte">En photos</a></li><li><a href="carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="carte/nos-produits/">Nos produits</a></li></ul></li><li><a href="restaurant/">Le restaurant</a></li><li class="gr"><a href="traiteur/">Salle et traiteur</a><button type="button" class="nv-plus" aria-expanded="false" aria-label="Pages de « Salle et traiteur »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="nv-sous"><li><a href="traiteur/#salle">La salle à l'étage</a></li><li><a href="traiteur/#traiteur">Le traiteur chez vous</a></li><li data-lien-fetes><a href="traiteur/fetes/">Traiteur des fêtes</a></li></ul></li><li data-lien-jeu><a href="jeu/">Le jeu</a></li><li data-lien-bons><a href="bons-cadeaux/">Bons cadeaux</a></li><li><a href="#infos">Horaires et accès</a></li></ul><a class="nv-tel" href="tel:+32493557727">0493 55 77 27</a><a class="nv-resa" href="reserver/">Réserver une table</a></nav>
  <a class="nv-jeu" href="jeu/" data-lien-jeu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Le jeu</a>
 </div></header>
 <dialog class="nv-p" id="nv-p" aria-label="Menu">
  <div class="ht"><button type="button" data-nv-ferme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Fermer</button><a href="#" aria-label="Accueil"><img src="img/logo-equilibrio.png" alt="" width="47" height="46"></a></div>
  <div class="co">
-  <div class="tus"><a class="tu re" href="#reserver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.7"/></svg>Réserver une table</a><a class="tu je" href="jeu/" data-lien-jeu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg><span>Le jeu<small>Un cadeau à gagner</small></span></a><a class="tu bo" href="bons-cadeaux/" data-lien-bons><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13.5h18M12 9v11"/><path d="M12 9c-4.5 0-6-1.6-5.4-3.4C7.200 3.700 10.600 4 12 9zM12 9c4.500 0 6-1.600 5.400-3.400C16.800 3.700 13.400 4 12 9z"/></svg><span>Bons cadeaux<small>De 25 à 100&nbsp;€</small></span></a></div>
+  <div class="tus"><a class="tu re" href="reserver/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.7"/></svg>Réserver une table</a><a class="tu je" href="jeu/" data-lien-jeu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg><span>Le jeu<small>Un cadeau à gagner</small></span></a><a class="tu bo" href="bons-cadeaux/" data-lien-bons><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13.5h18M12 9v11"/><path d="M12 9c-4.5 0-6-1.6-5.4-3.4C7.200 3.700 10.600 4 12 9zM12 9c4.500 0 6-1.600 5.400-3.400C16.800 3.700 13.400 4 12 9z"/></svg><span>Bons cadeaux<small>De 25 à 100&nbsp;€</small></span></a></div>
   <nav aria-label="Toutes les pages"><ul class="li"><li><a href="carte/">La carte</a><ul><li><a href="carte/#carte">En photos</a></li><li class="lg"><a href="carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="carte/nos-produits/">Nos produits</a></li></ul></li><li><a href="restaurant/">Le restaurant</a></li><li><a href="traiteur/">Salle et traiteur</a><ul><li><a href="traiteur/#salle">La salle à l'étage</a></li><li><a href="traiteur/#traiteur">Le traiteur chez vous</a></li><li data-lien-fetes class="lg"><a href="traiteur/fetes/">Traiteur des fêtes</a></li></ul></li><li><a href="#infos">Horaires et accès</a></li></ul></nav>
   <p class="pi"><a href="tel:+32493557727">0493 55 77 27</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener">WhatsApp</a></p>
  </div>
@@ -67,11 +68,9 @@ if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''
   <div>
    <p class="caps"><i></i><span>Cuisine latino-belge · Namur</span></p>
    <h1><span>Equilibrio</span></h1>
-   <p class="sous">Tapas et plats à partager</p>
-   <p class="lead lead-mix">Ceviche, banane plantain, croquettes de manioc&nbsp;: la cuisine d'Équateur préparée avec les produits d'ici, sur fond de musique latine.</p>
+   <p class="lead lead-mix">Ceviche, banane plantain, croquettes de manioc&nbsp;: la cuisine d'Équateur préparée avec les produits d'ici.</p>
    <p class="statut" id="statut"><i></i><span>Ouvert cinq soirs et quatre midis par semaine</span></p>
-   <div class="actions"><a class="btn mag a-resa" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><a class="btn creux a-tel" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler le 0493 55 77 27</a></div>
-   <p class="eq-plus"><a class="eq-plus-regime" href="carte/#regime"><svg><use href="#i-feuille"/></svg>Options végé et sans gluten</a><span><svg><use href="#i-soleil"/></svg>Terrasse sur la rue</span><span><svg><use href="#i-boutique"/></svg>Restaurant · Traiteur</span></p>
+   <div class="actions"><a class="btn mag a-resa" href="reserver/"><svg><use href="#i-table"/></svg>Réserver une table</a></div>
   </div>
   <div class="scene" data-profond>
    <figure class="arche" data-p="-10"><img data-slot="accueil-1" data-slot-sec="Accueil" data-slot-nom="Grande photo en arche" src="img/v2/arche-bol.webp" srcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" sizes="(max-width:640px) 62vw, 30vw" alt="Ceviche style Pérou : poisson mariné, chips de plantain, maïs grillé, carottes et fleur de ciboulette, sur une nappe tissée" width="1100" height="1650" fetchpriority="high"><figcaption>Ceviche style Pérou</figcaption></figure>
@@ -82,102 +81,37 @@ if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''
 </section>
 <div class="tissage" aria-hidden="true"></div>
 
-<div class="eq-bande" aria-hidden="true"><div>
- <span>Ceviche</span><span class="m">Muchín de manioc</span><span>Chifles de plantain</span><span>Tortillas du jour</span><span class="m">Pisco sour</span><span>Thé glacé maison</span><span>Bruschetta</span><span class="m">Postre del día</span><span>Tapas et plats à partager</span>
- <span>Ceviche</span><span class="m">Muchín de manioc</span><span>Chifles de plantain</span><span>Tortillas du jour</span><span class="m">Pisco sour</span><span>Thé glacé maison</span><span>Bruschetta</span><span class="m">Postre del día</span><span>Tapas et plats à partager</span>
-</div></div>
-
-<section class="eq-sec" id="menu"><div class="env cdm-court">
- <div class="cdm-intro"><div class="titre"><p class="kick caps">La carte du moment</p><h2 class="ub">Ce qu'on mange <em>cette saison</em></h2><p>Nous avons élaboré ce menu saisonnier, qui propose une sélection de tapas ainsi que divers plats.</p></div>
-  <div class="eq-cdm-pied"><a class="btn mag" href="carte/">Voir toute la carte</a><a class="btn creux" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a></div>
-  <p class="eq-cdm-maj" id="eq-carte-maj" hidden></p></div>
- <div class="cdm-pages" id="eq-carte-pages">
+<section class="ac ac-carte" id="menu"><div class="env">
+ <div class="ac-duo">
+  <div class="ac-txt"><h2 class="ub">Ce qu'on mange cette saison</h2><p>Des tapas, des plats à partager, et des options végétariennes, véganes ou sans gluten.</p><a class="btn creux" href="carte/">Voir la carte</a><p class="eq-cdm-maj" id="eq-carte-maj" hidden></p></div>
+  <div class="cdm-pages" id="eq-carte-pages">
    <button type="button" class="cdm-page p1" data-page="0" data-src="img/v3/menu-p2-hd.webp" aria-label="Agrandir la carte : entrées et tapas"><img data-slot="carte-p1" data-slot-sec="La carte du moment" data-slot-nom="Page 1 : entrées et tapas" src="img/v3/menu-p2-800.webp" srcset="img/v3/menu-p2-800.webp 800w, img/v3/menu-p2.webp 1400w" sizes="(max-width:640px) 80vw, 28vw" alt="La carte d'automne d'Equilibrio : entrées et tapas" width="1400" height="1966" loading="lazy"><span class="zoom">Agrandir</span></button>
    <button type="button" class="cdm-page p2" data-page="1" data-src="img/v3/menu-p3-hd.webp" aria-label="Agrandir la carte : plats del mundo"><img data-slot="carte-p2" data-slot-sec="La carte du moment" data-slot-nom="Page 2 : plats" src="img/v3/menu-p3-800.webp" srcset="img/v3/menu-p3-800.webp 800w, img/v3/menu-p3.webp 1400w" sizes="(max-width:640px) 80vw, 28vw" alt="La carte d'automne d'Equilibrio : plats del mundo et dessert" width="1400" height="1966" loading="lazy"><span class="zoom">Agrandir</span></button>
   </div>
+ </div>
+ <div class="ac-plats" id="carte"><figure><img data-slot="plats-1" data-slot-sec="La carte en photos" data-slot-nom="Le ceviche" src="img/v2/bol-dessus.webp" srcset="img/v2/bol-dessus-700.webp 700w, img/v2/bol-dessus.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"><figcaption>Le ceviche</figcaption></figure><figure><img data-slot="plats-2" data-slot-sec="La carte en photos" data-slot-nom="Croquettes dorées" src="img/v2/croquettes-sauce.webp" srcset="img/v2/croquettes-sauce-700.webp 700w, img/v2/croquettes-sauce.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"><figcaption>Croquettes dorées</figcaption></figure><figure><img data-slot="plats-4" data-slot-sec="La carte en photos" data-slot-nom="La tour colorée" src="img/v2/tour.webp" srcset="img/v2/tour-700.webp 700w, img/v2/tour.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"><figcaption>La tour colorée</figcaption></figure></div>
 </div>
 <dialog class="visio" id="eq-visio" aria-label="La carte en grand"><div class="visio-in"><div class="visio-zone" id="eq-visio-zone"><img alt="" id="eq-visio-img" src="img/v3/menu-p2-800.webp"></div><p class="visio-aide" id="eq-visio-aide">Touchez la carte pour zoomer, puis faites glisser pour lire.</p><div class="visio-bas"><button type="button" data-v="-1" aria-label="Page précédente">‹</button><span id="eq-visio-n"></span><button type="button" data-v="1" aria-label="Page suivante">›</button><button type="button" class="visio-x" data-v="x">Fermer</button></div></div></dialog>
 </section>
-<section class="eq-jeu toujours" id="eq-jeu" aria-labelledby="eq-jeu-titre"><div class="env">
- <div class="eq-jeu-txt">
-  <p class="caps"><i></i><span id="eq-jeu-quand">Le jeu de l'équipe</span></p>
-  <h2 class="ub" id="eq-jeu-titre">Qui aime <em>quoi</em>&nbsp;? Jouez avec nous</h2>
-  <p>Trouvez le plat préféré de chacun de l'équipe. On ne perd jamais, et le cadeau vous attend à votre prochaine visite.</p>
-  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>Au 2e essai</small><span data-r="jeu_c2">−10&nbsp;% sur l'addition</span></li><li><small>Au 3e essai et +</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
-  <a class="btn mag" id="eq-jeu-lien" href="jeu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Jouer, ça prend une minute</a>
- </div>
- <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
-  <span class="c c1"><img src="img/jeu/hirwin.webp" alt="" loading="lazy"><b>Hirwini</b></span>
-  <span class="c c2"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="" loading="lazy"><b>Manioc&nbsp;?</b></span>
-  <span class="c c3"><img src="img/jeu/salle.webp" alt="" loading="lazy"><b>Deniz</b></span>
- </a>
-</div></section>
-
-<section class="eq-sec eq-fetes court" id="fetes" aria-labelledby="fetes-titre"><div class="env">
- <div class="fetes-tete">
-  <p class="kick caps">Traiteur des fêtes · à emporter</p>
-  <h2 class="ub" id="fetes-titre">Le 30 et le 31 décembre, <em>laissez-nous cuisiner</em></h2>
-  <p class="fetes-lead">Vous commandez, on cuisine, vous profitez.</p>
-  <ul class="fetes-infos"><li><svg aria-hidden="true"><use href="#i-horloge"/></svg><span><b>Commandez avant le 28 décembre</b>au plus tard</span></li><li><svg aria-hidden="true"><use href="#i-boutique"/></svg><span><b>Retrait le mer. 30 ou le jeu. 31</b>entre 10&nbsp;h et 19&nbsp;h</span></li><li><svg aria-hidden="true"><use href="#i-lieu"/></svg><span><b>Rue du Collège 3</b>5000 Namur</span></li></ul>
- </div>
- <div class="fetes-formules">
-  <div class="formule"><p class="f-nom">Formule Découverte</p><p class="f-prix"><b>38&nbsp;€</b>/pers.</p><p class="f-det">4 tapas au choix</p></div>
-  <div class="formule or"><p class="f-nom">Formule Gourmande</p><p class="f-prix"><b>50&nbsp;€</b>/pers.</p><p class="f-det">6 tapas au choix</p></div>
- </div>
- <div class="fetes-pied">
-  <div class="fetes-actions"><a class="btn mag" href="traiteur/fetes/">Voir les 12 tapas et commander</a><a class="btn creux" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Commander au 0493 55 77 27</a></div>
- </div>
-</div></section>
-
-<section class="eq-sec" id="carte"><div class="env">
- <div class="titre"><p class="kick caps">La carte en photos</p><h2 class="ub">Ceviche, plantain, manioc&nbsp;: <em>l'Amérique du Sud</em> à partager</h2></div>
- <div class="eq-menu">
-  <article class="plat grand"><span class="tag">Coup de cœur</span><div class="img"><img data-slot="plats-1" data-slot-sec="La carte en photos" data-slot-nom="Le ceviche" src="img/v2/bol-dessus.webp" srcset="img/v2/bol-dessus-700.webp 700w, img/v2/bol-dessus.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"></div><div class="txt"><h3>Le ceviche</h3><p>Poisson mariné, oignon rouge, chips de banane plantain et maïs grillé.</p><blockquote>« […] le ceviche, d'une fraîcheur absolue avec ses chifles de banane plantain et son maïs grillé. »<cite><img src="img/avis/fridgeirr-g.webp" alt="" width="24" height="24">Fridgeirr G., avis Google 5 étoiles</cite></blockquote><a class="orig" href="carte/nos-produits/#f-ceviche">D'où vient le ceviche</a></div></article>
-  <article class="plat"><div class="img"><img data-slot="plats-2" data-slot-sec="La carte en photos" data-slot-nom="Croquettes dorées" src="img/v2/croquettes-sauce.webp" srcset="img/v2/croquettes-sauce-700.webp 700w, img/v2/croquettes-sauce.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Croquettes dorées</h3><p>Croustillantes à l'extérieur et fondantes à l'intérieur, accompagnées d'une sauce crémeuse.</p><a class="orig" href="carte/nos-produits/#f-manioc">Le manioc</a></div></article>
-  <article class="plat"><div class="img"><img data-slot="plats-3" data-slot-sec="La carte en photos" data-slot-nom="Chaussons dorés" src="img/v2/empanadas.webp" srcset="img/v2/empanadas-700.webp 700w, img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Chaussons dorés sur une planche, crudités et petite sauce" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Chaussons dorés</h3><p>Pâte croustillante, crudités et sauce maison.</p></div></article>
-  <article class="plat"><div class="img"><img data-slot="plats-4" data-slot-sec="La carte en photos" data-slot-nom="La tour colorée" src="img/v2/tour.webp" srcset="img/v2/tour-700.webp 700w, img/v2/tour.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La tour colorée</h3><p>Purée dorée, betterave, fleur comestible.</p></div></article>
-  <article class="plat"><div class="img"><img data-slot="plats-5" data-slot-sec="La carte en photos" data-slot-nom="L'assiette du marché" src="img/v2/salade-patate.webp" srcset="img/v2/salade-patate-700.webp 700w, img/v2/salade-patate.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette de patate douce, plantain, oignon rouge et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>L'assiette du marché</h3><p>Patate douce, plantain, oignon rouge, herbes fraîches.</p><a class="orig" href="carte/nos-produits/#f-plantain">La banane plantain</a></div></article>
- </div>
- <div class="portes suite-photos"><a class="porte" href="carte/#carte"><span class="porte-img"><img src="img/v2/cocktail-fume-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>La carte en photos</b><span>Volaille aux herbes, boule dorée, cocktail fumé</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="porte" href="carte/deux-voyages/"><span class="porte-img"><img src="img/v3/tiradito-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>Deux plats, deux voyages</b><span>L'Asie, passée par l'Amérique du Sud</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="porte" href="carte/nos-produits/"><span class="porte-img"><img src="img/v3/corviche-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>Sept produits, sept histoires</b><span>D'où viennent le manioc, le plantain, l'ají</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</div></section>
-
-<section class="eq-sec" id="reserver"><div class="env">
- <div class="titre centre"><p class="kick caps">En trois gestes</p><h2 class="ub">Votre table, <em>midi ou soir</em></h2><p>Vous recevrez ensuite un e-mail de confirmation.</p></div>
- <div id="k-resa" class="k-resa"></div>
- <p class="eq-cote"><span><svg><use href="#i-horloge"/></svg><span data-fermes>Fermé le dimanche et le lundi</span></span><span><svg><use href="#i-tel"/></svg>Plutôt par téléphone ?&nbsp;<a href="tel:+32493557727">0493 55 77 27</a></span></p>
-</div></section>
-
-<div class="tissage fin" aria-hidden="true"></div>
-<section class="eq-sec eq-offrir" id="offrir" aria-labelledby="offrir-titre"><div class="env">
- <div>
-  <div class="titre"><p class="kick caps">Bons cadeaux</p><h2 class="ub" id="offrir-titre">Offrez un voyage <em>à table</em></h2><p>Un anniversaire, un merci, une fête&nbsp;: offrez un bon Equilibrio, avec votre petit mot dessus.</p></div>
-  <ul class="of-prix" aria-label="Montants"><li>25&nbsp;€</li><li>50&nbsp;€</li><li>75&nbsp;€</li><li>100&nbsp;€</li></ul>
-  <div class="of-actions"><a class="btn mag" href="bons-cadeaux/">Offrir un bon cadeau</a><p>Paiement par virement, bon envoyé par e-mail.</p></div>
- </div>
- <a class="of-eventail" href="bons-cadeaux/" aria-label="Voir les bons cadeaux">
-  <img data-slot="bon-1" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 1" src="img/bons/bon-1.jpg" alt="" width="1200" height="698" loading="lazy">
-  <img data-slot="bon-2" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 2" src="img/bons/bon-2.jpg" alt="" width="1200" height="698" loading="lazy">
-  <img data-slot="bon-3" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 3" src="img/bons/bon-3.jpg" alt="" width="1200" height="698" loading="lazy">
- </a>
-</div></section>
-<section class="eq-sec eq-lieu" id="lieu"><div class="env">
- <div class="titre"><p class="kick caps">Le lieu et l'équipe</p><h2 class="ub">Namur, <em>une ville incroyable</em></h2><p>Dans ces rues piétonnes, de la rue du Collège à la place de Québec, le restaurant Equilibrio vous accueille avec une simplicité charmante au sein d'une maison chargée d'histoires.</p></div>
- <div class="lieu-grille court">
-  <figure class="lg-facade"><img data-slot="lieu-1" data-slot-sec="Le lieu et l'équipe" data-slot-nom="La vitrine" src="img/v2/facade-nuit.webp" srcset="img/v2/facade-nuit-700.webp 700w, img/v2/facade-nuit.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" loading="lazy"><figcaption>La vitrine, le soir</figcaption></figure>
-  <figure class="lg-irwin"><img data-slot="lieu-2" data-slot-sec="Le lieu et l'équipe" data-slot-nom="En terrasse" src="img/v2/irwin-service.webp" srcset="img/v2/irwin-service-700.webp 700w, img/v2/irwin-service.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="Service à table sur la terrasse" width="1100" height="1650" loading="lazy"><figcaption>En terrasse, aux petits soins</figcaption></figure>
-  <figure class="lg-equipe"><img data-slot="lieu-3" data-slot-sec="Le lieu et l'équipe" data-slot-nom="L'équipe" src="img/v3/equipe-trio.webp" srcset="img/v3/equipe-trio-700.webp 700w, img/v3/equipe-trio.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Trois membres de l'équipe en tablier, en cuisine" width="1100" height="1650" loading="lazy"><figcaption>L'équipe</figcaption></figure>
- </div>
- <div class="portes" id="evenements"><a class="porte" href="restaurant/"><span class="porte-img"><img src="img/v2/service-terrasse-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>Le restaurant</b><span>L'équipe, la vie chez Equilibrio, en photos et en vidéos</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="porte" href="traiteur/#salle"><span class="porte-img"><img src="img/v3/etage-mariage-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>La salle à l'étage</b><span>Jusqu'à 20 personnes, rien qu'à vous</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="porte" href="traiteur/#traiteur"><span class="porte-img"><img src="img/v3/traiteur-plateaux-700.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="porte-txt"><b>Traiteur et événements</b><span>Equilibrio vient aussi chez vous</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</div></section>
-
-<section class="eq-sec" id="avis">
- <div class="env"><div class="titre centre"><p class="kick caps">Ils l'ont écrit sur Google</p><h2 class="ub">« […] un magnifique voyage culinaire <em>sans quitter Namur</em> […] »</h2></div></div>
- <div id="k-avis"></div>
+<section class="ac-sombre ac-fetes" id="fetes" aria-labelledby="fetes-titre">
+ <figure><img src="img/v2/empanadas.webp" srcset="img/v2/empanadas-700.webp 700w, img/v2/empanadas.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" alt="Empanadas dorées, crudités et petite sauce, sur une nappe tissée d'Équateur" width="1100" height="1650" style="object-position:50% 78%" loading="lazy"></figure>
+ <div class="ac-txt"><p class="ac-date">À commander avant le 28 décembre</p><h2 class="ub" id="fetes-titre">Le 30 et le 31, c'est Hirwin qui cuisine</h2><p>Traiteur à emporter&nbsp;: 4 tapas à 38&nbsp;€ ou 6 tapas à 50&nbsp;€ par personne.</p><a class="btn mag" href="traiteur/fetes/">Commander</a></div>
 </section>
-
-<section class="eq-sec" id="infos"><div class="env eq-infos">
+<section class="ac ac-plaisirs" aria-label="Le jeu et les bons cadeaux"><div class="env">
+ <article class="ac-carton" id="eq-jeu"><a href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1"><img src="img/v3/equipe-trio.webp" srcset="img/v3/equipe-trio-700.webp 700w, img/v3/equipe-trio.webp 1100w" sizes="(max-width:860px) 100vw, 45vw" alt="" width="1100" height="1650" style="object-position:50% 47%" loading="lazy"></a><div><h2 class="ub">Le jeu de l'équipe</h2><p>Devinez le plat préféré de chacun. On ne perd jamais, un cadeau vous attend.</p><a class="btn creux" id="eq-jeu-lien" href="jeu/">Jouer</a></div></article>
+ <article class="ac-carton" id="offrir"><a href="bons-cadeaux/" aria-hidden="true" tabindex="-1"><img data-slot="bon-1" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 1" src="img/bons/bon-1.jpg" alt="" width="1200" height="698" loading="lazy"></a><div><h2 class="ub">Les bons cadeaux</h2><p>Un anniversaire, un merci&nbsp;: un repas à offrir, avec votre petit mot dessus.</p><a class="btn creux" href="bons-cadeaux/">Offrir un bon</a></div></article>
+</div></section>
+<section class="ac-sombre ac-lieu" id="lieu" aria-labelledby="lieu-titre">
+ <figure><img data-slot="lieu-1" data-slot-sec="Le lieu et l'équipe" data-slot-nom="La vitrine" src="img/v2/facade-nuit.webp" srcset="img/v2/facade-nuit-700.webp 700w, img/v2/facade-nuit.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" style="object-position:50% 88%" loading="lazy"></figure>
+ <div class="ac-txt"><h2 class="ub" id="lieu-titre">Rue du Collège, au cœur de Namur</h2><p>Une maison chargée d'histoires, une terrasse sur la rue piétonne et de la musique latine.</p><a class="btn creux" href="restaurant/">Voir le restaurant</a><p class="ac-lien" id="evenements"><a href="traiteur/">Salle à l'étage et traiteur</a></p></div>
+</section>
+<section class="ac ac-avis" id="avis" aria-label="Avis Google"><div class="env">
+ <blockquote><p class="ub">« Un magnifique voyage culinaire sans quitter Namur »</p><cite>Steph P., sur Google</cite></blockquote>
+ <p class="ac-note"><span class="et" aria-hidden="true">★★★★★</span><b>4,8 sur 5</b><a href="https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1" target="_blank" rel="noopener">Lire les 364 avis Google</a></p>
+</div></section>
+<section class="ac" id="infos"><div class="env eq-infos">
  <div>
-  <h2 class="ub">Horaires <em>et accès</em></h2>
+  <h2 class="ub">Horaires et accès</h2>
   <p class="statut2" id="statut2"><i></i><span>Midi du mercredi au samedi · soir du mardi au samedi</span></p>
   <table class="eq-h">
    <thead><tr><th></th><th>Midi</th><th>Soir</th></tr></thead>
@@ -191,9 +125,11 @@ if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''
    <tr><th>dimanche</th><td class="ferme">fermé</td><td class="ferme">fermé</td></tr>
    </tbody>
   </table>
+  <a class="btn mag" href="reserver/">Réserver une table</a>
   <div class="eq-coord">
    <p><svg><use href="#i-lieu"/></svg><span>Rue du Collège 3, 5000 Namur · à deux pas de l'église Saint-Loup</span></p>
    <p><svg><use href="#i-tel"/></svg><a href="tel:+32493557727">0493 55 77 27</a></p>
+   <p><svg><use href="#i-wa"/></svg><a href="https://wa.me/32493557727" target="_blank" rel="noopener">WhatsApp</a></p>
    <p><svg><use href="#i-mail"/></svg><a href="mailto:equilibriobe@gmail.com">equilibriobe@gmail.com</a></p>
   </div>
  </div>
@@ -204,23 +140,13 @@ if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''
 </div></section>
 </main>
 
-<div class="tissage" aria-hidden="true"></div>
 <footer class="eq-pied"><div class="env"><b>Equilibrio</b>Cuisine latino-belge · Restaurant et traiteur · Rue du Collège 3, 5000 Namur · <a href="tel:+32493557727" style="white-space:nowrap">0493 55 77 27</a>
  <nav aria-label="Plan du site"><ul class="nv-plan" id="plan"><li><a href="./">Accueil</a></li><li><a href="carte/">La carte</a></li><li><a href="carte/deux-voyages/">Deux plats, deux voyages</a></li><li><a href="carte/nos-produits/">Nos produits</a></li><li><a href="restaurant/">Le restaurant</a></li><li><a href="traiteur/">Salle et traiteur</a></li><li data-lien-fetes><a href="traiteur/fetes/">Traiteur des fêtes</a></li><li data-lien-jeu><a href="jeu/">Le jeu</a></li><li data-lien-bons><a href="bons-cadeaux/">Bons cadeaux</a></li><li><a href="reserver/">Réserver</a></li><li><a href="reserver/#infos">Horaires et accès</a></li></ul></nav>
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a href="https://wa.me/32493557727" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
  <p class="pied-legal"><a href="mentions-legales.html">Mentions légales</a><span class="pied-sep"> · </span><span class="pied-l2"><a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></span></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
-<div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
+<div class="k-barre" role="navigation" aria-label="Actions rapides"><a class="kb-a" href="reserver/">Réserver une table</a><a class="kb-tel" href="tel:+32493557727" aria-label="Appeler Equilibrio, 0493 55 77 27"><svg><use href="#i-tel"/></svg></a></div>
 <script src="eq-source.js?v=1612" defer></script>
 <script src="eq.js?v=1812-pages" defer></script>
-<script>
-window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
- source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[
- {n:'Steph P.',img:'img/avis/steph-p.webp',s:5,d:'il y a 5 mois',t:'Un accueil chaleureux, une cuisine d\'ailleurs aux mille saveurs parfaitement maîtrisées, un conseil sans failles en cas de doute existentiel sur un choix (mmh, ces paniers de plantain en entrée !), ou comment faire un magnifique voyage culinaire sans quitter Namur (jusqu\'au thé glacé maison et au dessert, à se damner) ! […] Muchísimas gracias! 🙏'},
- {n:'Nathalie L.',img:'img/avis/nathalie-l.webp',s:5,d:'il y a 2 mois',t:'Manger chez Hirwin est toujours une merveilleuse expérience ! Sa cuisine nous fait voyager en Amérique du Sud. Il nous accueille avec gentillesse, comme des amis. Si vous ne connaissez pas encore ce resto, foncez, vous ne le regretterez pas ! Et goûter le pisco sour en apéro, c\'est une tuerie !'},
- {n:'Fridgeirr G.',img:'img/avis/fridgeirr-g.webp',s:5,d:'il y a 2 mois',t:'Nous avons passé un excellent moment chez Equilibrio ce midi. Les plats sont aussi beaux que délicieux, préparés avec des ingrédients frais et parfaitement assaisonnés. Le service est particulièrement agréable et attentionné. […] C\'est l\'adresse idéale pour se faire plaisir tout en mangeant sainement et équilibré. Les assiettes sont généreuses et l\'accueil donne envie de revenir.'},
- {n:'stéphanie c.',img:'img/avis/stephanie-c.webp',s:5,d:'il y a un mois',t:'C\'est à chaque fois un plaisir d\'y aller. La cuisine est gourmande, colorée, le mariage de produits locaux et de saveurs equatorienne est juste sublime. Le personnel et le chef sont toujours souriants, disponibles et aux petits soins.'},
- {n:'Caroline B.',img:'img/avis/caroline-b.webp',s:5,d:'il y a 3 mois',t:'Super expérience ! […] Le concept de tapas à partager est plaisant. Le personnel est adorable, très souriant, avec le sens de l’humour, accueillant et chaleureux. La nourriture était super bonne, la recette des Bruschetta : incroyable ! C’est l’occasion de découvrir de nouvelles saveurs 😍. […] L’ambiance est sympa, la musique latine était très sympa à écouter. […]'}]};
-</script>
 <script src="_kit/v2.js" defer></script>
 <script src="_kit/nav.js?v=1812-pages" defer></script>
 </body></html>

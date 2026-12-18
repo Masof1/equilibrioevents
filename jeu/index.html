@@ -17,7 +17,7 @@
  --ressort:cubic-bezier(.34,1.45,.64,1);--sortie:cubic-bezier(.23,1,.32,1);--plateau-h:190px}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--creme);color:var(--indigo);font:16px/1.5 Manrope,"Manrope R",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--creme);color:var(--indigo);font:16px/1.5 Manrope,"Manrope R",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body.glisse{user-select:none;-webkit-user-select:none;cursor:grabbing}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 a{color:inherit}
@@ -38,7 +38,7 @@ img{display:block;max-width:100%}
 .intro{max-width:620px;margin:12px auto 0}
 .intro .ferme{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;padding:7px 13px;border-radius:999px;font-size:11px;letter-spacing:.12em;max-width:100%}
 .ferme i{width:8px;height:8px;border-radius:50%;background:var(--magenta);box-shadow:0 0 0 3px rgba(200,23,93,.35)}
-.intro h1{margin:10px 0 8px;font:400 clamp(44px,12vw,80px)/.95 "Instrument Serif","Instrument R",Georgia,serif;font-style:italic;letter-spacing:-.02em}
+.intro h1{margin:10px 0 8px;font:700 var(--t56)/1.06 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em}
 .intro h1 em{font-style:italic;color:var(--magenta-f)}
 .intro>p:not(.ferme){font-size:16px;font-weight:600;color:#2b2540;max-width:44ch;line-height:1.45}
 /* Les 3 paliers de cadeaux */
@@ -313,7 +313,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
  </div>
  <div class="intro">
   <p class="ferme caps"><i></i><span id="ferme">Le jeu de l'équipe</span></p>
-  <h1>Qui aime <em>quoi</em>&nbsp;?</h1>
+  <h1>Qui aime quoi&nbsp;?</h1>
   <p id="intro-txt">Glissez chaque plat sur la personne qui le préfère. On ne perd jamais&nbsp;: moins vous faites d'erreurs, plus le cadeau est beau.</p>
   <ul class="paliers" id="paliers" aria-label="Les cadeaux à gagner"></ul>
   <span class="demo" id="demo" hidden>Aperçu : le jeu tel qu'il s'affiche pendant les congés</span>

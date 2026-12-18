@@ -66,7 +66,7 @@ function lienAnnonce(cg){var an=$('#eq-annonce');if(cg&&an&&!an.querySelector('.
 function jeu(){
  var z=$('#eq-jeu'),auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj,avant=false;
  /* 18/12 : le jeu reste juste sous la carte et dans le menu de toutes les pages, congés ou pas (des clientes ne l'avaient pas trouvé) */
- $$('[data-lien-jeu]').forEach(function(a){a.hidden=!on});document.body.classList.toggle('en-conges',cg);lienAnnonce(cg);if(!z)return;z.hidden=!on;z.classList.toggle('toujours',tj);z.classList.toggle('bientot',avant);if(!on)return;
+ $$('[data-lien-jeu]').forEach(function(a){a.hidden=!on});document.body.classList.toggle('en-conges',cg);lienAnnonce(cg);if(!z)return;z.hidden=!on;if(z.classList.contains('ac-carton')){$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=RAC+'jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'')});return}z.classList.toggle('toujours',tj);z.classList.toggle('bientot',avant);if(!on)return;
  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)'),lien=$('#eq-jeu-lien'),txtLien=lien&&[].filter.call(lien.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})[0];
  if(!lien.dataset.txt&&txtLien)lien.dataset.txt=txtLien.textContent;
  if(cg){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);$('#eq-jeu-quand').textContent='En congés · retour le '+dateCourte(r)}
@@ -124,7 +124,7 @@ function appliquer(d){
 
 /* ---------- Menu des fêtes (traiteur, dépliant du 11/12) : visible jusqu'au 28/12, dernier jour de commande ; aperçu ?fetes=fin ---------- */
 var FETES_FIN=new Date(2026,11,28);
-function fetes(){var f=$('#fetes'),fini=/[?&]fetes=fin\b/.test(location.search)||jour0(new Date())>FETES_FIN;if(f)f.hidden=fini;$$('[data-fetes-fini]').forEach(function(a){a.hidden=!fini});$$('[data-lien-fetes]').forEach(function(a){a.hidden=fini})}
+function fetes(){var f=$('#fetes'),fini=/[?&]fetes=fin\b/.test(location.search)||jour0(new Date())>FETES_FIN;if(f)f.hidden=fini;$$('[data-fetes-fini]').forEach(function(a){a.hidden=!fini});$$('[data-fetes-tete],#kb-commander').forEach(function(a){a.hidden=fini});$$('[data-lien-fetes]').forEach(function(a){a.hidden=fini})}
 
 /* ---------- Réservation ---------- */
 function resa(el){
@@ -196,7 +196,8 @@ function resa(el){
 }
 
 /* ---------- Barre du bas visible dès l'arrivée sur téléphone (appeler, réserver) ---------- */
-function barreHaut(){var b=$('.k-barre'),c=$('#reserver'),z=[c,$('#infos')];if(!b)return;function vu(e){var r=e&&e.getBoundingClientRect();return !!r&&r.top<innerHeight-80&&r.bottom>80}function f(){var d=vu(c);b.classList.toggle('haut',innerWidth<=640&&scrollY<=innerHeight*.7&&!d);b.classList.toggle('cache',z.some(vu))}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+function barreHaut(){var b=$('.k-barre');if(!b)return;var z=$$('main .btn.mag,#k-resa,#fetes-commande');function vu(e){var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-24&&r.bottom>70}   /* DA § 4 : la barre s'efface devant un bouton rose ou un formulaire */
+ function f(){b.classList.add('haut');b.classList.toggle('cache',z.some(vu)||document.documentElement.classList.contains('nv-fige'))}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,900)}
 /* ---------- v3 : la carte en grand (visionneuse) ---------- */
 function visio(){
  var dl=$('#eq-visio');if(!dl||!dl.showModal)return;var L=[],i=0,im=$('#eq-visio-img'),n=$('#eq-visio-n');

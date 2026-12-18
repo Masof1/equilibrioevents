@@ -248,6 +248,24 @@ body{overflow-wrap:anywhere}
 .cl-err button{display:block;margin-top:8px;background:none;border:0;padding:0;min-height:36px;color:#8a0b3c;font-weight:800;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.cl-sk{animation:none}}
 </style>
+<style id="cmd-css">/* Commandes du traiteur des fêtes (18/12/2026) */
+.cm-jour{font:700 21px/1.25 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:26px 0 4px}
+.cm-sous{color:var(--doux);font-size:15px;margin-bottom:12px}
+.cm-prep{background:var(--sable);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+.cm-prep summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:16px;cursor:pointer;list-style:none}
+.cm-prep summary::-webkit-details-marker{display:none}
+.cm-prep summary:after{content:"+";font:800 22px/1 Manrope,system-ui,sans-serif;color:var(--magenta-f)}
+.cm-prep[open] summary:after{content:"−"}
+.cm-prep ul{list-style:none;padding:0 0 10px;margin:0}
+.cm-prep li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(28,26,55,.12);font-size:15.5px}
+.cm-prep li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cm-l{border-top:1px solid var(--trait);padding-top:8px;font-size:15px;line-height:1.5}
+.cm-l b{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
+.cm-l i{font-style:normal;color:#4c4762;display:block}
+#p-commandes .lien-annul{min-height:44px;font-size:15px}
+.cm-mail{font-size:14px;font-weight:700;color:#a30d38}
+#cm-paie{width:100%;min-height:50px;margin-top:8px;border-radius:12px;border:1.5px solid var(--trait);background:#fff;color:var(--indigo);font:600 16px Manrope,system-ui,sans-serif;padding:0 12px}
+</style>
 <style id="suivi-css">/* Suivi des réservations (05/12/2026) */.sv-chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.sv-c{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:12px 14px}.sv-c b{display:block;font:800 26px/1.1 Manrope,system-ui,sans-serif;color:var(--indigo);font-variant-numeric:tabular-nums}.sv-c span{font-size:13px;color:var(--doux);font-weight:600}.sv-c em{display:inline-block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:rgba(28,26,55,.07);color:var(--doux)}.sv-c em.haut{background:#dff3e6;color:#0e5a35}.sv-c em.bas{background:#fde8ee;color:#8a0b3c}.sv-graphe{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}.sv-graphe p{font-size:13px;color:var(--doux);font-weight:700;margin-bottom:10px}.sv-barres{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:132px}.sv-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}.sv-b i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:var(--sable);min-height:3px}.sv-b.ce i{background:var(--magenta)}.sv-b b{font-size:12.5px;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}.sv-b span{font-size:12px;color:var(--doux);font-weight:600;white-space:nowrap}.sv-h{font:800 15px/1.3 Manrope,system-ui,sans-serif;color:var(--indigo);margin:4px 0 8px}.fiche.sv-cl .l1 b{overflow-wrap:anywhere;min-width:0}</style>
 <style id="v1112-css">/* Mail au client, bons cadeaux, deux plats (11/12/2026) */
 .fiche.refusee{opacity:1}.fiche.refusee>.l1,.fiche.refusee>.qui,.fiche.refusee>.mot,.fiche.refusee>.petit{opacity:.55}
@@ -323,6 +341,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
   <h1>Que voulez-vous changer&nbsp;?</h1>
   <p class="aide">Chaque changement est visible sur le site tout de suite. <a href="aide.html" style="color:var(--magenta-f);font-weight:800;display:inline-flex;align-items:center;min-height:44px">Mode d'emploi</a></p>
   <div class="tuiles">
+   <button class="tuile large clients cmd" data-ouvre="commandes" type="button" id="t-cmd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><div><b>Commandes des fêtes<span class="badge" id="t-cmd-n" hidden></span></b><span id="t-cmd-txt" style="display:block;color:#3b3550">Traiteur du 30 et du 31 décembre</span></div></button>
    <button class="tuile large" data-ouvre="carte" type="button"><svg><use href="#i-carte"/></svg><div><b>La carte du moment</b><span style="display:block;color:#3b3550">La carte en photo et les petites explications</span></div></button>
    <button class="tuile" data-ouvre="voyages" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M7.2 18.5h4.3a3.5 3.5 0 0 0 0-7h-1.8a3.5 3.5 0 0 1 0-7h7.1" stroke-dasharray="0.1 3.6"/></svg><b>Deux plats</b><span id="t-vo-txt">Leur histoire, leur trajet</span></button>
    <button class="tuile" data-ouvre="photos" type="button"><svg><use href="#i-photo"/></svg><b>Photos</b><span>Section par section</span></button>
@@ -476,6 +495,15 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
  </section>
 
  <!-- Bons cadeaux (11/12/2026) -->
+ <section class="panneau" id="p-commandes">
+  <h1>Commandes des fêtes</h1>
+  <p class="aide">Les commandes du traiteur passées sur le site, à retirer le 30 ou le 31 décembre. Confirmez ou refusez&nbsp;: le client reçoit un mail tout seul.</p>
+  <div id="cm-liste" aria-live="polite"></div>
+  <h2 class="sous">Réglages</h2>
+  <div class="carte"><div class="reglage"><div><b>Prendre les commandes sur le site</b><span id="cm-actif-txt"></span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Prendre les commandes sur le site" id="cm-actif"></button></div></div>
+  <div class="carte"><label class="ch" style="margin:0">Comment le client paie<small>C'est écrit sous le bouton du site et dans ses mails.</small><select id="cm-paie"><option value="">Ne rien écrire</option><option value="retrait">Au restaurant, au retrait</option><option value="virement">Par virement, je lui écris</option></select></label></div>
+ </section>
+
  <section class="panneau" id="p-bons">
   <h1>Bons cadeaux</h1>
   <p class="aide">Un client demande un bon sur le site, puis fait un virement. Vous suivez ici chaque demande&nbsp;: dès que le virement est reçu, touchez le bouton vert et le bon part tout seul chez le client.</p>
@@ -559,7 +587,7 @@ function entrer(){var b=$('#entrer'),v=$('#pin').value.replace(/\D/g,'');if(v.le
 $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')entrer()});
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
-function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();if(!BN&&!BNC)chargerBons().catch(function(){});else badgeBons();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
+function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();if(!BN&&!BNC)chargerBons().catch(function(){});else badgeBons();if(!CM&&!CMC)chargerCmd().catch(function(){});else badgeCmd();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
  var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'Fermer le resto et les réservations'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
 
@@ -579,6 +607,7 @@ function rendre(id){if(!D)return;var r=D.reglages;
  if(id==='jeu')rendreJeu();
  if(id==='clients')rendreClients();
  if(id==='bons')rendreBons();
+ if(id==='commandes')rendreCmd();
  if(id==='voyages')rendreVoyages();
  comptes($('#p-'+id));
 }
@@ -998,6 +1027,44 @@ var env=!!b.dataset.envoi,auto=st==='payé'&&x.statut==='en attente du virement'
   dessinerBons();badgeBons();
   toast(d.deja?'Ce bon est déjà parti à '+x.email+'. Rien n\'a été renvoyé.':d.envoi?'Bon envoyé à '+x.email+(d.copie===false?'. La copie pour vous n\'est pas partie (voir le journal des envois).':' (copie à vous).'):st==='bon envoyé'?'Noté : bon envoyé à la main à '+x.prenom+'.':st==='annulé'?'Demande annulée.':'Remis en attente.')}).catch(function(){dessinerBons();toast('Pas de réponse du serveur. Le bon est peut-être déjà parti : rouvrez Bons cadeaux avant de réessayer.',true)})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ouvre-sec]');if(b){SEC=b.dataset.ouvreSec;montre('sec',true,{sec:SEC})}});
+
+/* Commandes du traiteur des fêtes (18/12/2026) */
+var CM=null,CMC=false,PASTC={'à confirmer':'att','confirmée':'env','refusée':'annul','annulée':'annul'};
+function cmVives(){return (CM?CM.commandes:[]).filter(function(x){return x.statut!=='refusée'&&x.statut!=='annulée'})}
+function badgeCmd(){if(!CM)return;var a=CM.commandes.filter(function(x){return x.statut==='à confirmer'}).length,v=cmVives().length,b=$('#t-cmd-n');b.hidden=!a;b.textContent=a;$('#t-cmd').hidden=CM.auj>'2027-01-05'&&!a;
+ $('#t-cmd-txt').textContent=a?(a>1?a+' commandes à confirmer':'1 commande à confirmer'):v?(v>1?v+' commandes':'1 commande')+' pour le 30 et le 31':'Traiteur du 30 et du 31 décembre'}
+function chargerCmd(){CMC=true;return appel({op:'commandes'}).then(function(d){CMC=false;if(!d.ok)throw d;CM=d;badgeCmd();return d}).catch(function(e){CMC=false;throw e})}
+function ficheCmd(x){var tl=telLien(x.tel),st=x.statut,att=st==='à confirmer',conf=st==='confirmée',mail=conf||st==='refusée';
+ return '<div class="fiche cm '+classe(st)+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+esc(x.ref)+'</small></b><span class="pastille p-'+(PASTC[st]||'att')+'">'+(att?'À confirmer':st.charAt(0).toUpperCase()+st.slice(1))+'</span></div>'
+  +'<div class="qui">'+esc(x.prenom+' '+x.nom)+(tl?' · '+tl:'')+'</div><div class="petit">'+esc(x.email)+'</div>'
+  +x.lignes.map(function(l){return '<div class="cm-l"><b><span>'+esc(l.titre)+'</span><span>'+l.prix+'&nbsp;€</span></b><i>'+l.tapas.map(esc).join(', ')+'</i></div>'}).join('')
+  +'<div class="cm-l"><b><span>Total</span><span>'+x.total+'&nbsp;€</span></b></div>'+(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
+  +(att?'<div class="act"><button type="button" class="oui" data-cs="confirmée">Confirmer</button><button type="button" class="non" data-cs="refusée">Refuser</button></div>'
+   :(mail&&x.mail!=='parti'?'<div class="cm-mail">Le mail au client n\'est pas parti.</div>':mail?'<div class="petit">Mail envoyé au client.</div>':'')+(mail?'<button type="button" class="lien-annul" data-cs="'+st+'" data-renvoi="1">Renvoyer le mail</button>':'')+(conf?'<button type="button" class="lien-annul" data-cs="annulée">Annuler cette commande</button>':'<button type="button" class="lien-annul" data-cs="à confirmer">Remettre à confirmer</button>'))+'</div>'}
+function prepCmd(l){var o={};l.forEach(function(x){x.menus.forEach(function(m){if(m.f==='C')for(var k in m.q)o[k]=(o[k]||0)+m.q[k];else m.t.forEach(function(k){o[k]=(o[k]||0)+m.p})})});
+ return Object.keys(CM.plats).filter(function(k){return o[k]}).map(function(k){return '<li><span>'+esc(CM.plats[k])+'</span><b>'+o[k]+(o[k]>1?' portions':' portion')+'</b></li>'}).join('')}
+function dessinerCmd(){var z=$('#cm-liste');if(!CM){z.innerHTML='<div class="cl-sk"></div><div class="cl-sk"></div>';return}
+ if(!CM.commandes.length){z.innerHTML='<div class="bn-vide"><b>Pas encore de commande</b><span>Dès qu\'un client commande sur le site, vous recevez un mail et la commande s\'affiche ici.</span></div>';return}
+ var ouverts={};document.querySelectorAll('#cm-liste details[open]').forEach(function(d){ouverts[d.dataset.j]=1});
+ z.innerHTML=['2026-12-30','2026-12-31'].map(function(j){var l=CM.commandes.filter(function(x){return x.jour===j}).sort(function(a,b){var m=function(x){return x.statut==='refusée'||x.statut==='annulée'?1:0};return m(a)-m(b)||(a.heure<b.heure?-1:a.heure>b.heure?1:a.n-b.n)}),v=l.filter(vivante),conf=v.filter(function(x){return x.statut==='confirmée'});
+  if(!l.length)return '<h2 class="cm-jour">'+(j==='2026-12-30'?'Mercredi 30':'Jeudi 31')+'</h2><p class="cm-sous">Aucune commande pour ce jour.</p>';
+  return '<h2 class="cm-jour">'+(j==='2026-12-30'?'Mercredi 30':'Jeudi 31')+'</h2><p class="cm-sous">'+v.length+(v.length>1?' commandes':' commande')+' · '+v.reduce(function(s,x){return s+x.total},0)+'&nbsp;€'+(conf.length<v.length?' · '+(v.length-conf.length)+' à confirmer':'')+'</p>'
+   +(v.length?'<details class="cm-prep" data-j="'+j+'"'+(ouverts[j]?' open':'')+'><summary>À préparer en tout</summary><ul>'+prepCmd(v)+'</ul></details>':'')+l.map(ficheCmd).join('')}).join('')}
+function txtCmd(on){$('#cm-actif-txt').textContent=on?'Allumé : on peut commander sur le site jusqu\'au 28 décembre.':'En pause : le site demande d\'appeler.'}
+function rendreCmd(){var on=D.reglages.fetes_actif!=='non';$('#cm-actif').setAttribute('aria-checked',on);txtCmd(on);$('#cm-paie').value=D.reglages.fetes_paiement||'';dessinerCmd();
+ chargerCmd().then(dessinerCmd).catch(function(e){if(CM){toast((e&&e.erreur)||'Liste pas à jour : vérifiez la connexion.',true);return}
+  $('#cm-liste').innerHTML='<div class="cl-err">'+esc((e&&e.erreur)||'La liste n\'a pas pu s\'ouvrir. Vérifiez la connexion.')+'<button type="button" id="cm-re">Réessayer</button></div>'})}
+$('#cm-actif').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtCmd(on);
+ enregistrer(null,{fetes_actif:on?'oui':'non'},on?'On peut commander sur le site.':'Commandes en pause sur le site.').then(function(k){if(!k){b.setAttribute('aria-checked',!on);txtCmd(!on)}})};
+$('#cm-paie').onchange=function(){var s=this,av=D.reglages.fetes_paiement||'';enregistrer(null,{fetes_paiement:s.value},s.value?'C\'est noté, les clients le voient.':'Plus rien n\'est écrit sur le paiement.').then(function(k){if(!k)s.value=av})};
+$('#cm-liste').addEventListener('click',function(e){if(e.target.id==='cm-re'){rendreCmd();return}
+ var b=e.target.closest('[data-cs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.cs,ren=!!b.dataset.renvoi,x=CM.commandes.filter(function(y){return y.n===n})[0];if(!x)return;
+ if((st==='refusée'||st==='annulée'||ren)&&!b.classList.contains('sur')){b.dataset.t=b.textContent;b.classList.add('sur');b.textContent=ren?'Toucher pour renvoyer':st==='refusée'?'Toucher pour refuser':'Toucher pour annuler';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=b.dataset.t}},3500);return}
+ fi.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
+ appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren}).then(function(d){if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
+  if(!d.ok){dessinerCmd();toast(d.erreur||'Pas enregistré, réessayez.',true);return}
+  x.statut=d.statut;if(st==='confirmée'||st==='refusée')x.mail=d.mail?'parti':'erreur';dessinerCmd();badgeCmd();
+  toast(st==='annulée'?'Commande annulée. Prévenez '+x.prenom+' : aucun mail n\'est parti.':st==='à confirmer'?'Remise à confirmer.':d.mail?(ren?'Mail renvoyé à ':st==='confirmée'?'Confirmée. Mail envoyé à ':'Refusée. Mail envoyé à ')+x.prenom+'.':'C\'est noté, mais le mail n\'est pas parti : appelez '+x.prenom+'.',!d.mail&&(st==='confirmée'||st==='refusée'))})});
 
 /* Deux plats, deux voyages : chaque champ montre le texte actuel de la page en gris ; vide = texte d'origine */
 var PG=null,JV={voy1_releve:'',voy2_releve:''},PLATS_V=[['voyage-chaulafan'],['voyage-tiradito']];
