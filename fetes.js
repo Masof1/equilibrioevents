@@ -21,7 +21,7 @@ function eur(n){return n+'&nbsp;€'}
 function calme(){return matchMedia('(prefers-reduced-motion:reduce)').matches}
 function neuf(){return {f:'',p:2,t:[],q:{}}}
 function vierge(){return {menus:[neuf()],a:0,e:0,jour:'',heure:''}}
-function hTxt(h){return h.replace(':00',' h').replace(':30',' h 30').replace(/^0/,'')}
+function hTxt(h){return h.replace(':00','\u00a0h').replace(':30','\u00a0h\u00a030').replace(/^0/,'')}
 function jTxt(j){return j==='2026-12-30'?'mercredi 30 décembre':'jeudi 31 décembre'}
 
 /* E.e : 0 = le menu, 1 formule, 2 personnes, 3 tapas, 4 retrait, 5 coordonnées et envoi, 6 merci */
@@ -118,7 +118,7 @@ function refuse(){var s=$('.fc-suivi');s.classList.remove('non');void s.offsetWi
 Z.addEventListener('change',function(e){var t=e.target,m=A();
  if(t.type==='checkbox'){var i=m.t.indexOf(t.value);clearTimeout(tPlein);
   if(i>=0)m.t.splice(i,1);else if(m.t.length>=F[m.f].n){t.checked=false;refuse();etat('Déjà '+F[m.f].n+'. Décochez-en un pour changer.');tPlein=setTimeout(function(){etat()},3200);return}else m.t.push(t.value);rendre()}
- else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');rendre()}
+ else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
 form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name)});
 GO.addEventListener('click',function(){if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
@@ -167,8 +167,8 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;al
   if(r&&r.ok)return merci(d,r);
   if(r&&(r.champ==='jour'||r.champ==='heure')){aller(4);erreur(r.champ,r.erreur);return}
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
-  alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme))
- }).catch(function(){clearTimeout(mi);occupe(false);alerte('La connexion a coupé. Votre commande reste ici. Touchez « Envoyer ma commande » à nouveau : elle ne partira pas deux fois.',true)})});
+  alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
+ }).catch(function(){clearTimeout(mi);occupe(false);alerte('La connexion a coupé. Votre commande reste ici. Touchez « Envoyer ma commande » à nouveau : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})});
 function merci(d,r){
  $('#fc-merci').innerHTML='<svg class="fc-fait" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><h3 tabindex="-1">Merci '+esc(d.prenom)+', Hirwin a votre commande</h3>'
   +'<p>Il la relit et vous la confirme par e-mail à <b>'+esc(d.email)+'</b>.'+(r.accuse?' Le détail vient de vous être envoyé.':'')+'</p>'

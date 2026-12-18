@@ -179,4 +179,9 @@
  .carte li{flex-wrap:wrap;gap:8px 12px}.carte .fc-plat{flex:1 1 100%}.carte .fc-qte{margin-left:auto}
  .fc-jours span{padding:15px 14px}
 }
+/* texte agrandi à 200 % : la barre s'empile */
+@media (max-width:300px){
+ .fc-fente{height:auto;min-height:72px}.fc-suivi,.fc-flotte .fc-suivi{flex-direction:column;align-items:stretch;gap:6px}.fc-flotte .fc-suivi{left:8px;right:8px;padding:10px;border-radius:18px}.fc-suivi p{display:flex;justify-content:space-between;gap:8px}#fetes .fc-suivi .btn{white-space:normal;min-height:48px}
+ .fc-onglets{grid-template-columns:minmax(0,1fr);border-radius:18px}.fc-tuile,.fc-champs,.fc-jours{grid-template-columns:minmax(0,1fr)}.t-prix{grid-column:1;grid-row:auto;text-align:left}.fc-tete{flex-wrap:wrap}.fc-grand button{width:48px}.fc-grand output{min-width:56px}.fc-quand{flex-wrap:wrap}
+}
 @media (prefers-reduced-motion:reduce){.fc-suivi.non,.fc-fait path{animation:none}.fc-etape,.fc-heure,.fc-jauge i,.fc-tuile,.fc-pas button,.fc-retour svg{transition:none}.fc-tourne{animation-duration:1.6s}}
