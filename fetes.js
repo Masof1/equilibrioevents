@@ -26,7 +26,7 @@ function jTxt(j){return j==='2026-12-30'?'mercredi 30 décembre':'jeudi 31 déce
 
 /* E.e : 0 = le menu, 1 formule, 2 personnes, 3 tapas, 4 retrait, 5 coordonnées et envoi, 6 merci */
 var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0;
-try{var g=JSON.parse(sessionStorage.getItem('eq-fetes')||'null');if(g&&g.menus&&g.menus.length&&g.menus.every(function(m){return (m.f===''||m.f==='C'||F[m.f])&&m.p>=1&&Array.isArray(m.t)&&m.t.every(function(k){return P[k]})&&m.q&&Object.keys(m.q).every(function(k){return P[k]})})){E=g;E.a=Math.min(E.a||0,E.menus.length-1);E.e=history.state&&history.state.fc>0&&history.state.fc<6?history.state.fc:0}}catch(e){}
+try{var g=JSON.parse(sessionStorage.getItem('eq-fetes')||'null');if(g&&g.menus&&g.menus.length&&g.menus.every(function(m){return (m.f===''||m.f==='C'||F[m.f])&&m.p>=1&&Array.isArray(m.t)&&m.t.every(function(k){return P[k]})&&m.q&&Object.keys(m.q).every(function(k){return P[k]})})){E=g;E.a=Math.max(0,Math.min(E.a|0,E.menus.length-1));E.e=history.state&&history.state.fc>0&&history.state.fc<6?history.state.fc:0;if(E.e>1&&!A().f)E.e=1;if(E.e===2&&A().f==='C')E.e=3}}catch(e){}
 function garde(){try{sessionStorage.setItem('eq-fetes',JSON.stringify(E))}catch(e){}}
 
 function A(){return E.menus[E.a]}
@@ -68,11 +68,24 @@ $('.fc-go').hidden=false;
 
 /* ---------- Étapes ---------- */
 function ordre(){return A().f==='C'?[1,3,4,5]:[1,2,3,4,5]}
-function aller(n,retour){E.e=n;if(!retour)history.pushState({fc:n},'');alerte();rendre();montrer()}
+/* Une étape = une entrée de l'historique {fc étape, i rang, b rang du menu, d rang du récapitulatif quitté}. « Modifier », « Changer », « Ajouter » ouvrent un détour depuis
+   le récapitulatif ; fini, on revient sur CE récapitulatif au lieu d'en empiler un second : « Retour » recule toujours. */
+var POS=history.state&&history.state.i||0,saut=false,tSaut=0;
+function sauter(k){clearTimeout(tSaut);saut=true;tSaut=setTimeout(function(){saut=false},900);history.go(k)}
+function aller(n,retour){var h=history.state||{},de=E.e,b=de&&h.b!=null?h.b:POS,d=de===5?POS:de?h.d:null;E.e=n;
+ if(!retour){if(n===5&&d!=null&&d<POS)sauter(d-POS);
+  else{if(h.fc!==de||h.b!==b)history.replaceState({fc:de,i:POS,b:b,d:de?h.d:null},'');history.pushState({fc:n,i:++POS,b:b,d:d},'')}}
+ alerte();rendre();montrer()}
+/* commande vide ou finie : le menu, et les entrées de l'ancienne commande sont sautées */
+function auMenu(){var h=history.state||{};aller(0,true);if(h.b<POS)sauter(h.b-POS)}
 function suivante(){var m=A();if(E.e===1)return m.f==='C'?3:2;if(E.e===2)return 3;if(E.e===3)return E.jour&&E.heure?5:4;return 5}
 function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,h=(e?Z:S).getBoundingClientRect().top;
  if(h<70||h>innerHeight*.3)(e?Z:S).scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
-addEventListener('popstate',function(ev){var n=ev.state&&ev.state.fc||0;if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();n=0}if(envoi)return;if(n>3)nettoie();while(n>1&&!A().f)n=1;aller(n,true)});
+addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i>POS;POS=s.i!=null?s.i:POS+1;saut=false;
+ if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();return auMenu()}if(envoi)return;
+ if(n>3||n>1&&!A().f)nettoie();if(n>1&&!A().f)return auMenu();
+ if(n===2&&A().f==='C')return sauter(avance?1:-1); /* à la carte : pas de question sur les personnes */
+ aller(n,true)});
 
 /* ---------- Rendu ---------- */
 /* un menu ajouté puis abandonné disparaît */
@@ -121,7 +134,7 @@ Z.addEventListener('change',function(e){var t=e.target,m=A();
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
 form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name)});
 GO.addEventListener('click',function(){if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
-Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||envoi)return;var m=A(),d=b.dataset;
+Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||envoi||saut)return;var m=A(),d=b.dataset;
  if('retour' in d)retour();
  else if(d.f){m.f=d.f;onglet='c';if(m.f!=='C'&&m.p<minP())m.p=minP();$$('.fc-tuile').forEach(function(x){x.classList.toggle('sel',x===b)});aller(suivante())}
  else if(d.p){m.p=Math.max(minP(),Math.min(MAX_P,m.p+ +d.p));rendre()}
@@ -134,20 +147,20 @@ Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e
  else if('ajout' in d){var x=neuf();x.f=d.ajout;if(!x.f)x.p=1;E.menus.push(x);E.a=E.menus.length-1;onglet='c';aller(x.f?3:1)}
  else if(d.modif){E.a=+d.modif;aller(1)}
  else if(d.vers)aller(+d.vers);
- else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;if(E.menus.length===1&&A().f!=='C'&&A().p<2)A().p=2;alerte();rendre();Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
- else if(b.id==='fc-fin'){E=vierge();garde();form.note.value='';history.replaceState({},'');aller(0,true)}});
-function retour(){if(history.state&&history.state.fc)history.back();else{var o=ordre(),i=o.indexOf(E.e);aller(i>0?o[i-1]:0,true)}}
+ else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;alerte();rendre();var s=seul();if(s)alerte('Il reste 1 personne en formule '+F[s].nom+', qui se prépare dès 2 personnes. Appuyez sur « Modifier » pour en ajouter une.');Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
+ else if(b.id==='fc-fin'){E=vierge();garde();form.note.value='';auMenu()}});
+function retour(){var h=history.state||{};if(h.i>h.b)sauter(-1);else{var o=ordre(),i=o.indexOf(E.e);aller(i>0?o[i-1]:0,true)}}
 
 /* ---------- Erreurs ---------- */
 function erreur(n,t){var p=$('#fc-e-'+n);if(!p)return;p.hidden=!t;p.textContent=t||'';(n==='jour'?$$('[name="fc-jour"]'):[$('#fc-'+n)]).forEach(function(x){if(t){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','fc-e-'+n)}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}})}
-function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
+function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
 function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
 
 /* ---------- Envoi ---------- */
 function empreinte(t){var a=5381,b=52711;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)+t.length}
 function occupe(o){envoi=o;clearTimeout(tLent);ok.disabled=o;form.setAttribute('aria-busy',o);$$('#fc-form input,#fc-form textarea,#fc-form .fc-lien,[data-retour]').forEach(function(x){x.disabled=o});
  ok.innerHTML=o?'<i class="fc-tourne" aria-hidden="true"></i>Envoi…':'Envoyer ma commande';if(o)tLent=setTimeout(function(){ok.innerHTML='<i class="fc-tourne" aria-hidden="true"></i>Encore quelques secondes…'},3500)}
-form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;alerte();
+form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)return;alerte();
  var x=E.menus.filter(manque)[0],s=seul(),v=function(n){return form[n].value.trim()},faux=[];
  ['prenom','nom','email','tel'].forEach(function(n){erreur(n)});
  if(!v('prenom'))faux.push(['prenom','Indiquez votre prénom.']);
@@ -164,17 +177,20 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi)return;al
  var sig=empreinte(JSON.stringify(d));try{if(!UID.id)UID=JSON.parse(sessionStorage.getItem('eq-fetes-envoi')||'{}')}catch(x){}if(UID.sig!==sig)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;try{sessionStorage.setItem('eq-fetes-envoi',JSON.stringify(UID))}catch(x){}
  if(navigator.onLine===false)return alerte('Vous n\'êtes pas connecté à internet. Votre commande reste ici : réessayez dès que le réseau revient.');
  occupe(true);var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},40000);
- fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){clearTimeout(mi);occupe(false);
+ fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 500;return r.json().catch(function(x){throw x&&x.name==='AbortError'?x:500})}).then(function(r){clearTimeout(mi);occupe(false);
   if(r&&r.ok)return merci(d,r);
   if(r&&(r.champ==='jour'||r.champ==='heure')){aller(4);erreur(r.champ,r.erreur);return}
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
- }).catch(function(){clearTimeout(mi);occupe(false);alerte('La connexion a coupé. Votre commande reste ici. Appuyez à nouveau sur « Envoyer ma commande » : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})});
+ }).catch(function(x){clearTimeout(mi);(x===500?Promise.resolve(true):joignable()).then(function(net){occupe(false);
+  alerte(net?'Notre service de commande ne répond pas, votre connexion n\'y est pour rien. Votre commande reste ici. Réessayez dans une minute : elle ne partira pas deux fois.':'La connexion a coupé. Votre commande reste ici. Appuyez à nouveau sur « Envoyer ma commande » : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})})});
+/* Le navigateur cache les erreurs de Google (elles ressemblent à une coupure) : si notre site, lui, répond, la panne est de notre côté */
+function joignable(){return new Promise(function(f){setTimeout(function(){f(false)},4000);fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(){f(true)},function(){f(false)})})}
 function merci(d,r){
  $('#fc-merci').innerHTML='<svg class="fc-fait" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><h3 tabindex="-1">Merci '+esc(d.prenom)+', Hirwin a votre commande</h3>'
   +'<p>Il la relit et vous la confirme par e-mail à <b>'+esc(d.email)+'</b>.'+(r.accuse?' Le détail vient de vous être envoyé.':'')+'</p>'
   +'<div class="fc-recap"><p class="fc-quand"><b>'+jTxt(d.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(d.heure)+'</b></p><p class="fc-l2">Rue du Collège 3, 5000 Namur</p>'+E.menus.map(function(x){return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p><p class="fc-l2">'+noms(x).join(', ')+'</p></div>'}).join('')+'<p class="fc-total"><span>Total</span><b>'+eur(r.total||total())+'</b></p>'+(r.ref?'<p class="fc-l2">Référence '+esc(r.ref)+'</p>':'')+'</div><button type="button" class="fc-lien" id="fc-fin">Revenir au menu des fêtes</button>';
- UID={};E.e=6;history.replaceState({fc:6},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
+ UID={};E.e=6;var h=history.state||{};history.replaceState({fc:6,i:POS,b:h.b},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
 
 /* ---------- Ce qui flotte en bas de l'écran ----------
    Pendant la commande : la barre « 3 sur 6 · Continuer » tant que sa place n'est pas visible. Sur téléphone, au menu : le bouton « Commander » lui-même, quand il sort de l'écran.
@@ -189,5 +205,6 @@ addEventListener('scroll',suivre,{passive:true});addEventListener('resize',suivr
 fetch(API).then(function(r){return r.json()}).then(function(s){var r=s&&s.reglages;if(!r)return;
  if(r.fetes_actif==='non'&&E.e!==6){if(E.e)aller(0,true);S.classList.add('fc-pause');$('.fc-go').innerHTML='<p class="fc-ferme">Les commandes en ligne sont en pause. Appelez-nous au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p>'}
  $('#fc-mot').textContent=MOT+(r.fetes_paiement==='retrait'?' Vous payez au restaurant, en venant la chercher.':r.fetes_paiement==='virement'?' Il vous envoie aussi les informations pour le virement.':'')}).catch(function(){});
+if(E.e&&history.state.fc!==E.e)history.replaceState({fc:E.e,i:POS,b:history.state.b,d:history.state.d},''); /* état réparé à l'ouverture */
 rendre();
 })();
