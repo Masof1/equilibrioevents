@@ -84,7 +84,7 @@ function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,h=(e?
 addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i>POS;POS=s.i!=null?s.i:POS+1;saut=false;
  if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();return auMenu()}if(envoi)return;
  if(n>3||n>1&&!A().f)nettoie();if(n>1&&!A().f)return auMenu();
- if(n===2&&A().f==='C')return sauter(avance?1:-1); /* à la carte : pas de question sur les personnes */
+ if(n===2&&A().f==='C')return sauter(avance&&E.e?1:-1); /* à la carte : pas de question sur les personnes ; au menu, les rangs d'avant un rechargement ne comptent plus : on recule */
  aller(n,true)});
 
 /* ---------- Rendu ---------- */
@@ -147,7 +147,7 @@ Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e
  else if('ajout' in d){var x=neuf();x.f=d.ajout;if(!x.f)x.p=1;E.menus.push(x);E.a=E.menus.length-1;onglet='c';aller(x.f?3:1)}
  else if(d.modif){E.a=+d.modif;aller(1)}
  else if(d.vers)aller(+d.vers);
- else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;alerte();rendre();var s=seul();if(s)alerte('Il reste 1 personne en formule '+F[s].nom+', qui se prépare dès 2 personnes. Appuyez sur « Modifier » pour en ajouter une.');Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
+ else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;alerte();rendre();var s=seul();if(s)alerte('La formule '+F[s].nom+' se prépare dès 2 personnes, il n\'en reste qu\'une. Appuyez sur « Modifier » pour en ajouter une.');Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
  else if(b.id==='fc-fin'){E=vierge();garde();form.note.value='';auMenu()}});
 function retour(){var h=history.state||{};if(h.i>h.b)sauter(-1);else{var o=ordre(),i=o.indexOf(E.e);aller(i>0?o[i-1]:0,true)}}
 
@@ -183,7 +183,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
  }).catch(function(x){clearTimeout(mi);(x===500?Promise.resolve(true):joignable()).then(function(net){occupe(false);
-  alerte(net?'Notre service de commande ne répond pas, votre connexion n\'y est pour rien. Votre commande reste ici. Réessayez dans une minute : elle ne partira pas deux fois.':'La connexion a coupé. Votre commande reste ici. Appuyez à nouveau sur « Envoyer ma commande » : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})})});
+  alerte(net?'Notre service de commande ne répond pas. Votre commande reste ici : réessayez dans une minute, elle ne partira pas deux fois.':'La connexion a coupé. Votre commande reste ici. Appuyez à nouveau sur « Envoyer ma commande » : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})})});
 /* Le navigateur cache les erreurs de Google (elles ressemblent à une coupure) : si notre site, lui, répond, la panne est de notre côté */
 function joignable(){return new Promise(function(f){setTimeout(function(){f(false)},4000);fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(){f(true)},function(){f(false)})})}
 function merci(d,r){
