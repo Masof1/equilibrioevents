@@ -177,7 +177,7 @@ img{display:block;max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="../_kit/nav.css?v=1812-pages">
+<link rel="stylesheet" href="../_kit/nav.css?v=1812-pages-t2112">
 <style>/* bons cadeaux : en-tête jaune commun, le reste sur crème (DA-SITE.md) */
 .ouv{position:relative;background:var(--jaune);padding:56px 0;overflow:hidden}
 .ouv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(130,80,0,.13) 118px 122px)}
@@ -198,7 +198,7 @@ h1,h2{text-wrap:balance}
 @media (max-width:640px){.tissage{height:38px}form .btn{width:100%;padding-inline:14px}}
 .montants .tuile b small,.ch small{font-size:13px}
 </style>
-<style>.eq-nouv{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer;text-align:left}.eq-nouv input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin:2px 0 0;padding:0;accent-color:currentColor}.eq-nouv small{display:block;font-size:13px;opacity:.8;margin-top:2px;font-weight:400}.eq-nouv.sous{margin-top:14px;font-size:16px;font-weight:500}</style>
+<style>.eq-nouv{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer;text-align:left}.eq-nouv input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin:2px 0 0;padding:0;accent-color:currentColor}.eq-nouv small{display:block;font-size:13px;opacity:.8;margin-top:2px;font-weight:400}.eq-nouv.sous{margin-top:14px;font-size:16px;font-weight:500}.eq-nouv-l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;margin-top:12px}.eq-nouv-l .eq-nouv{align-items:center!important;font-size:16px;font-weight:500;margin:0}.eq-nouv-l .eq-nouv input{margin:0!important}.eq-donnees{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:inherit;opacity:.75;text-decoration:underline}</style>
 </head><body>
 <header class="nv"><div class="nv-in">
  <button type="button" class="nv-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
@@ -218,8 +218,8 @@ h1,h2{text-wrap:balance}
 <section class="ouv"><div class="env">
  <div>
   <h1 class="ub">Offrez un voyage sans quitter Namur</h1>
-  <p class="lead">Ceviche, banane plantain, cocktails au pisco&nbsp;: un bon cadeau Equilibrio, c'est une soirée d'Amérique latine à partager. Choisissez le montant, ajoutez votre petit mot, le bon arrive par e-mail, prêt à offrir.</p>
-  <div class="actions"><a class="btn mag" href="#offrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Offrir un bon</a><a class="btn creux" href="#comment">Comment ça marche</a></div>
+  <p class="lead">Un repas à offrir, avec votre petit mot.</p>
+  <div class="actions"><a class="btn mag" href="#offrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Offrir un bon</a></div>
   <p class="rassure"><span><i></i>25, 50, 75 ou 100&nbsp;€</span><span><i></i>Reçu par e-mail</span><span><i></i>Sans frais ni commission</span></p>
  </div>
  <div class="bon-scene" aria-hidden="true">
@@ -233,15 +233,6 @@ h1,h2{text-wrap:balance}
 </div></section>
 
 <div class="tissage" aria-hidden="true"></div>
-<section class="sec" id="comment"><div class="env">
- <div class="titre"><h2 class="ub">Simple à offrir, joli à recevoir</h2></div>
- <ol class="etapes">
-  <li><b>Choisissez le montant</b><p>25, 50, 75 ou 100&nbsp;€, et écrivez le petit mot qui ira sur le bon.</p></li>
-  <li><b>Faites le virement</b><p>Vous recevez tout de suite le numéro de compte et la référence à indiquer.</p></li>
-  <li><b>Le bon arrive par e-mail</b><p>Dès que le virement est reçu, Hirwin vous envoie le bon&nbsp;: à imprimer ou à transférer.</p></li>
- </ol>
-</div></section>
-
 <section class="sec" id="offrir"><div class="env">
  <div class="titre"><h2 class="ub">Composez votre cadeau</h2></div>
  <div class="form-zone">
@@ -259,8 +250,8 @@ h1,h2{text-wrap:balance}
     <div class="bloc-f">
      <h3><span>2</span>Personnalisez votre bon</h3>
      <div class="champs">
-      <label class="ch large">Pour qui&nbsp;? <small>Le prénom qui sera écrit sur le bon (facultatif)</small><input id="b-pour" name="pour" maxlength="60" autocomplete="off" placeholder="Ex. Pour Julie"></label>
-      <label class="ch large">Votre petit mot <small>Facultatif, 200 signes au plus</small><textarea id="b-mot" name="mot" maxlength="200" rows="3" placeholder="Ex. Joyeux anniversaire ! On t'emmène en voyage."></textarea><span class="compte" id="b-compte">0 / 200</span></label>
+      <label class="ch large">Pour qui&nbsp;? <small>Facultatif</small><input id="b-pour" name="pour" maxlength="60" autocomplete="off" placeholder="Ex. Pour Julie"></label>
+      <label class="ch large">Votre petit mot <small>Facultatif</small><textarea id="b-mot" name="mot" maxlength="200" rows="3" placeholder="Ex. Joyeux anniversaire ! On t'emmène en voyage."></textarea><span class="compte" id="b-compte">0 / 200</span></label>
      </div>
     </div>
     <div class="bloc-f">
@@ -276,8 +267,7 @@ h1,h2{text-wrap:balance}
     <div class="envoi">
      <p class="erreur" id="b-erreur" role="alert"></p>
      <button class="btn mag" type="submit" id="b-ok">Recevoir le numéro de compte</button>
-     <label class="eq-nouv sous"><input id="b-nouv" name="sans_nouvelles" type="checkbox"><span>Je ne veux pas recevoir les nouveautés d'Equilibrio<small>Sinon, un mail de temps en temps, avec un lien pour se désinscrire.</small></span></label>
-     <p>Rien n'est payé en ligne&nbsp;: vous faites le virement depuis votre banque.</p>
+     <div class="eq-nouv-l"><label class="eq-nouv"><input id="b-nouv" name="sans_nouvelles" type="checkbox"><span>Ne pas recevoir nos nouveautés</span></label><a class="eq-donnees" href="../confidentialite.html#nouveautes" target="_blank" rel="noopener">Vos données</a></div>
     </div>
    </form>
    <div class="merci" id="b-merci" tabindex="-1">
@@ -296,13 +286,12 @@ h1,h2{text-wrap:balance}
     <div><div class="montant" id="a-montant">50<small>€</small></div><div class="pour" id="a-pour">Pour vous</div><div class="mot" id="a-mot">Un voyage en Amérique latine, sans quitter Namur.</div></div>
     <div class="bas"><span>Rue du Collège 3 · Namur</span><span>equilibrioevents.com</span></div>
    </div></div>
-   <p class="note">Le bon que vous recevrez reprend votre montant et votre petit mot.</p>
   </aside>
  </div>
 </div></section>
 
 <section class="sec" id="nos-bons"><div class="env">
- <div class="titre"><h2 class="ub">Nos bons cadeaux</h2><p>Pour un anniversaire, Noël, un merci ou juste l'envie de faire voyager quelqu'un.</p></div>
+ <div class="titre"><h2 class="ub">Nos bons cadeaux</h2></div>
  <div class="galerie bons-h4"><!-- G-0187 : visuels d'Hirwin -->
   <figure><img data-slot="bon-1" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 1" src="../img/bons/hirwin-9663-v2.webp" alt="Bon cadeau Equilibrio, modèle vert profond" width="1200" height="851" loading="lazy"></figure>
   <figure><img data-slot="bon-2" data-slot-sec="Bons cadeaux" data-slot-nom="Bon cadeau 2" src="../img/bons/hirwin-9664.webp" alt="Bon cadeau Equilibrio, modèle vert et or" width="1200" height="851" loading="lazy"></figure>
@@ -314,9 +303,9 @@ h1,h2{text-wrap:balance}
 <section class="sec"><div class="env">
  <div class="titre"><h2 class="ub">Vos questions</h2></div>
  <div class="faq">
-  <div><b>Comment l'utiliser&nbsp;?</b><p>Montrez le bon (imprimé ou sur le téléphone) au moment de l'addition, midi ou soir. Pensez à réserver votre table.</p></div>
-  <div><b>Quand vais-je recevoir le bon&nbsp;?</b><p>Dès que le virement arrive sur le compte du restaurant, en général sous un à deux jours ouvrables.</p></div>
-  <div><b>Je peux l'envoyer directement à la personne&nbsp;?</b><p>Le bon arrive chez vous&nbsp;: transférez l'e-mail ou imprimez-le pour l'offrir en main propre.</p></div>
+  <div><b>Comment l'utiliser&nbsp;?</b><p>Montrez-le à l'addition, imprimé ou sur le téléphone.</p></div>
+  <div><b>Quand vais-je recevoir le bon&nbsp;?</b><p>Dès réception du virement, sous un à deux jours ouvrables.</p></div>
+  <div><b>Je peux l'envoyer directement à la personne&nbsp;?</b><p>Oui&nbsp;: transférez l'e-mail ou imprimez le bon.</p></div>
   <div><b>Une autre question&nbsp;?</b><p>Appelez-nous au <a href="tel:+32493557727" style="white-space:nowrap">0493 55 77 27</a> ou écrivez-nous sur <a href="https://wa.me/32493557727" target="_blank" rel="noopener">WhatsApp</a>.</p></div>
  </div>
 </div></section>
@@ -366,12 +355,12 @@ function merci(d,r){
  f.hidden=true;var m=$('#b-merci');m.classList.add('vis');
  $('#m-titre').innerHTML='Merci '+esc(d.prenom)+'&nbsp;!';
  if(r.virement){var v=r.virement;
-  $('#m-texte').innerHTML='Il ne reste qu\'un virement pour votre bon de <b>'+v.montant+'&nbsp;€</b>. Ces informations sont aussi dans votre e-mail.';
-  var dl=$('#m-vir');dl.innerHTML=ligne('Montant',v.montant+' €')+ligne('Compte (IBAN)',v.iban,v.iban.replace(/\s/g,''))+(v.titulaire?ligne('Au nom de',v.titulaire):'')+ligne('Communication',v.ref,v.ref);dl.hidden=false;
-  $('#m-suite').textContent='Dès que le virement arrive, Hirwin vous envoie le bon par e-mail, à '+d.email+'.';
+  $('#m-texte').innerHTML='Il reste le virement de <b>'+(v.montant||d.montant)+'&nbsp;€</b>&nbsp;:';
+  var dl=$('#m-vir');dl.innerHTML=ligne('Montant',(v.montant||d.montant)+' €')+ligne('Compte (IBAN)',v.iban,v.iban.replace(/\s/g,''))+(v.titulaire?ligne('Au nom de',v.titulaire):'')+ligne('Communication',v.ref,v.ref);dl.hidden=false;
+  $('#m-suite').textContent='Le bon arrive par e-mail à '+d.email+' dès réception.';
  }else{
-  $('#m-texte').innerHTML='Votre demande de bon de <b>'+r.montant+'&nbsp;€</b> est arrivée chez Equilibrio (référence <b>'+esc(r.ref)+'</b>).';
-  $('#m-suite').textContent='Hirwin vous envoie très vite les coordonnées du virement à '+d.email+', puis le bon dès réception.';
+  $('#m-texte').innerHTML='Bon de <b>'+(r.montant||d.montant)+'&nbsp;€</b> demandé'+(r.ref?' (référence <b>'+esc(r.ref)+'</b>)':'')+'.';
+  $('#m-suite').textContent='Coordonnées du virement par e-mail à '+d.email+'.';
  }
  m.focus();m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }

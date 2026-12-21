@@ -289,7 +289,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 @media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}.inscr-case input::after{transition:none}}
 /* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
 </style>
-<link rel="stylesheet" href="../_kit/nav.css?v=1812-pages">
+<link rel="stylesheet" href="../_kit/nav.css?v=1812-pages-t2112">
 <style>.inscr-ch2{margin-top:16px}.inscr-anniv{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.inscr-anniv legend{padding:0}.inscr-anniv small{font-weight:500;color:var(--doux);margin-left:6px}.inscr-anniv select{min-height:52px;min-width:0;border:2px solid rgba(28,26,55,.22);border-radius:16px;background:#fff;color:var(--indigo);font:600 16px/1.2 inherit;font-family:inherit;padding:0 14px}.inscr-case{border:2px solid rgba(28,26,55,.16);padding:13px 14px!important;margin:18px 0 0!important;background:#fff}.inscr-case:has(input:checked){border-color:var(--magenta)}</style>
 </head>
 <body>
@@ -331,10 +331,10 @@ body.porte #jeu,body.porte #plateau{display:none!important}
   <label class="inscr-ch inscr-ch2" for="inscr-mail">Votre e-mail</label>
   <input id="inscr-mail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder="prenom@gmail.com" enterkeyhint="go" aria-describedby="inscr-msg">
   <p class="inscr-msg" id="inscr-msg" role="alert" aria-live="assertive"></p>
-  <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Prévenez-moi avant tout le monde</b>&nbsp;: nouveaux plats, soirées, menus de fêtes.<small>Un mail de temps en temps, désinscription à tout moment.</small></span></label>
+  <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Prévenez-moi des nouveautés</b></span></label>
   <input class="pot" name="site" id="inscr-pot" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="gros" type="submit" id="inscr-ok"><span>Jouer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p class="inscr-mention">Une adresse, un cadeau tous les 30&nbsp;jours. Le lendemain de votre visite, on vous écrit un petit merci. Votre adresse reste chez Equilibrio, jamais revendue. <a href="../confidentialite.html#jeu">Confidentialité</a></p>
+  <p class="inscr-mention">Un cadeau tous les 30&nbsp;jours par adresse. <a href="../confidentialite.html#jeu">Vos données</a></p>
  </form>
 </section>
 
