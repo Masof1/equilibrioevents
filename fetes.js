@@ -25,7 +25,7 @@ function hTxt(h){return h.replace(':00','\u00a0h').replace(':30','\u00a0h\u00a03
 function jTxt(j){return j==='2026-12-30'?'mercredi 30 décembre':'jeudi 31 décembre'}
 
 /* E.e : 0 = le menu, 1 formule, 2 personnes, 3 tapas, 4 retrait, 5 coordonnées et envoi, 6 merci */
-var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0;
+var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0,PAUSE=false; /* 21/12 · Astra : PAUSE = commandes en pause chez Hirwin, vérifiée par chaque geste */
 try{var g=JSON.parse(sessionStorage.getItem('eq-fetes')||'null');if(g&&g.menus&&g.menus.length&&g.menus.every(function(m){return (m.f===''||m.f==='C'||F[m.f])&&m.p>=1&&Array.isArray(m.t)&&m.t.every(function(k){return P[k]})&&m.q&&Object.keys(m.q).every(function(k){return P[k]})})){E=g;E.a=Math.max(0,Math.min(E.a|0,E.menus.length-1));E.e=history.state&&history.state.fc>0&&history.state.fc<6?history.state.fc:0;if(E.e>1&&!A().f)E.e=1;if(E.e===2&&A().f==='C')E.e=3}}catch(e){}
 function garde(){try{sessionStorage.setItem('eq-fetes',JSON.stringify(E))}catch(e){}}
 
@@ -45,14 +45,14 @@ function champ(n,lab,aide,attrs,large,zone){return '<div class="fc-ch'+(large?' 
 Z.innerHTML='<div class="fc-tete"><button type="button" class="fc-retour" data-retour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>Retour</button><p class="fc-rang" id="fc-rang"></p><div class="fc-jauge" aria-hidden="true"><i></i></div></div>'
  +'<div class="fc-etape" data-e="1"><h3 tabindex="-1" id="fc-t1">Quelle formule&nbsp;?</h3><div class="fc-tuiles">'+tuile('D','Découverte',eur(38)+'<small> par personne</small>','4 tapas au choix')+tuile('G','Gourmande',eur(50)+'<small> par personne</small>','6 tapas au choix')+tuile('C','À la carte','8 à 12&nbsp;€<small> le tapa</small>','Juste ce que vous voulez')+'</div></div>'
  +'<div class="fc-etape" data-e="2"><h3 tabindex="-1">Pour combien de personnes&nbsp;?</h3><p class="fc-sous" id="fc-s2"></p><div class="fc-pas fc-grand" role="group" aria-label="Nombre de personnes">'+pas('data-p="-1"',' id="fc-p" aria-live="polite"',['Une personne de moins','Une personne de plus'])+'</div></div>'
- +'<div class="fc-etape" data-e="3"><h3 tabindex="-1" id="fc-t3"></h3><p class="fc-sous" id="fc-s3"></p><div class="fc-onglets" role="group" aria-label="Menu affiché"><button type="button" data-o="c">Classique</button><button type="button" data-o="v">Végétarien</button></div><div class="fc-menus"></div></div>'
+ +'<div class="fc-etape" data-e="3"><h3 tabindex="-1" id="fc-t3"></h3><p class="fc-sous" id="fc-s3"></p><div class="fc-onglets" role="group" aria-label="Menu affiché"><button type="button" data-o="c">Classique</button><button type="button" data-o="v">Végétarien</button></div><div class="fc-menus"></div><p class="fc-allerg">Allergènes d\'un tapa (gluten, lait, fruits à coque…) : demandez-les à Hirwin au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a> avant de commander.</p></div>'
  +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> chercher votre commande&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p>'
  +'<div class="fc-ch fc-heure" id="fc-bloc-heure"><label for="fc-heure">Vers quelle heure&nbsp;?</label><select id="fc-heure">'+heures+'</select><p class="fc-err" id="fc-e-heure" hidden></p></div></div>'
  +'<div class="fc-etape" data-e="5"><h3 tabindex="-1">À quel nom&nbsp;?</h3><form id="fc-form" novalidate><div class="fc-champs">'
  +champ('prenom','Prénom','','maxlength="40" autocomplete="given-name"')+champ('nom','Nom','','maxlength="60" autocomplete="family-name"')
  +champ('email','E-mail','La confirmation arrive ici','type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false"',1)
  +champ('tel','Téléphone','Facultatif','type="tel" inputmode="tel" maxlength="30" autocomplete="tel"',1)
- +champ('note','Une remarque&nbsp;?','Facultatif','maxlength="500" placeholder="Une allergie, une précision…"',1,1)
+ +champ('note','Une remarque&nbsp;?','Facultatif','maxlength="500" placeholder="Une allergie, une précision…"',1,1)+'<p class="fc-allerg">Allergènes d\'un tapa (gluten, lait, fruits à coque…) : demandez-les à Hirwin au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a> avant de commander. Une allergie&nbsp;? Notez-la ci-dessus.</p>'
  +'<label class="fc-pot" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label></div>'
  +'<aside class="fc-ticket" aria-label="Votre commande"><p class="fc-quand" id="fc-quand"></p><div id="fc-lignes"></div><div class="fc-plus" id="fc-plus"></div><p class="fc-total"><span>Total</span><b id="fc-total"></b></p><div class="fc-alerte" id="fc-alerte" role="alert" hidden></div>'
  +'<button type="submit" class="btn mag" id="fc-ok">Envoyer ma commande</button><p class="fc-note" id="fc-mot">Hirwin relit votre commande et vous la confirme par e-mail.</p></aside></form></div>'
@@ -82,16 +82,18 @@ function suivante(){var m=A();if(E.e===1)return m.f==='C'?3:2;if(E.e===2)return 
 function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,h=(e?Z:S).getBoundingClientRect().top;
  if(h<70||h>innerHeight*.3)(e?Z:S).scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
 addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i>POS;POS=s.i!=null?s.i:POS+1;saut=false;
- if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();return auMenu()}if(envoi)return;
+ if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();return auMenu()}if(envoi)return;if(PAUSE){if(E.e)aller(0,true);return}
  if(n>3||n>1&&!A().f)nettoie();if(n>1&&!A().f)return auMenu();
  if(n===2&&A().f==='C')return sauter(avance&&E.e?1:-1); /* à la carte : pas de question sur les personnes ; au menu, les rangs d'avant un rechargement ne comptent plus : on recule */
  aller(n,true)});
 
 /* ---------- Rendu ---------- */
 /* un menu ajouté puis abandonné disparaît */
-function nettoie(){if(E.menus.length<2)return;var a=A();E.menus=E.menus.filter(function(x){return x.f&&nb(x)});if(!E.menus.length)E.menus=[neuf()];E.a=Math.max(0,E.menus.indexOf(a))}
+/* 21/12 · Astra : une formule modifiée puis abandonnée (laissée vide ou incomplète) reprend son état d'avant au lieu de disparaître */
+function rends(){var o=E.mod;if(!o)return;E.mod=null;var x=E.menus[o.i];if(x&&manque(x))E.menus[o.i]=o.m}
+function nettoie(){rends();if(E.menus.length<2)return;var a=A();E.menus=E.menus.filter(function(x){return x.f&&nb(x)});if(!E.menus.length)E.menus=[neuf()];E.a=Math.max(0,E.menus.indexOf(a))}
 function rendre(){
- if(E.e===5)nettoie();
+ if(E.e===5||E.e===4)nettoie();
  var e=E.e,m=A(),c=m.f==='C',mq=manque(m),plusieurs=E.menus.length>1,o=ordre();
  S.classList.toggle('fc-cours',e>0);Z.hidden=!e;S.setAttribute('data-fc',e);
  $$('.fc-etape').forEach(function(x){x.hidden=+x.getAttribute('data-e')!==e});
@@ -132,9 +134,9 @@ Z.addEventListener('change',function(e){var t=e.target,m=A();
   if(i>=0)m.t.splice(i,1);else if(m.t.length>=F[m.f].n){t.checked=false;refuse();etat('Déjà '+F[m.f].n+'. Décochez-en un pour changer.');tPlein=setTimeout(function(){etat()},3200);return}else m.t.push(t.value);rendre()}
  else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
-form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name)});
-GO.addEventListener('click',function(){if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
-Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||envoi||saut)return;var m=A(),d=b.dataset;
+form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name);var w=Z.querySelector('[data-wa]');if(w)w.href=whatsapp()});
+GO.addEventListener('click',function(){if(PAUSE)return;if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
+Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||envoi||saut)return;if(PAUSE){if(E.e)aller(0,true);return}var m=A(),d=b.dataset;
  if('retour' in d)retour();
  else if(d.f){m.f=d.f;onglet='c';if(m.f!=='C'&&m.p<minP())m.p=minP();$$('.fc-tuile').forEach(function(x){x.classList.toggle('sel',x===b)});aller(suivante())}
  else if(d.p){m.p=Math.max(minP(),Math.min(MAX_P,m.p+ +d.p));rendre()}
@@ -145,7 +147,7 @@ Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e
   if(E.e===4){if(!E.jour){erreur('jour','Choisissez le mercredi 30 ou le jeudi 31.');return refuse()}if(!E.heure){erreur('heure','Choisissez une heure, même à peu près.');$('#fc-heure').focus();return refuse()}}
   aller(suivante())}
  else if('ajout' in d){var x=neuf();x.f=d.ajout;if(!x.f)x.p=1;E.menus.push(x);E.a=E.menus.length-1;onglet='c';aller(x.f?3:1)}
- else if(d.modif){E.a=+d.modif;aller(1)}
+ else if(d.modif){E.a=+d.modif;E.mod={i:E.a,m:JSON.parse(JSON.stringify(A()))};aller(1)}
  else if(d.vers)aller(+d.vers);
  else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;alerte();rendre();var s=seul();if(s)alerte('La formule '+F[s].nom+' se prépare dès 2 personnes, il n\'en reste qu\'une. Appuyez sur « Modifier » pour en ajouter une.');Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
  else if(b.id==='fc-fin'){E=vierge();garde();form.note.value='';auMenu()}});
@@ -153,14 +155,17 @@ function retour(){var h=history.state||{};if(h.i>h.b)sauter(-1);else{var o=ordre
 
 /* ---------- Erreurs ---------- */
 function erreur(n,t){var p=$('#fc-e-'+n);if(!p)return;p.hidden=!t;p.textContent=t||'';(n==='jour'?$$('[name="fc-jour"]'):[$('#fc-'+n)]).forEach(function(x){if(t){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','fc-e-'+n)}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}})}
-function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
-function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
+function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" data-wa target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
+function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.email.value.trim()?'\nE-mail : '+form.email.value.trim():'')+(form.tel.value.trim()?'\nTéléphone : '+form.tel.value.trim():'')+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
+/* 21/12 · Astra : le message WhatsApp de secours est refait au clic et à chaque saisie, avec ce qui est écrit à ce moment-là */
+Z.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)a.href=whatsapp()},true);
 
 /* ---------- Envoi ---------- */
 function empreinte(t){var a=5381,b=52711;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)+t.length}
 function occupe(o){envoi=o;clearTimeout(tLent);ok.disabled=o;form.setAttribute('aria-busy',o);$$('#fc-form input,#fc-form textarea,#fc-form .fc-lien,[data-retour]').forEach(function(x){x.disabled=o});
  ok.innerHTML=o?'<i class="fc-tourne" aria-hidden="true"></i>Envoi…':'Envoyer ma commande';if(o)tLent=setTimeout(function(){ok.innerHTML='<i class="fc-tourne" aria-hidden="true"></i>Encore quelques secondes…'},3500)}
 form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)return;alerte();
+  if(PAUSE||Date.now()>=FIN)return alerte('Les commandes en ligne sont '+(PAUSE?'en pause':'closes')+'. Appelez-nous au '+TEL+' : on prend votre commande par téléphone.');
  var x=E.menus.filter(manque)[0],s=seul(),v=function(n){return form[n].value.trim()},faux=[];
  ['prenom','nom','email','tel'].forEach(function(n){erreur(n)});
  if(!v('prenom'))faux.push(['prenom','Indiquez votre prénom.']);
@@ -203,7 +208,7 @@ addEventListener('scroll',suivre,{passive:true});addEventListener('resize',suivr
 
 /* Réglages d'Hirwin : commandes en pause, mode de paiement (rien n'est affiché tant qu'il n'a pas choisi) */
 fetch(API).then(function(r){return r.json()}).then(function(s){var r=s&&s.reglages;if(!r)return;
- if(r.fetes_actif==='non'&&E.e!==6){if(E.e)aller(0,true);S.classList.add('fc-pause');$('.fc-go').innerHTML='<p class="fc-ferme">Les commandes en ligne sont en pause. Appelez-nous au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p>'}
+ if(r.fetes_actif==='non'&&E.e!==6){PAUSE=true;if(E.e)aller(0,true);S.classList.add('fc-pause');$('.fc-go').innerHTML='<p class="fc-ferme">Les commandes en ligne sont en pause. Appelez-nous au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p>'}
  $('#fc-mot').textContent=MOT+(r.fetes_paiement==='retrait'?' Vous payez au restaurant, en venant la chercher.':r.fetes_paiement==='virement'?' Il vous envoie aussi les informations pour le virement.':'')}).catch(function(){});
 if(E.e&&history.state.fc!==E.e)history.replaceState({fc:E.e,i:POS,b:history.state.b,d:history.state.d},''); /* état réparé à l'ouverture */
 rendre();

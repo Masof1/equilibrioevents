@@ -15,7 +15,7 @@
 <link rel="icon" href="../../img/logo-equilibrio.png">
 <link rel="preload" href="../../_kit/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../_kit/polices/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../_kit/polices/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../_kit/site.css?v=2112-retouches">
-<link rel="stylesheet" href="../../fetes.css?v=1812-pages">
+<link rel="stylesheet" href="../../fetes.css?v=1812-pages-c2112">
 </head>
 <body class="pg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -77,6 +77,7 @@
   <div class="fetes-carte"><h3>Menu classique</h3><ul><li data-t="croquettes"><div><b>Croquettes de manioc (3 pièces)</b><span>Cœur de morbier, salade coleslaw et mayo maison</span></div><em>10&nbsp;€</em></li><li data-t="corviche"><div><b>Corviche</b><span>3 boulettes de banane plantain, scampis et sauce cacahuète à la truffe, coleslaw</span></div><em>12&nbsp;€</em></li><li data-t="chicharron"><div><b>Chicharrón de porc</b><span>Braisé croustillant, stoemp au pak-choï</span></div><em>12&nbsp;€</em></li><li data-t="papa"><div><b>Papa rellena</b><span>Pâte de pomme de terre farcie façon butter chicken et pico de gallo</span></div><em>10&nbsp;€</em></li><li data-t="empanadas"><div><b>Empanadas (3 pièces)</b><span>Effiloché porc et bœuf, légumes d'hiver, sauce piquante</span></div><em>12&nbsp;€</em></li><li data-t="ailes"><div><b>Ailes de poulet BBQ (8 pièces)</b><span>Deux sauces, thaï épicée et piment jaune, avec des légumes croquants</span></div><em>10&nbsp;€</em></li></ul></div>
   <div class="fetes-carte vege"><h3>Menu végétarien</h3><ul><li data-t="croquettes"><div><b>Croquettes de manioc (3 pièces)</b><span>Cœur de morbier, salade coleslaw et mayo maison</span></div><em>10&nbsp;€</em></li><li data-t="patacones"><div><b>Patacones de banane plantain</b><i class="vg" title="Végane">végane</i><span>Guacamole et pico de gallo à la pomme Granny</span></div><em>8&nbsp;€</em></li><li data-t="steak"><div><b>Steak végétarien et sa mousseline</b><i class="vg" title="Végane">végane</i><span>Céleri-rave, agrumes, huile d'olive et raifort</span></div><em>10&nbsp;€</em></li><li data-t="papavege"><div><b>Papa rellena végétarienne</b><i class="vg" title="Végane">végane</i><span>Curry de légumes, oignon, panais, pleurotes, poireau</span></div><em>10&nbsp;€</em></li><li data-t="empanadasvege"><div><b>Empanadas végétariennes</b><span>Ricotta, feta, champignons, oignons et épinards</span></div><em>10&nbsp;€</em></li><li data-t="terrine"><div><b>Terrine de champignons</b><span>Lentilles, noix et betterave, confiture de coing</span></div><em>9&nbsp;€</em></li></ul></div>
  </div>
+ <p class="fetes-allerg"><b>Allergènes</b> · Pour connaître les allergènes d'un tapa (gluten, lait, œuf, fruits à coque…), appelez Hirwin au <a href="tel:+32493557727">0493&nbsp;55&nbsp;77&nbsp;27</a> avant de commander. Une allergie&nbsp;? Notez-la dans votre commande.</p>
  <div id="fetes-commande" hidden></div>
  <div class="fetes-pied">
   <div class="fetes-depliant"><a href="../../img/fetes/depliant-1.webp" target="_blank" rel="noopener"><img src="../../img/fetes/depliant-1.webp" alt="Dépliant du menu des fêtes, page des plats" loading="lazy" width="1600" height="1131"></a><span>Voir le dépliant</span></div>
@@ -93,10 +94,10 @@
 <div class="k-barre" role="navigation" aria-label="Actions rapides"><a class="kb-a" href="tel:+32493557727" id="kb-commander">Commander par téléphone</a></div>
 <script src="../../eq-source.js?v=1812" defer></script>
 <script src="../../parcours.js?v=1812" defer></script>
-<script src="../../eq.js?v=1812-pages-accord-2112" defer></script>
+<script src="../../eq.js?v=1812-pages-accord-2112-c2112" defer></script>
 
 <script src="../../_kit/v2.js" defer></script>
 <script src="../../_kit/nav.js?v=1812-pages" defer></script>
-<script src="../../fetes.js?v=1812-pages" defer></script>
+<script src="../../fetes.js?v=1812-pages-c2112" defer></script>
 <script>/* la barre du bas lance la commande en ligne dès qu'elle est prête */addEventListener('load',function(){var g=document.querySelector('.fc-go'),b=document.getElementById('fc-go'),k=document.getElementById('kb-commander');if(!k||!g||g.hidden||!b)return;k.textContent='Commander';k.href='#fetes';[k,document.querySelector('[data-fc]')].forEach(function(x){if(x)x.addEventListener('click',function(e){e.preventDefault();b.click()})})})</script>
 </body></html>

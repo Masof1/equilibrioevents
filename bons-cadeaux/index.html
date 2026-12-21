@@ -376,8 +376,10 @@ function merci(d,r){
  m.focus();m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copie]');if(!b)return;
- var t=b.getAttribute('data-copie'),fin=function(){b.textContent='Copié';b.classList.add('ok');setTimeout(function(){b.textContent='Copier';b.classList.remove('ok')},1800)};
- if(navigator.clipboard)navigator.clipboard.writeText(t).then(fin,fin);else fin()});
+ /* 21/12 · Astra : « Copié » seulement si la copie a marché ; sinon le texte est sélectionné pour une copie à la main */
+ var t=b.getAttribute('data-copie'),dit=function(x,ok){b.textContent=x;b.classList.toggle('ok',ok);clearTimeout(b._t);b._t=setTimeout(function(){b.textContent='Copier';b.classList.remove('ok')},ok?1800:4000)},
+  fin=function(){dit('Copié',true)},rate=function(){var z=b.previousElementSibling,dd=z&&z.querySelector('dd');try{var g=getSelection(),r=document.createRange();r.selectNodeContents(dd||z);g.removeAllRanges();g.addRange(r)}catch(x){}dit('Sélectionné : copiez-le',false)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(fin,rate);else rate()});
 /* Visuels des bons choisis par Hirwin (espace › Photos › Bons cadeaux) et bons en pause */
 fetch(API).then(function(r){return r.json()}).then(function(s){if(!s||!s.ok)return;var em=s.emplacements||{};
  document.querySelectorAll('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(em[k]){var o=i.src;i.onerror=function(){i.onerror=null;i.src=o};i.src='https://lh3.googleusercontent.com/d/'+encodeURIComponent(em[k])+'=w1400'}});

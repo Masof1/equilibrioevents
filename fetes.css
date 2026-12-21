@@ -185,3 +185,9 @@
  .fc-onglets{grid-template-columns:minmax(0,1fr);border-radius:18px}.fc-tuile,.fc-champs,.fc-jours{grid-template-columns:minmax(0,1fr)}.t-prix{grid-column:1;grid-row:auto;text-align:left}.fc-tete{flex-wrap:wrap}.fc-grand button{width:48px}.fc-grand output{min-width:56px}.fc-quand{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.fc-suivi.non,.fc-fait path{animation:none}.fc-etape,.fc-heure,.fc-jauge i,.fc-tuile,.fc-pas button,.fc-retour svg{transition:none}.fc-tourne{animation-duration:1.6s}}
+/* 21/12 · allergènes, information avant l'achat */
+.fetes-allerg{margin:18px 0 0;font-size:15px;line-height:1.5;color:inherit;opacity:.92;max-width:62ch}
+.fetes-allerg b{font-weight:800}
+.fetes-allerg a,.fc-allerg a{color:inherit;font-weight:700;text-underline-offset:3px;white-space:nowrap}
+.fc-cours .fetes-allerg{display:none}
+.fc-allerg{grid-column:1/-1;margin:14px 0 0;font-size:14px;line-height:1.5;opacity:.85}
