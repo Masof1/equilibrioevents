@@ -1307,3 +1307,33 @@ html.js body:not(.pg) .nv-plan{display:none}
 @media (max-width:380px){.eq-h th,.eq-h td{font-size:13px}
 }
 
+/* 21/12 · retouches de Mathys : avis qui défilent remis, « Horaires et accès » plus lisible (téléphone d'abord) */
+#avis #k-avis{margin-top:34px;text-align:left}
+#avis .k-avis-tete{display:none}
+#avis .k-rail{max-width:none;padding-inline:0}
+#avis .k-source{max-width:none;padding-inline:0;margin-top:0}
+.eq-h-fetes{display:flex;gap:12px;align-items:flex-start;margin:0 0 22px;padding:14px 16px;border:1.5px solid var(--magenta);border-radius:14px;background:var(--papier);color:var(--indigo);font-weight:700;font-size:16px;line-height:1.45;text-wrap:pretty}
+.eq-h-fetes[hidden]{display:none}
+.eq-h-fetes svg{width:22px;height:22px;flex:none;color:var(--magenta);margin-top:1px}
+.eq-h-fetes:not([hidden])~#eq-h-jours{display:none}
+.eq-h{width:calc(100% + 24px);margin:0 -12px;border-collapse:separate;border-spacing:0}
+.eq-h th:first-child{padding-left:12px}
+.eq-h td:last-child,.eq-h thead th:last-child{padding-right:12px}
+.eq-h th,.eq-h td{vertical-align:middle}
+.eq-h tbody th{font-weight:700}
+.eq-h td.ferme,.eq-h tr.auj td.ferme{color:var(--doux);font-weight:400}
+.eq-h tr.auj th,.eq-h tr.auj td{background:rgba(200,23,93,.07);border-bottom-color:transparent}
+.eq-h tr.auj th{border-radius:12px 0 0 12px}
+.eq-h tr.auj td:last-child{border-radius:0 12px 12px 0}
+.eq-h tr:has(+tr.auj) th,.eq-h tr:has(+tr.auj) td{border-bottom-color:transparent}
+.eq-h tr.auj th::after{content:"aujourd'hui";display:block;width:auto;margin-top:1px;padding:0;background:none;color:var(--magenta);font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;border-radius:0}
+.eq-coord p.eq-adr{align-items:flex-start}
+.eq-coord .eq-adr>svg{margin-top:3px}
+.eq-adr>span{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.eq-adr b{font-weight:700;color:var(--indigo)}
+.eq-adr small{font-size:16px;color:var(--doux)}
+.eq-coord .eq-itin{gap:6px;color:var(--magenta);text-decoration:none;margin:0 0 -10px}
+.eq-coord .eq-itin svg{width:18px;height:18px;margin:0;color:currentColor;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.eq-coord .eq-itin:hover svg{transform:translateX(3px)}}
+@media (max-width:640px){.statut2{display:flex;align-items:flex-start;border-radius:14px;line-height:1.4}.statut2 i{flex:none;margin-top:.45em}}
+@media (max-width:640px){#avis{overflow-x:clip}#avis #k-avis{margin-inline:calc(50% - 50vw)}#avis .k-source{padding-inline:18px}}

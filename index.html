@@ -19,7 +19,7 @@
 <link rel="icon" href="img/logo-equilibrio.png">
 <link rel="preload" as="image" href="img/v2/arche-bol.webp" imagesrcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" imagesizes="(max-width:640px) 62vw, 30vw">
 <!-- v2 du 01/12/2026 : photos du Drive partagé par Equilibrio (photographes du restaurant ; jamais le dossier du 25 janvier). Réglages lus sur le serveur Google Apps Script du site (eq.js). Noms de plats : uniquement ceux que citent les avis Google (cités mot pour mot). « Restaurant · Traiteur » : lu sur la vitrine (photo de la façade). Plan : Google Maps intégré (01/12/2026). -->
-<link rel="stylesheet" href="_kit/site.css?v=1812-pages">
+<link rel="stylesheet" href="_kit/site.css?v=2112-retouches">
 <script>document.documentElement.classList.add('js');/* ancres parties dans une sous-page (réseaux, e-mails, QR) : on y emmène, étiquettes de suivi gardées */
 (function(){function va(h){var v={'reserver':'reserver/','fetes':'traiteur/fetes/','fetes-commande':'traiteur/fetes/#fetes-commande','regime':'carte/#regime','voyages':'carte/deux-voyages/','ceviche-tiradito':'carte/deux-voyages/#ceviche-tiradito','origines':'carte/nos-produits/'}[h]||(/^f-[a-z]+$/.test(h)?'carte/nos-produits/#'+h:'');
 if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}}
@@ -127,27 +127,28 @@ va(location.hash.slice(1));addEventListener('hashchange',function(){va(location.
  <h2 class="ub" id="avis-titre">« un magnifique voyage culinaire sans quitter Namur »</h2>
  <p class="ac-auteur">Steph P., avis Google</p>
  <p class="ac-note"><span class="et" aria-hidden="true">★★★★★</span><b>4,8 sur 5</b><a href="https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1" target="_blank" rel="noopener">Lire les 364 avis Google</a></p>
- <div class="ac-mots"><blockquote><p>« Il nous accueille avec gentillesse, comme des amis. »</p><cite><img src="img/avis/nathalie-l.webp" alt="" width="36" height="36" loading="lazy">Nathalie L.</cite></blockquote><blockquote><p>« Les plats sont aussi beaux que délicieux, préparés avec des ingrédients frais et parfaitement assaisonnés. »</p><cite><img src="img/avis/fridgeirr-g.webp" alt="" width="36" height="36" loading="lazy">Fridgeirr G.</cite></blockquote><blockquote><p>« Le personnel et le chef sont toujours souriants, disponibles et aux petits soins. »</p><cite><img src="img/avis/stephanie-c.webp" alt="" width="36" height="36" loading="lazy">stéphanie c.</cite></blockquote></div>
+ <div id="k-avis"></div>
 </div></section>
 <section class="ac" id="infos"><div class="env eq-infos">
  <div>
   <h2 class="ub">Horaires et accès</h2>
   <p class="statut2" id="statut2"><i></i><span>Midi du mercredi au samedi · soir du mardi au samedi</span></p>
+  <p class="eq-h-fetes" id="eq-h-fetes" role="note" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span></span></p>
   <table class="eq-h">
    <thead><tr><th></th><th>Midi</th><th>Soir</th></tr></thead>
    <tbody id="eq-h-corps">
-   <tr><th>lundi</th><td class="ferme">fermé</td><td class="ferme">fermé</td></tr>
-   <tr><th>mardi</th><td class="ferme">—</td><td>18 h 30 – 21 h</td></tr>
+   <tr><th>lundi</th><td class="ferme" colspan="2">fermé</td></tr>
+   <tr><th>mardi</th><td class="ferme">fermé</td><td>18 h 30 – 21 h</td></tr>
    <tr><th>mercredi</th><td>11 h 30 – 14 h 30</td><td>18 h 30 – 21 h</td></tr>
    <tr><th>jeudi</th><td>11 h 30 – 14 h 30</td><td>18 h 30 – 21 h 30</td></tr>
    <tr><th>vendredi</th><td>11 h 30 – 15 h</td><td>18 h 30 – 21 h 30</td></tr>
    <tr><th>samedi</th><td>11 h 30 – 15 h</td><td>18 h 30 – 21 h 30</td></tr>
-   <tr><th>dimanche</th><td class="ferme">fermé</td><td class="ferme">fermé</td></tr>
+   <tr><th>dimanche</th><td class="ferme" colspan="2">fermé</td></tr>
    </tbody>
   </table>
   <a class="btn mag" href="reserver/">Réserver une table</a>
   <div class="eq-coord">
-   <p><svg><use href="#i-lieu"/></svg><span>Rue du Collège 3, 5000 Namur · à deux pas de l'église Saint-Loup</span></p>
+   <p class="eq-adr"><svg><use href="#i-lieu"/></svg><span><b>Rue du Collège 3, 5000 Namur</b><small>à deux pas de l'église Saint-Loup</small><a class="eq-itin" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4636499,4.8637092" target="_blank" rel="noopener">Itinéraire<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></p>
    <p><svg><use href="#i-tel"/></svg><a href="tel:+32493557727">0493 55 77 27</a></p>
    <p><svg><use href="#i-wa"/></svg><a href="https://wa.me/32493557727" target="_blank" rel="noopener">WhatsApp</a></p>
    <p><svg><use href="#i-mail"/></svg><a href="mailto:equilibriobe@gmail.com">equilibriobe@gmail.com</a></p>
@@ -167,7 +168,16 @@ va(location.hash.slice(1));addEventListener('hashchange',function(){va(location.
 <div class="k-barre" role="navigation" aria-label="Actions rapides"><a class="kb-a" href="reserver/">Réserver une table</a><a class="kb-tel" href="tel:+32493557727" aria-label="Appeler Equilibrio, 0493 55 77 27"><svg><use href="#i-tel"/></svg></a></div>
 <script src="eq-source.js?v=1812" defer></script>
 <script src="parcours.js?v=1812" defer></script>
-<script src="eq.js?v=1812-pages-accord" defer></script>
-<script src="_kit/v2.js" defer></script>
+<script src="eq.js?v=1812-pages-accord-2112" defer></script>
+<script>
+window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
+ source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[
+ {n:'Steph P.',img:'img/avis/steph-p.webp',s:5,d:'il y a 5 mois',t:'Un accueil chaleureux, une cuisine d\'ailleurs aux mille saveurs parfaitement maîtrisées, un conseil sans failles en cas de doute existentiel sur un choix (mmh, ces paniers de plantain en entrée !), ou comment faire un magnifique voyage culinaire sans quitter Namur (jusqu\'au thé glacé maison et au dessert, à se damner) ! […] Muchísimas gracias! 🙏'},
+ {n:'Nathalie L.',img:'img/avis/nathalie-l.webp',s:5,d:'il y a 2 mois',t:'Manger chez Hirwin est toujours une merveilleuse expérience ! Sa cuisine nous fait voyager en Amérique du Sud. Il nous accueille avec gentillesse, comme des amis. Si vous ne connaissez pas encore ce resto, foncez, vous ne le regretterez pas ! Et goûter le pisco sour en apéro, c\'est une tuerie !'},
+ {n:'Fridgeirr G.',img:'img/avis/fridgeirr-g.webp',s:5,d:'il y a 2 mois',t:'Nous avons passé un excellent moment chez Equilibrio ce midi. Les plats sont aussi beaux que délicieux, préparés avec des ingrédients frais et parfaitement assaisonnés. Le service est particulièrement agréable et attentionné. […] C\'est l\'adresse idéale pour se faire plaisir tout en mangeant sainement et équilibré. Les assiettes sont généreuses et l\'accueil donne envie de revenir.'},
+ {n:'stéphanie c.',img:'img/avis/stephanie-c.webp',s:5,d:'il y a un mois',t:'C\'est à chaque fois un plaisir d\'y aller. La cuisine est gourmande, colorée, le mariage de produits locaux et de saveurs equatorienne est juste sublime. Le personnel et le chef sont toujours souriants, disponibles et aux petits soins.'},
+ {n:'Caroline B.',img:'img/avis/caroline-b.webp',s:5,d:'il y a 3 mois',t:'Super expérience ! […] Le concept de tapas à partager est plaisant. Le personnel est adorable, très souriant, avec le sens de l’humour, accueillant et chaleureux. La nourriture était super bonne, la recette des Bruschetta : incroyable ! C’est l’occasion de découvrir de nouvelles saveurs 😍. […] L’ambiance est sympa, la musique latine était très sympa à écouter. […]'}]};
+</script>
+<script src="_kit/v2.js?v=2112" defer></script>
 <script src="_kit/nav.js?v=1812-pages" defer></script>
 </body></html>

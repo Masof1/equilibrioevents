@@ -31,7 +31,7 @@ function horaires(){
  tb.innerHTML=ordre.map(function(j){var m=plages(R['midi_'+j]),s=plages(R['soir_'+j]);
   function c(p,t){return p.length?'<td>'+p.map(function(x){return hh(x[0])+' – '+hh(x[1])}).join('<br>')+'</td>':'<td class="ferme">'+t+'</td>'}
   var ferme=!m.length&&!s.length;
-  return '<tr'+(j===auj?' class="auj"':'')+'><th>'+JL[j]+'</th>'+c(m,'fermé')+c(s,'fermé')+'</tr>'}).join('');
+  return '<tr'+(j===auj?' class="auj"':'')+'><th>'+JL[j]+'</th>'+(ferme?'<td class="ferme" colspan="2">fermé</td>':c(m,'fermé')+c(s,'fermé'))+'</tr>'}).join('');
  var fermes=ordre.filter(function(j){return !services(j).length}).map(function(j){return JL[j]});
  var fj=fermes.length?'Fermé le '+fermes.join(' et le '):'Ouvert tous les jours';
  $$('[data-fermes]').forEach(function(e){e.textContent=fj});
@@ -50,6 +50,7 @@ function bandeau(){
  if(CONGES&&auj<=CONGES.b){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
   txt=(auj>=CONGES.a?'En congés jusqu\'au '+dateCourte(CONGES.b):'Congés du '+dateCourte(CONGES.a)+' au '+dateCourte(CONGES.b))+' · réouverture le '+dateLongue(r);msg=R.conges_message||''}
  else if(R.annonce)txt=R.annonce;
+ var hf=$('#eq-h-fetes');if(hf){var fe=(CONGES&&auj<=CONGES.b);hf.hidden=!fe;hf.querySelector('span').textContent=fe?txt:''}   /* 21/12 : fermetures des fêtes visibles dans « Horaires et accès » */
  b.hidden=!txt;var sp=b.querySelector('span');sp.textContent=txt;if(msg){var m=document.createElement('span');m.className='a-msg';m.textContent=' · '+msg;sp.appendChild(m)}   /* au téléphone, les sous-pages gardent les dates seules */
 }
 function liens(){
