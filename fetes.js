@@ -25,7 +25,7 @@ function hTxt(h){return h.replace(':00','\u00a0h').replace(':30','\u00a0h\u00a03
 function jTxt(j){return j==='2026-12-30'?'mercredi 30 décembre':'jeudi 31 décembre'}
 
 /* E.e : 0 = le menu, 1 formule, 2 personnes, 3 tapas, 4 retrait, 5 coordonnées et envoi, 6 merci */
-var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0,PAUSE=false; /* 21/12 · Astra : PAUSE = commandes en pause chez Hirwin, vérifiée par chaque geste */
+var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0,PAUSE=false,FERME=''; /* 21/12 · Astra : PAUSE = commandes en pause chez Hirwin, vérifiée par chaque geste. 22/12 : FERME = le serveur vient de répondre « fermé » à l'envoi, le client reste devant sa commande et ce message */
 try{var g=JSON.parse(sessionStorage.getItem('eq-fetes')||'null');if(g&&g.menus&&g.menus.length&&g.menus.every(function(m){return (m.f===''||m.f==='C'||F[m.f])&&m.p>=1&&Array.isArray(m.t)&&m.t.every(function(k){return P[k]})&&m.q&&Object.keys(m.q).every(function(k){return P[k]})})){E=g;E.a=Math.max(0,Math.min(E.a|0,E.menus.length-1));E.e=history.state&&history.state.fc>0&&history.state.fc<6?history.state.fc:0;if(E.e>1&&!A().f)E.e=1;if(E.e===2&&A().f==='C')E.e=3}}catch(e){}
 function garde(){try{sessionStorage.setItem('eq-fetes',JSON.stringify(E))}catch(e){}}
 
@@ -164,7 +164,7 @@ Z.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
 function empreinte(t){var a=5381,b=52711;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)+t.length}
 function occupe(o){envoi=o;clearTimeout(tLent);ok.disabled=o;form.setAttribute('aria-busy',o);$$('#fc-form input,#fc-form textarea,#fc-form .fc-lien,[data-retour]').forEach(function(x){x.disabled=o});
  ok.innerHTML=o?'<i class="fc-tourne" aria-hidden="true"></i>Envoi…':'Envoyer ma commande';if(o)tLent=setTimeout(function(){ok.innerHTML='<i class="fc-tourne" aria-hidden="true"></i>Encore quelques secondes…'},3500)}
-form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)return;alerte();
+form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)return;alerte();if(FERME)return alerte(FERME);
   if(PAUSE||Date.now()>=FIN)return alerte('Les commandes en ligne sont '+(PAUSE?'en pause':'closes')+'. Appelez-nous au '+TEL+' : on prend votre commande par téléphone.');
  var x=E.menus.filter(manque)[0],s=seul(),v=function(n){return form[n].value.trim()},faux=[];
  ['prenom','nom','email','tel'].forEach(function(n){erreur(n)});
@@ -177,13 +177,14 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
  if(x)return alerte((x.f?titre(x):'Un menu')+' : '+(x.f==='C'||!x.f?'rien n\'est choisi.':manque(x)>0?'il manque '+pl(manque(x),'tapa')+'.':'il y a '+pl(-manque(x),'tapa')+' de trop.')+' Appuyez sur « Modifier ».');
  if(s)return alerte('La formule '+F[s].nom+' se prépare dès 2 personnes. Appuyez sur « Modifier » pour en ajouter une.');
  if(!E.jour||!E.heure)return aller(4);
- var d={type:'commande',menus:E.menus.map(function(m){return m.f==='C'?{f:'C',q:m.q}:{f:m.f,p:m.p,t:m.t}}),jour:E.jour,heure:E.heure,prenom:v('prenom'),nom:v('nom'),email:v('email'),tel:v('tel'),note:v('note'),site:form.site.value,src:window.eqSource&&window.eqSource()};
- /* même commande renvoyée (coupure, page rechargée) : même numéro d'envoi, le serveur n'en garde qu'une. Seule une empreinte est gardée, pas les données */
- var sig=empreinte(JSON.stringify(d));try{if(!UID.id)UID=JSON.parse(sessionStorage.getItem('eq-fetes-envoi')||'{}')}catch(x){}if(UID.sig!==sig)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;try{sessionStorage.setItem('eq-fetes-envoi',JSON.stringify(UID))}catch(x){}
+ var d={type:'commande',menus:E.menus.map(function(m){return m.f==='C'?{f:'C',q:m.q}:{f:m.f,p:m.p,t:m.t}}),jour:E.jour,heure:E.heure,prenom:v('prenom'),nom:v('nom'),email:v('email'),tel:v('tel'),note:v('note'),site:form.site.value};
+ /* même commande renvoyée (coupure, page rechargée) : même numéro d'envoi, le serveur n'en garde qu'une. Seule une empreinte est gardée, pas les données. La provenance n'y entre pas (22/12 : activer « ne pas me suivre » entre deux envois changeait le numéro, donc commande en double) */
+ var sig=empreinte(JSON.stringify(d));try{if(!UID.id)UID=JSON.parse(sessionStorage.getItem('eq-fetes-envoi')||'{}')}catch(x){}if(UID.sig!==sig)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;d.src=window.eqSource?window.eqSource():null;try{sessionStorage.setItem('eq-fetes-envoi',JSON.stringify(UID))}catch(x){}
  if(navigator.onLine===false)return alerte('Vous n\'êtes pas connecté à internet. Votre commande reste ici : réessayez dès que le réseau revient.');
  occupe(true);var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},40000);
  fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 500;return r.json().catch(function(x){throw x&&x.name==='AbortError'?x:500})}).then(function(r){clearTimeout(mi);occupe(false);
   if(r&&r.ok)return merci(d,r);
+  if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées. Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);return ok.focus({preventScroll:true})} /* pause ou clôture décidée pendant la visite */
   if(r&&(r.champ==='jour'||r.champ==='heure')){aller(4);erreur(r.champ,r.erreur);return}
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
@@ -206,9 +207,14 @@ var tS=0;function suivre(){if(tS)return;tS=requestAnimationFrame(function(){tS=0
  document.body.classList.toggle('fc-ecran',cours?z.top<H*.9&&z.bottom>80:dedans&&!S.classList.contains('fc-pause'))})}
 addEventListener('scroll',suivre,{passive:true});addEventListener('resize',suivre);
 
+/* Plus de commande en ligne (pause, clôture) : le bouton laisse place au message, et les « Commander » de la barre du bas et du haut de page,
+   qui pointaient vers un bouton disparu, appellent le restaurant (22/12 · Astra) */
+function parTelephone(mot){var p=document.createElement('p');p.className='fc-ferme';p.textContent=mot;p.innerHTML=p.innerHTML.replace(TEL,'<a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>');
+ S.classList.add('fc-pause');var g=$('.fc-go');g.textContent='';g.appendChild(p);[].forEach.call(document.querySelectorAll('#kb-commander,a[data-fc]'),function(x){x.href='tel:+32493557727';x.textContent='Commander par téléphone'})}
 /* Réglages d'Hirwin : commandes en pause, mode de paiement (rien n'est affiché tant qu'il n'a pas choisi) */
 fetch(API).then(function(r){return r.json()}).then(function(s){var r=s&&s.reglages;if(!r)return;
- if(r.fetes_actif==='non'&&E.e!==6){PAUSE=true;if(E.e)aller(0,true);S.classList.add('fc-pause');$('.fc-go').innerHTML='<p class="fc-ferme">Les commandes en ligne sont en pause. Appelez-nous au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p>'}
+ if(r.fetes_actif==='non'&&E.e!==6&&!FERME){PAUSE=true;if(E.e&&!envoi)aller(0,true); /* pendant un envoi : la réponse du serveur décide, le client reste devant sa commande */
+  parTelephone('Les commandes en ligne sont en pause. Appelez-nous au '+TEL+'.')}
  $('#fc-mot').textContent=MOT+(r.fetes_paiement==='retrait'?' Vous payez au restaurant, en venant la chercher.':r.fetes_paiement==='virement'?' Il vous envoie aussi les informations pour le virement.':'')}).catch(function(){});
 if(E.e&&history.state.fc!==E.e)history.replaceState({fc:E.e,i:POS,b:history.state.b,d:history.state.d},''); /* état réparé à l'ouverture */
 rendre();

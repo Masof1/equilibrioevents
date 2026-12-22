@@ -5,9 +5,12 @@
    18/12 : les autres sites (namurtourisme.be, happycow.net…) sont comptés sous leur nom ; une messagerie n'est plus prise pour Google. */
 (function(){
  var API='https://script.google.com/macros/s/AKfycbzgZawvwCCx422HWRS9OVxZZA3gacCVsxzL70LTnNrcWsO4JefFVEjhS7r1O39ecMU6/exec',K='eq-src';
- function lire(){try{return JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){return null}}
+ /* 22/12 : « ne pas me suivre » (même contrôle que parcours.js, promis page Confidentialité) : rien compté, rien gardé, rien joint à une demande */
+ var NON=navigator.doNotTrack==1||navigator.globalPrivacyControl;
+ function lire(){if(NON)return null;try{return JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){return null}}
  window.eqSource=lire;lire.api=API;
  try{
+  if(NON){sessionStorage.removeItem(K);return}
   if(lire())return;
   var q=new URLSearchParams(location.search),o={},r='';
   ['source','medium','campaign','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o[k]=v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60)});
