@@ -130,6 +130,9 @@ html{scroll-padding-top:76px}
 .nv-p .li ul{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:-2px 0 4px}
 .nv-p .li ul a{display:flex;align-items:center;min-height:44px;font-size:15.5px;color:var(--d);line-height:1.25}
 .nv-p .li ul li.lg{grid-column:span 2}
+/* 22/12 : menu allégé (retour d'un visiteur, « trop d'infos d'un coup ») : les sous-pages s'ouvrent depuis leur page ; seul le traiteur des fêtes reste, jusqu'au 29/12 */
+.nv-p .li ul li:not([data-lien-fetes]){display:none}
+.nv-p .li ul:not(:has([data-lien-fetes]:not([hidden]))){display:none}
 .nv-p .li a[aria-current]{color:var(--mf)}
 .nv-p .pi{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;font-size:15.5px}
 .nv-p .pi a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
