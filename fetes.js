@@ -155,7 +155,8 @@ function retour(){var h=history.state||{};if(h.i>h.b)sauter(-1);else{var o=ordre
 
 /* ---------- Erreurs ---------- */
 function erreur(n,t){var p=$('#fc-e-'+n);if(!p)return;p.hidden=!t;p.textContent=t||'';(n==='jour'?$$('[name="fc-jour"]'):[$('#fc-'+n)]).forEach(function(x){if(t){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','fc-e-'+n)}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}})}
-function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" data-wa target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
+var TELA='<a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>'; /* un numéro dans un message : il se touche et ne se coupe pas */
+function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t).replace(TEL,TELA)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" data-wa target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
 function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.email.value.trim()?'\nE-mail : '+form.email.value.trim():'')+(form.tel.value.trim()?'\nTéléphone : '+form.tel.value.trim():'')+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
 /* 21/12 · Astra : le message WhatsApp de secours est refait au clic et à chaque saisie, avec ce qui est écrit à ce moment-là */
 Z.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)a.href=whatsapp()},true);
@@ -184,7 +185,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
  occupe(true);var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},40000);
  fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 500;return r.json().catch(function(x){throw x&&x.name==='AbortError'?x:500})}).then(function(r){clearTimeout(mi);occupe(false);
   if(r&&r.ok)return merci(d,r);
-  if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées. Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);return ok.focus({preventScroll:true})} /* pause ou clôture décidée pendant la visite */
+  if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées. Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);ok.style.display=$('#fc-mot').style.display='none';var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
   if(r&&(r.champ==='jour'||r.champ==='heure')){aller(4);erreur(r.champ,r.erreur);return}
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
@@ -209,7 +210,7 @@ addEventListener('scroll',suivre,{passive:true});addEventListener('resize',suivr
 
 /* Plus de commande en ligne (pause, clôture) : le bouton laisse place au message, et les « Commander » de la barre du bas et du haut de page,
    qui pointaient vers un bouton disparu, appellent le restaurant (22/12 · Astra) */
-function parTelephone(mot){var p=document.createElement('p');p.className='fc-ferme';p.textContent=mot;p.innerHTML=p.innerHTML.replace(TEL,'<a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>');
+function parTelephone(mot){var p=document.createElement('p');p.className='fc-ferme';p.textContent=mot;p.innerHTML=p.innerHTML.replace(TEL,TELA);
  S.classList.add('fc-pause');var g=$('.fc-go');g.textContent='';g.appendChild(p);[].forEach.call(document.querySelectorAll('#kb-commander,a[data-fc]'),function(x){x.href='tel:+32493557727';x.textContent='Commander par téléphone'})}
 /* Réglages d'Hirwin : commandes en pause, mode de paiement (rien n'est affiché tant qu'il n'a pas choisi) */
 fetch(API).then(function(r){return r.json()}).then(function(s){var r=s&&s.reglages;if(!r)return;
