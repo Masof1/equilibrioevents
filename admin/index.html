@@ -346,7 +346,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
    <button class="tuile" data-ouvre="voyages" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M7.2 18.5h4.3a3.5 3.5 0 0 0 0-7h-1.8a3.5 3.5 0 0 1 0-7h7.1" stroke-dasharray="0.1 3.6"/></svg><b>Deux plats</b><span id="t-vo-txt">Leur histoire, leur trajet</span></button>
    <button class="tuile" data-ouvre="photos" type="button"><svg><use href="#i-photo"/></svg><b>Photos</b><span>Section par section</span></button>
    <button class="tuile" data-ouvre="horaires" type="button"><svg><use href="#i-horloge"/></svg><b>Horaires</b><span>Midi et soir</span></button>
-   <button class="tuile" data-ouvre="conges" type="button" id="t-conges"><svg><use href="#i-soleil"/></svg><b>Congés</b><span id="t-conges-txt">Fermer le resto et les réservations</span></button>
+   <button class="tuile" data-ouvre="conges" type="button" id="t-conges"><svg><use href="#i-soleil"/></svg><b>Congés</b><span id="t-conges-txt">Fermer un jour, un midi ou un soir</span></button>
    <button class="tuile" data-ouvre="resas" type="button"><svg><use href="#i-table"/></svg><b>Réservations<span class="badge" id="t-resas-n" hidden></span></b><span id="t-resas-txt">Accepter, refuser, votre suivi</span></button>
    <button class="tuile" data-ouvre="bons" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5V10a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg><b>Bons cadeaux<span class="badge" id="t-bn-n" hidden></span></b><span id="t-bn-txt">Virements, bons à envoyer</span></button>
    <button class="tuile" data-ouvre="logo" type="button"><svg><use href="#i-logo"/></svg><b>Logo</b><span>En haut du site</span></button>
@@ -415,6 +415,18 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
   </div>
   <button class="btn mag" type="button" id="c-ok">Activer les congés</button>
   <button class="btn creux" type="button" id="c-stop">Pas de congés (tout rouvrir)</button>
+  <h2 class="sous" style="margin-top:32px">Fermer juste le midi ou le soir</h2>
+  <p class="aide">L'autre service reste ouvert. Le site l'affiche et ne prend plus de réservation pour le service fermé.</p>
+  <div id="s-liste"></div>
+  <div class="carte">
+   <label class="ch">Quel jour ?<input type="date" id="s-jour"></label>
+   <p class="note-s" id="s-note" role="status" style="margin:0" hidden></p>
+   <div id="s-services" hidden>
+    <div class="reglage" style="padding-top:6px"><div><b>Midi</b><span id="s-midi-txt"></span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Ouvert le midi ce jour-là" id="s-midi"></button></div>
+    <div class="reglage" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--trait,rgba(28,26,55,.14))"><div><b>Soir</b><span id="s-soir-txt"></span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Ouvert le soir ce jour-là" id="s-soir"></button></div>
+   </div>
+  </div>
+  <button class="btn mag" type="button" id="s-ok">Enregistrer ce jour</button>
  </section>
 
  <!-- Réservations -->
@@ -588,7 +600,7 @@ $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
 function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();if(!BN&&!BNC)chargerBons().catch(function(){});else badgeBons();if(!CM&&!CMC)chargerCmd().catch(function(){});else badgeCmd();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
- var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'Fermer le resto et les réservations'}
+ var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'';var sf=lireSf().filter(function(x){return x.k>=auj});if(sf.length){t.classList.add('etat');x.textContent+=(actif?' · ':'')+fr(sf[0].k)+' '+motSf(sf[0])+(sf.length>1?' +'+(sf.length-1):'')}else if(!actif)x.textContent='Fermer un jour, un midi ou un soir'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
 
 /* Rendus */
@@ -601,7 +613,7 @@ function rendre(id){if(!D)return;var r=D.reglages;
  if(id==='logo'){$('#logo-apercu').innerHTML=D.logo.length?'<img src="'+img(D.logo[0].id,600)+'" alt="Logo actuel" style="max-height:160px;object-fit:contain;padding:12px">':'<div class="vide">Pas de logo : le site écrit « Equilibrio » en lettres.</div>'}
  if(id==='horaires'){$('#h-liste').innerHTML=ORDRE.map(function(j){return '<div class="jour"><h3>'+JL[j]+'<em data-etat="'+j+'"></em></h3>'+['midi','soir'].map(function(s){var v=r[s+'_'+j]||'',m=v.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/),on=!!m,def=s==='midi'?['11:30','14:30']:['18:30','21:30'];
    return '<div class="service"><span>'+(s==='midi'?'Midi':'Soir')+'</span><button type="button" class="bascule" role="switch" aria-checked="'+on+'" aria-label="'+(s==='midi'?'Midi':'Soir')+' du '+JL[j]+' ouvert" data-bascule="'+s+'_'+j+'"></button><div class="heures'+(on?'':' off')+'" data-h="'+s+'_'+j+'">'+choix(m?pad(m[1]):def[0],'Ouverture')+'<i>à</i>'+choix(m?(pad(m[2])==='00:00'?'24:00':pad(m[2])):def[1],'Fermeture')+'</div></div>'}).join('')+'</div>'}).join('');majEtatJours()}
- if(id==='conges'){$('#c-debut').min=$('#c-fin').min=aujIso();$('#c-debut').value=r.conges_debut||'';$('#c-fin').value=r.conges_fin||'';$('#c-msg').value=r.conges_message||''}
+ if(id==='conges'){$('#c-debut').min=$('#c-fin').min=aujIso();$('#c-debut').value=r.conges_debut||'';$('#c-fin').value=r.conges_fin||'';$('#c-msg').value=r.conges_message||'';rendreSf()}
  if(id==='liens'){$('#l-ig').value=r.instagram||'https://www.instagram.com/equilibrionamur/';$('#l-fb').value=r.facebook||'';$('#l-annonce').value=r.annonce||'';$('#l-reel').value=r.reel_url||'';$('#l-video').value=r.video_ig||'';$('#l-video-txt').value=r.video_ig_texte||'';hauteurs($('#p-liens'))}
  if(id==='resas')rendreResas();
  if(id==='jeu')rendreJeu();
@@ -666,7 +678,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-basc
 /* Enregistrer des réglages */
 function enregistrer(b,obj,msg){occupe(b,true);return appel({op:'enregistrer',reglages:obj}).then(function(d){occupe(b,false);if(d.ok){var v=d.valeurs||obj;for(var k in obj)D.reglages[k]=(k in v)?v[k]:obj[k];etatTuiles();toast(msg||'Enregistré. Le site est à jour.');return true}toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.champ)montrerChamp(d.champ);if(d.code)deconnexion();return false})}
 /* Règles de saisie (banc du 03/12) : mêmes limites que le serveur, refus poli avant l'envoi */
-var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3',bons_iban:'#b-iban',bons_titulaire:'#b-tit',voy_intro:'#v-voy_intro',voy_chef_titre:'#v-voy_chef_titre',voy_chef_texte:'#v-voy_chef_texte'};
+var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',services_fermes:'#s-jour',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3',bons_iban:'#b-iban',bons_titulaire:'#b-tit',voy_intro:'#v-voy_intro',voy_chef_titre:'#v-voy_chef_titre',voy_chef_texte:'#v-voy_chef_texte'};
 for(var p_=1;p_<=2;p_++)['nom','prix','sous','trajet','an','hist','ici'].forEach(function(c){CHAMP_DE['voy'+p_+'_'+c]='#v-voy'+p_+'_'+c});
 for(var i_=1;i_<=4;i_++){CHAMP_DE['carte_n'+i_+'_titre']='#n'+i_+'-t';CHAMP_DE['carte_n'+i_+'_texte']='#n'+i_+'-x'}
 function montrerChamp(k){var e=CHAMP_DE[k]&&$(CHAMP_DE[k]);if(e){var dt=e.closest('details');if(dt)dt.open=true}if(!e||!e.offsetParent)return;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'})}
@@ -697,8 +709,37 @@ $('#h-ok').onclick=function(){var o={},pb='',ouverts=0;ORDRE.forEach(function(j)
 $('#c-ok').onclick=function(){var a=$('#c-debut').value,b=$('#c-fin').value,auj=aujIso();if(!a||!b){toast('Choisissez le premier et le dernier jour.',true);return}if(b<a){toast('Le dernier jour est avant le premier.',true);return}
  if(b<auj){toast('Ces dates sont déjà passées. Choisissez des jours à venir.',true);return}if(ecart(a,auj)>365){toast('Choisissez des congés dans l\'année qui vient.',true);return}if(ecart(b,a)>183){toast('Plus de 6 mois de congés d\'affilée ? Vérifiez les dates.',true);return}
  if(!textesOk('#p-conges'))return;
- enregistrer(this,{conges_debut:a,conges_fin:b,conges_message:$('#c-msg').value.trim()},'Congés activés. Réservations bloquées sur ces dates.').then(function(ok){if(ok)rendre('conges')})};
-$('#c-stop').onclick=function(){var b=this;enregistrer(b,{conges_debut:'',conges_fin:'',conges_message:''},'Congés retirés. Tout est rouvert.').then(function(){rendre('conges')})};
+ var bt=this,m=$('#c-msg').value.trim();relireR(bt,function(){var r=D.reglages;if(r.conges_debut&&r.conges_fin>=auj&&(b<r.conges_fin||(a>r.conges_debut&&a>auj))&&bt.dataset.sur!==a+b){bt.dataset.sur=a+b;toast('Cela rouvrirait des jours de vos congés du '+fr(r.conges_debut)+' au '+fr(r.conges_fin)+'. Pour fermer un seul jour, voyez plus bas. Pour confirmer, touchez encore.',true);return}bt.dataset.sur='';
+ return enregistrer(bt,{conges_debut:a,conges_fin:b,conges_message:m},'Congés activés. Réservations bloquées sur ces dates.').then(function(ok){if(ok)rendre('conges')})})};
+/* Un seul service fermé (19/12) : réglage services_fermes « 2026-12-24:soir,… » ; vert = ouvert, comme dans Horaires */
+var SFV={midi:true,soir:true};
+function lireSf(){var o={};String((D&&D.reglages.services_fermes)||'').split(',').forEach(function(x){var m=x.trim().match(/^(\d{4}-\d{2}-\d{2}):(midi|soir)$/);if(m){o[m[1]]=o[m[1]]||{k:m[1]};o[m[1]][m[2]]=true}});return Object.keys(o).sort().map(function(k){return o[k]})}
+function motSf(x){return x.midi&&x.soir?'midi et soir fermés':x.midi?'midi fermé':'soir fermé'}
+function jourLong(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),t=JL[d.getDay()]+' '+(+p[2]===1?'1er':+p[2])+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][+p[1]-1];return t.charAt(0).toUpperCase()+t.slice(1)}
+function habituel(k,s){var p=k.split('-');return D.reglages[s+'_'+new Date(+p[0],+p[1]-1,+p[2]).getDay()]||''}
+function ecrireSf(l){return l.reduce(function(a,x){if(x.midi)a.push(x.k+':midi');if(x.soir)a.push(x.k+':soir');return a},[]).join(',')}
+function rendreSf(){VUE=datesR();$('#s-jour').min=aujIso();$('#s-jour').value='';choisirSf();
+ $('#s-liste').innerHTML=lireSf().filter(function(x){return x.k>=aujIso()}).map(function(x){return '<div class="carte"><div class="reglage"><div><b>'+jourLong(x.k)+'</b><span>'+motSf(x).replace(/^./,function(c){return c.toUpperCase()})+'</span></div><button type="button" class="btn-s creux" style="width:auto;flex:none;padding:0 16px" data-rouvrir="'+x.k+'" aria-label="Rouvrir le '+jourLong(x.k).toLowerCase()+'">Rouvrir</button></div></div>'}).join('')}
+function majSf(){['midi','soir'].forEach(function(s){var k=$('#s-jour').value,h=k?habituel(k,s):'',b=$('#s-'+s);b.setAttribute('aria-checked',!!h&&SFV[s]);b.disabled=!h;b.style.opacity=h?'':'.45';
+ $('#s-'+s+'-txt').textContent=!h?'Fermé d\'habitude ce jour-là':SFV[s]?'Ouvert, '+h.split('-').map(function(x){return hFr(mn(x))}).join(' – '):'Fermé ce jour-là'})}
+function choisirSf(){var k=$('#s-jour').value,r=D.reglages,n=$('#s-note'),t='';$('#s-jour').removeAttribute('aria-invalid');
+ if(k&&k<aujIso())t='Ce jour est déjà passé.';
+ else if(k&&r.conges_debut&&r.conges_fin&&k>=r.conges_debut&&k<=r.conges_fin)t='Ce jour est dans vos congés ('+(r.conges_debut===r.conges_fin?'le '+fr(r.conges_debut):'du '+fr(r.conges_debut)+' au '+fr(r.conges_fin))+') : tout est fermé. Pour garder un service ouvert, changez d\'abord les dates en haut de cette page.';
+ else if(k&&!habituel(k,'midi')&&!habituel(k,'soir'))t='Vous êtes déjà fermé ce jour-là, toute la journée.';
+ n.textContent=t;n.hidden=!t;$('#s-services').hidden=!k||!!t;$('#s-ok').disabled=!!t;
+ var x=lireSf().filter(function(y){return y.k===k})[0]||{};SFV={midi:!x.midi,soir:!x.soir};if(k)majSf()}
+$('#s-jour').addEventListener('change',choisirSf);$('#s-jour').addEventListener('input',choisirSf);
+['midi','soir'].forEach(function(s){$('#s-'+s).onclick=function(){if(SFB){toast('Un enregistrement est en cours : attendez un instant.',true);return}SFV[s]=!SFV[s];majSf()}});
+var SFB=false,VUE=null;   /* VUE : les dates telles qu'affichées sur cet écran */
+function datesR(){var r=D.reglages;return [r.conges_debut||'',r.conges_fin||'',r.conges_message||'',ecrireSf(lireSf().filter(function(x){return x.k>=aujIso()}))].join('|')}
+function relireR(b,suite){if(SFB){toast('Un enregistrement est en cours : attendez un instant, puis touchez à nouveau.',true);return}SFB=true;occupe(b,true);appel({op:'lire'}).then(function(d){occupe(b,false);if(!d.ok||!d.reglages){SFB=false;toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.code)deconnexion();return}D.reglages=d.reglages;if(VUE!==null&&datesR()!==VUE){SFB=false;$('#c-ok').dataset.sur='';rendre('conges');etatTuiles();toast('Vos dates ont changé entre-temps, sur un autre écran. Voici ce qui est en place : refaites votre changement.',true);return}var p=suite();if(p&&p.then)p.then(function(){SFB=false});else SFB=false})}
+$('#s-ok').onclick=function(){var k=$('#s-jour').value;if(!k){toast('Choisissez le jour.',true);$('#s-jour').focus();return}
+ var x={k:k,midi:!SFV.midi&&!!habituel(k,'midi'),soir:!SFV.soir&&!!habituel(k,'soir')},l=lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()}),avant=lireSf().some(function(y){return y.k===k});
+ var bt=this;relireR(bt,function(){if(!x.midi&&!x.soir&&!avant){toast('Éteignez d\'abord le midi ou le soir, celui que vous voulez fermer.',true);return}l=lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()});if(x.midi||x.soir)l.push(x);l.sort(function(a,b){return a.k<b.k?-1:1});
+ return enregistrer(bt,{services_fermes:ecrireSf(l)},jourLong(k)+' : '+(x.midi||x.soir?motSf(x):'tout est ouvert')+'. Le site est à jour.').then(function(ok){if(ok)rendreSf()})})};
+$('#s-liste').addEventListener('click',function(e){var b=e.target.closest('[data-rouvrir]');if(!b||b.disabled)return;var k=b.dataset.rouvrir;
+ relireR(b,function(){var r=D.reglages,cg=r.conges_debut&&k>=r.conges_debut&&k<=r.conges_fin;return enregistrer(b,{services_fermes:ecrireSf(lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()}))},jourLong(k)+(cg?' : toujours fermé, ce jour est dans vos congés.':' : rouvert comme d\'habitude.')).then(function(ok){if(ok)rendreSf()})})});
+$('#c-stop').onclick=function(){var b=this;relireR(b,function(){return enregistrer(b,{conges_debut:'',conges_fin:'',conges_message:''},lireSf().filter(function(x){return x.k>=aujIso()}).length?'Congés retirés. Les midis et soirs fermés, plus bas, restent fermés.':'Congés retirés. Tout est rouvert.').then(function(){rendre('conges')})})};
 $('#l-ok').onclick=function(){var ig=$('#l-ig').value.trim(),fb=$('#l-fb').value.trim();function ok(u){return !u||/^https:\/\/(www\.|m\.|web\.)?(instagram|facebook)\.com\/[^\s<>"]*$/.test(u)}if(!ok(ig)||!ok(fb)){toast('Collez le lien complet, qui commence par https://',true);return}
  if(ig.length>300||fb.length>300){toast('Ce lien est trop long : copiez seulement l\'adresse de la page, sans la fin.',true);return}ig=ig.split('?')[0];
  if(!textesOk('#p-liens'))return;
