@@ -51,9 +51,10 @@ img{display:block;max-width:100%}
 .paliers li>b{font-size:16px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 .paliers li:first-child{background:var(--indigo);color:#fff}
 .paliers li:first-child small{color:var(--jaune)}
+.intro p.per{margin:12px 0 0;font-size:16px;font-weight:800;line-height:1.35;color:var(--indigo)}
 .paliers li:first-child small i b{background:var(--jaune)}
 .p-def{font-size:13px;font-weight:700;color:#4a3d10;margin-top:8px}
-.revu-page #intro-txt,.revu-page #paliers,.revu-page #p-def{display:none!important}
+.revu-page #intro-txt,.revu-page #paliers,.revu-page #per-txt,.revu-page #p-def{display:none!important}
 .demo{display:block;width:max-content;max-width:100%;margin:12px 0 0;background:rgba(28,26,55,.1);border-radius:12px;padding:3px 9px;font-size:13px;font-weight:700;color:#4a3d10}
 .tissage{height:26px;background:
  linear-gradient(45deg,transparent 33%,var(--jaune) 33% 67%,transparent 67%) 0 50%/12px 12px repeat-x,
@@ -225,6 +226,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .code{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1.5px dashed rgba(28,26,55,.25);padding-top:10px}
 .code b{font:700 var(--t22)/1 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .code span{font-size:13px;font-weight:700;color:var(--doux);text-align:right;line-height:1.3}
+.enreg #c-code,.enreg #c-date{display:none}.enreg .code::before{content:'On enregistre votre cadeau…';font-size:16px;font-weight:700;line-height:var(--t22);color:var(--indigo)}.enreg .regle,.enreg .agenda{visibility:hidden}
 .code span strong{color:var(--indigo);font-weight:800}
 .regle{font-size:13px;color:var(--doux);margin:12px 2px 0;line-height:1.5}
 .regle b{color:var(--indigo)}
@@ -316,6 +318,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
   <h1>Qui aime quoi&nbsp;?</h1>
   <p id="intro-txt">Glissez chaque plat sur la personne qui le préfère. On ne perd jamais&nbsp;: moins vous faites d'erreurs, plus le cadeau est beau.</p>
   <ul class="paliers" id="paliers" aria-label="Les cadeaux à gagner"></ul>
+  <p class="per" id="per-txt">À utiliser du 1er février au 30 avril 2027.</p>
   <span class="demo" id="demo" hidden>Aperçu : le jeu tel qu'il s'affiche pendant les congés</span>
  </div>
 </header>
@@ -334,7 +337,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
   <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Prévenez-moi des nouveautés</b></span></label>
   <input class="pot" name="site" id="inscr-pot" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="gros" type="submit" id="inscr-ok"><span>Jouer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p class="inscr-mention">Un cadeau tous les 30&nbsp;jours par adresse. <a href="../confidentialite.html#jeu">Vos données</a></p>
+  <p class="inscr-mention"><span id="inscr-un">Un seul cadeau par adresse.</span> <a href="../confidentialite.html#jeu">Vos données</a></p>
  </form>
 </section>
 
@@ -408,7 +411,8 @@ var JEU={
   {titre:'−5 % sur l\'addition',img:'../img/v2/terrasse-700.webp',mot:'Bien joué, on vous attend.'}
  ],
  bravo:'../img/v3/jeu-bravo-700.webp',
- validite:30 /* jours, à partir du jour où l'on gagne */
+ periode:['2027-02-01','2027-04-30'], /* Hirwin, 23/12/2026 : cadeaux à utiliser entre ces deux dates comprises ; mêmes dates dans admin/index.html (EQ_PER) */
+ validite:30 /* jours, à partir du jour où l'on gagne : reprend après la fin de la période */
 };
 </script>
 <script src="../eq-source.js?v=2212"></script>
@@ -496,9 +500,15 @@ function fabriquerCode(rang,limite,demo){
 function rangDe(erreurs){return erreurs===0?0:erreurs===1?1:2}
 var LIB_PALIER=['Du 1er coup','Au 2e essai','Au 3e essai'];
 
-/* ---------- Ticket gagné : gardé 30 jours sur l'appareil, pas de 2e partie ---------- */
+/* ---------- Ticket gagné : gardé jusqu'à sa date limite sur l'appareil, pas de 2e partie ---------- */
+/* La période des cadeaux (JEU.periode). Un ticket gagné avant ce changement a une date plus courte : il vaut dès maintenant et jusqu'à la fin de la période. */
+var PDU=lit(JEU.periode[0]),PAU=lit(JEU.periode[1]);
+function perOuverte(){return jour0(new Date())<=PAU&&!(enConges()&&CG.b>=PAU)} // congés qui finissent après la période : la règle de la réouverture reprend
+function tropTot(){return jour0(new Date())<PDU}
+function dePeriode(l){return +jour0(l)===+PAU}
+function midi(d){return new Date(+jour0(d)+432e5).toISOString()} // à midi : même jour dans un autre fuseau
 function lireTicket(){var t=null;try{t=JSON.parse(localStorage.getItem(CLE_TICKET)||'null')}catch(e){}
- if(!t||!t.code||!t.lim)return null;if(jour0(new Date(t.lim))<jour0(new Date())){try{localStorage.removeItem(CLE_TICKET)}catch(e){}return null}return t}
+ if(!t||!t.code||!t.lim)return null;if(t.per)t.lim=midi(PAU);else if(jour0(new Date(t.lim))<PAU){t.ancien=true;t.lim=midi(PAU)}if(jour0(new Date(t.lim))<jour0(new Date())){try{localStorage.removeItem(CLE_TICKET)}catch(e){}return null}return t}
 
 /* ---------- État ---------- */
 var E,minuteur=null;
@@ -516,6 +526,8 @@ function paliers(){
  $('#paliers').innerHTML=c.map(function(x,i){var d=['<i><b></b><b></b><b></b></i>','<i><b></b><b></b><b class="x"></b></i>','<i><b></b><b class="x"></b><b class="x"></b></i>'][i];
   return '<li><small>'+d+LIB_PALIER[i]+'</small><b>'+esc(x.titre)+'</b></li>'}).join('');
  $('#paliers').hidden=!on;
+ var pt=$('#per-txt');pt.hidden=!on||!perOuverte();pt.textContent='À utiliser '+(tropTot()?'du '+dateCourte(PDU)+' au ':'jusqu\'au ')+dateCourte(PAU)+' '+PAU.getFullYear()+'.';
+ $('#inscr-un').textContent=perOuverte()?'Un seul cadeau par adresse.':'Un cadeau tous les 30\u00a0jours par adresse.';
  $('#intro-txt').textContent=on?(enConges()?'Profitez qu\'on ne soit pas là pour jouer avec nous : glissez chaque plat sur la personne qui le préfère. On ne perd jamais, et moins vous faites d\'erreurs, plus le cadeau est beau.':'Glissez chaque plat sur la personne qui le préfère. On ne perd jamais : moins vous faites d\'erreurs, plus le cadeau est beau.'):'Glissez chaque plat sur la personne qui le préfère, et découvrez d\'où viennent nos produits.';
  majPalier();
 }
@@ -645,7 +657,8 @@ function finir(){
  if(actif()){
   var rang=rangDe(er),C=CFG.cadeaux[rang],auj=jour0(new Date()),lim=plus(auj,JEU.validite),reouv=enConges()?plus(CG.b,1):null;
   if(reouv&&plus(reouv,7)>lim)lim=plus(reouv,7); // congés longs : le cadeau reste utilisable au moins 7 jours après la réouverture
-  var t={code:fabriquerCode(rang,lim,!!CG.demo),rang:rang,titre:C.titre,img:C.img,mot:C.mot,gagne:auj.toISOString(),lim:lim.toISOString(),reouv:reouv?reouv.toISOString():null,conges:enConges(),resume:resume,demo:!!CG.demo};
+  if(perOuverte())lim=PAU;
+  var t={code:fabriquerCode(rang,lim,!!CG.demo),rang:rang,titre:C.titre,img:C.img,mot:C.mot,gagne:auj.toISOString(),lim:midi(lim),per:dePeriode(lim),reouv:reouv?reouv.toISOString():null,conges:enConges(),resume:resume,demo:!!CG.demo};
   try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}
   if(INS){t.email=INS.email;try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
   ticket(t,true);envoyerTicket(t);
@@ -657,20 +670,21 @@ function finir(){
  }
 }
 function ticket(t,nouveau){
- var L=new Date(t.lim),G=new Date(t.gagne),cad=$('#cadeau');
+ var L=new Date(t.lim),G=new Date(t.gagne),cad=$('#cadeau'),tot=!t.ancien&&dePeriode(L)&&tropTot();
  $('#fin').classList.toggle('revu',!nouveau);document.body.classList.toggle('revu-page',!nouveau);
  $('#fin-titre').textContent=nouveau?'Bravo !':'Votre cadeau vous attend';
  $('#resume').textContent=nouveau?t.resume:'Gagné le '+dateCourte(G)+'. Une partie par personne : vous pourrez rejouer après le '+dateCourte(L)+'.';
  $('#c-titre').textContent=t.titre;
  $('#c-sous').textContent=['Gagné du 1er coup','Gagné au 2e essai','Gagné au 3e essai ou plus'][t.rang]+', le '+dateCourte(G)+'.';
  $('#c-img').src=t.img||CFG.bravo;$('#c-mot').textContent=t.mot||'';$('#c-code').textContent=t.code;
- $('#c-date').innerHTML='Valable jusqu\'au<br><strong>'+esc(dateCourte(L)+' '+L.getFullYear())+'</strong>';
- $('#regle').innerHTML='Montrez ce code '+(t.conges?'à notre retour':'à votre prochaine visite')+', avant le <b>'+esc(dateLongue(L))+'</b>. Une fois par table, une capture d\'écran suffit.'+(t.demo?' (Aperçu : code d\'essai.)':'')+(t.email?'<span class="inscr-pour">Enregistré pour <b>'+esc(t.email)+'</b>.</span>':'');
+ $('#c-date').innerHTML=(tot?'Valable du '+esc(dateCourte(PDU))+'<br><strong>au ':'Valable jusqu\'au<br><strong>')+esc(dateCourte(L)+' '+L.getFullYear())+'</strong>';
+ $('#regle').innerHTML=(tot?'<b>Faites une capture d\'écran maintenant.</b> ':'')+'Montrez ce code '+(tot?'entre le <b>'+esc(JL[PDU.getDay()]+' '+dateCourte(PDU))+'</b> et le <b>':(enConges()&&CG.b<L?'à notre retour':'à votre prochaine visite')+', jusqu\'au <b>')+esc(dateLongue(L))+'</b>. Une fois par table'+(tot?'.':', une capture d\'écran suffit.')+(t.demo?' (Aperçu : code d\'essai.)':'')+(t.email?'<span class="inscr-pour">Enregistré pour <b>'+esc(t.email)+'</b>.</span>':'');
  cad.hidden=false;cad.classList.toggle('ouvert',!nouveau);
  cad.setAttribute('aria-label',nouveau?'Retourner la carte cadeau':'Votre cadeau : '+t.titre+', code '+t.code);
  var ag=$('#agenda');
- if(t.reouv&&new Date(t.reouv)>new Date()){var RO=new Date(t.reouv);
-  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Equilibrio//Jeu//FR','BEGIN:VEVENT','UID:reouverture-'+t.code+'@equilibrio','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+RO.getFullYear()+('0'+(RO.getMonth()+1)).slice(-2)+('0'+RO.getDate()).slice(-2),'SUMMARY:Equilibrio rouvre ! Mon cadeau : '+t.titre+' (code '+t.code+')','LOCATION:Rue du Collège 3\\, 5000 Namur','DESCRIPTION:Valable jusqu\'au '+dateCourte(L)+' '+L.getFullYear()+'. Réserver : 0493 55 77 27','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ if(tot||(t.reouv&&new Date(t.reouv)>new Date()&&new Date(t.reouv)<=L)){var RO=tot?PDU:new Date(t.reouv);
+  ag.lastChild.textContent=tot?'Me rappeler le '+dateCourte(PDU):'Me rappeler la réouverture';ag.download=tot?'equilibrio-cadeau.ics':'equilibrio-reouverture.ics';
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Equilibrio//Jeu//FR','BEGIN:VEVENT','UID:'+(tot?'cadeau-':'reouverture-')+t.code+'@equilibrio','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+RO.getFullYear()+('0'+(RO.getMonth()+1)).slice(-2)+('0'+RO.getDate()).slice(-2),'SUMMARY:'+(tot?'Mon cadeau chez Equilibrio : ':'Equilibrio rouvre ! Mon cadeau : ')+t.titre+' (code '+t.code+')','LOCATION:Rue du Collège 3\\, 5000 Namur','DESCRIPTION:Valable jusqu\'au '+dateCourte(L)+' '+L.getFullYear()+'. Réserver : 0493 55 77 27','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Equilibrio','TRIGGER:PT10H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   ag.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);ag.hidden=false;
  }else ag.hidden=true;
  $('#rejouer').hidden=true;$('#rejouer-demo').hidden=!t.demo&&!APERCU;
@@ -799,7 +813,8 @@ function ouvrirJeu(o){INS=o;try{sessionStorage.setItem(CLE_INS,JSON.stringify(o)
  document.body.classList.remove('porte');msgIns('');
  requestAnimationFrame(function(){hauteurPlateau();var j=$('#jeu').getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+j.top-8),behavior:reduit?'auto':'smooth'});annonce('C\'est parti : glissez chaque plat sur la personne qui le préfère.')})}
 function dejaIns(d){var L=lit(d.lim);if(!L)return esc(d.erreur||'Cette adresse a déjà son cadeau.');
- return 'Cette adresse a déjà son cadeau, valable jusqu\'au <b>'+esc(dateCourte(L))+'</b>. Il est sur le téléphone où vous avez joué&nbsp;: montrez-le à votre prochaine visite. Nouvelle partie possible dès le '+esc(dateCourte(plus(L,1)))+'.'}
+ var tot=dePeriode(L)&&tropTot();if(L<PAU)L=PAU;
+ return 'Cette adresse a déjà son cadeau, valable '+(tot?'du <b>'+esc(dateCourte(PDU))+'</b> au <b>':'jusqu\'au <b>')+esc(dateCourte(L))+'</b>. Il est sur le téléphone où vous avez joué&nbsp;: '+(tot?'gardez-le pour votre visite.':'montrez-le à votre prochaine visite.')+' Nouvelle partie possible dès le '+esc(dateCourte(plus(L,1)))+'. Ticket perdu&nbsp;? Donnez cette adresse au restaurant, votre code y est gardé.'}
 function qui(){return {prenom:$('#inscr-prenom').value.trim(),anniversaire:''}}
 $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=qui();
  $('#inscr-msg-p').textContent=Q.prenom?'':'Écrivez votre prénom pour jouer.';if(!Q.prenom){$('#inscr-prenom').focus();return}
@@ -822,12 +837,12 @@ $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=q
 });
 $('#inscr-mail').addEventListener('input',function(){if($('#inscr-msg').innerHTML){msgIns('');suggere=''}});
 function sauverTicket(t){try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
-function posterTicket(corps){
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(d){
+function posterTicket(corps,tk){
+ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(d){
   if(!d||!(d.ok||d.deja||d.definitif))return;   // serveur occupé : on réessaiera à la prochaine visite
   try{localStorage.removeItem(CLE_ATT)}catch(e){}
-  var t=lireTicket();
-  if(d.ok&&d.code&&t&&t.code===corps.code&&d.code!==t.code){t.code=d.code;sauverTicket(t);$('#c-code').textContent=d.code;var c=$('#cadeau');if(c.classList.contains('ouvert'))c.setAttribute('aria-label','Votre cadeau : '+t.titre+', code '+t.code)}
+  var t=tk||lireTicket();
+  if(d.ok&&d.code&&t&&t.code===corps.code&&d.code!==t.code){var ag=$('#agenda');ag.href=ag.href.split(t.code).join(d.code);t.code=d.code;sauverTicket(t);$('#c-code').textContent=d.code;var c=$('#cadeau');if(c.classList.contains('ouvert'))c.setAttribute('aria-label','Votre cadeau : '+t.titre+', code '+t.code)}
  }).catch(function(){});
 }
 function envoyerTicket(t){
@@ -835,7 +850,9 @@ function envoyerTicket(t){
  if(o.demo||t.demo||APERCU)return;
  var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,prenom:o.prenom||'',anniversaire:o.anniversaire||'',code:t.code,src:window.eqSource&&eqSource()};
  try{localStorage.setItem(CLE_ATT,JSON.stringify(corps))}catch(e){}
- posterTicket(corps);
+ // le serveur peut donner un autre code (deux cadeaux n'ont jamais le même) : on montre le code une fois enregistré, 8 s au plus
+ var vu=false,montrer=function(){if(vu)return;vu=true;document.body.classList.remove('enreg')};
+ document.body.classList.add('enreg');setTimeout(montrer,8000);posterTicket(corps,t).then(montrer);
 }
 
 /* ---------- Départ : ticket déjà gagné = on le montre, sinon une partie ---------- */

@@ -461,7 +461,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
  <!-- Le jeu -->
  <section class="panneau" id="p-jeu">
   <h1>Le jeu</h1>
-  <p class="aide">Les clients associent chaque membre de l'équipe à son plat préféré. Moins ils font d'erreurs, plus le cadeau est beau. Le cadeau vaut 30&nbsp;jours, une partie par personne.</p>
+  <p class="aide">Les clients associent chaque membre de l'équipe à son plat préféré. Moins ils font d'erreurs, plus le cadeau est beau. Le cadeau s'utilise du 1er&nbsp;février au 30&nbsp;avril 2027, une partie par personne. Gagné à partir du 1er&nbsp;mai, il vaut 30&nbsp;jours.</p>
   <div class="carte">
    <label class="ch">Code montré par le client<input id="j-code" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ex. MBTR-ZM1" maxlength="9"></label>
    <button class="btn mag" type="button" id="j-ok">Vérifier le code</button>
@@ -943,12 +943,15 @@ function dessinerCl(){
  if(!CL.length){z.innerHTML='<div class="vide">Personne pour l\'instant.<br>Dès qu\'un client joue, son adresse arrive ici.</div>';return}
  if(!l.length){z.innerHTML='<div class="vide">'+(q?'Aucune adresse ne contient «&nbsp;'+esc(q)+'&nbsp;».':'Personne n\'a encore dit «&nbsp;oui&nbsp;» aux nouvelles.')+'</div>';return}
  z.innerHTML=l.slice(0,CLN).map(function(x){
-  var cad=x.cadeau?'Cadeau&nbsp;: '+esc(x.cadeau)+(x.lim?', jusqu\'au '+esc(jourCl(x.lim)):'')+(x.code?' · code <b class="cl-code">'+esc(x.code)+'</b>':''):'Pas encore de cadeau';
+  var cad=x.cadeau?'Cadeau&nbsp;: '+esc(x.cadeau)+(x.lim?', '+esc(limCl(x.lim)):'')+(x.code?' · code <b class="cl-code">'+esc(x.code)+'</b>':''):'Pas encore de cadeau';
   return '<div class="fiche cl"><div class="l1"><b>'+esc(x.email)+'</b><span class="pastille '+(x.nouvelles?'oui':'non')+'">Nouvelles&nbsp;: '+(x.nouvelles?'oui':'non')+'</span></div>'
    +'<div class="petit">Inscrit le '+esc(jourCl(x.le))+' · '+cad+(x.desinscrit?' · désinscrit le '+esc(jourCl(x.desinscrit)):'')+'</div>'
    +'<button type="button" class="cl-suppr" data-mail="'+esc(x.email)+'">Supprimer</button></div>'}).join('')
   +(l.length>CLN?'<button type="button" class="cl-plus" id="cl-plus">Afficher '+Math.min(100,l.length-CLN)+' de plus ('+(l.length-CLN)+' restant'+(l.length-CLN>1?'s':'')+')</button>':'');
 }
+/* Période des cadeaux du jeu (Hirwin, 23/12/2026) : mêmes dates dans jeu/index.html (JEU.periode). Une date plus courte = ticket gagné avant, accepté jusqu'à la fin de la période */
+window.EQ_PER={du:'2027-02-01',au:'2027-04-30'};
+function limCl(l){var P=window.EQ_PER;return l===P.au?'du '+jourCl(P.du)+' au '+jourCl(P.au):'jusqu\'au '+jourCl(l<P.au?P.au:l)}
 function chargerCl(){CLC=true;return appel({op:'inscrits'}).then(function(d){CLC=false;if(!d.ok)throw d;CL=d.inscrits||[];badgeCl();return d}).catch(function(e){CLC=false;throw e})}
 function rendreClients(){CLN=100;dessinerCl();chargerCl().then(dessinerCl).catch(function(e){if(CL){dessinerCl();toast((e&&e.erreur)||'Liste pas à jour : vérifiez la connexion.',true);return}
  $('#cl-liste').innerHTML='<div class="cl-err">La liste n\'a pas pu s\'ouvrir. Vérifiez la connexion.<button type="button" id="cl-re">Réessayer</button></div>'})}
@@ -966,7 +969,7 @@ $('#p-clients').addEventListener('click',function(e){
 $('#cl-q').addEventListener('input',function(){CLN=100;dessinerCl()});
 $('#cl-csv').addEventListener('click',function(){var l=filtresCl();if(!l.length)return;
  var cel=function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- var lignes=[['e-mail','inscrit le','nouvelles','cadeau','valable jusqu\'au']].concat(l.map(function(x){return [x.email,x.le,x.nouvelles?'oui':'non',x.cadeau||'',x.lim||'']}));
+ var lignes=[['e-mail','inscrit le','nouvelles','cadeau','valable jusqu\'au']].concat(l.map(function(x){return [x.email,x.le,x.nouvelles?'oui':'non',x.cadeau||'',x.lim&&x.lim<window.EQ_PER.au?window.EQ_PER.au:x.lim||'']}));
  var csv='﻿'+lignes.map(function(r){return r.map(cel).join(';')}).join('\r\n')+'\r\n';
  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  a.href=u;a.download='equilibrio-clients-'+(CLF==='oui'?'nouvelles-':'')+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
@@ -1177,12 +1180,14 @@ if(PIN||JETON){montre('connexion',false);$('#pin').value=PIN;occupe($('#entrer')
   var k=controle(v.slice(0,5));if(k!==v[5]*32+v[6])return {etat:'non',t:'Ce code n\'existe pas. Vérifiez les lettres.'};
   var n=0;for(var i=0;i<5;i++)n=n*32+v[i];
   var demo=n>=16777216,g=Math.floor(n/4194304)%4,j=Math.floor(n/1024)%4096,lim=new Date(ORIG);lim.setDate(lim.getDate()+j);
+  var iso=function(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])},DU=iso(window.EQ_PER.du),AU=iso(window.EQ_PER.au),anc=lim<AU?lim.getDate()+(lim.getDate()===1?'er':'')+' '+MO[lim.getMonth()]:'',tot=+lim===+AU;if(anc)lim=AU;
   var r=(window.EQ_ADMIN&&window.EQ_ADMIN.reglages())||{},titre=(g<3&&r['jeu_c'+(g+1)])||DEF[g]||'Cadeau',code=c.slice(0,4)+'-'+c.slice(4);
   var auj=new Date();auj.setHours(0,0,0,0);var u=utilises()[code];
-  var base={code:code,titre:titre,lim:lim.toISOString(),pal:'Gagné '+(PAL[g]||'')+'.'+(demo?' Code d\'aperçu, gagné en testant le jeu.':'')};
+  var base={code:code,titre:titre,lim:lim.toISOString(),pal:'Gagné '+(PAL[g]||'')+'.'+(anc?' Ancien ticket (date d\'origine : '+anc+').':'')+(demo?' Code d\'aperçu, gagné en testant le jeu.':'')};
   if(u){var du=new Date(u.le);base.etat='vieux';base.t='Déjà utilisé le '+du.getDate()+'/'+(du.getMonth()+1)+' à '+du.getHours()+' h '+('0'+du.getMinutes()).slice(-2)+'.';base.annuler=true;return base}
   if(lim<auj){base.etat='vieux';base.t='Expiré le '+jolie(lim)+'.';return base}
-  base.etat='ok';base.t='Valable jusqu\'au '+jolie(lim)+'.';base.marquer=true;return base;
+  if(tot&&auj<DU){base.etat='vieux';base.t='Pas encore valable. À utiliser du '+jolie(DU)+' au '+jolie(AU)+'.';return base}
+  base.etat='ok';base.t='Valable'+(anc?' dès maintenant,':'')+' jusqu\'au '+jolie(lim)+'.';base.marquer=true;return base;
  }
  function go(){var r=verifier(document.getElementById('j-code').value),z=document.getElementById('j-res'),a=document.getElementById('j-act'),b=document.getElementById('j-utilise');dernier=r;z.hidden=false;z.className='j-res '+r.etat;
   z.innerHTML=(r.titre?'<b>'+esc(r.titre)+'</b>':'')+esc(r.t)+(r.pal?'<span class="petit-l">'+esc(r.pal)+' Une fois par table.</span>':'');
