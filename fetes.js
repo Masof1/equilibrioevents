@@ -27,6 +27,9 @@ function jTxt(j){return j==='2026-12-30'?'mercredi 30 décembre':'jeudi 31 déce
 /* E.e : 0 = le menu, 1 formule, 2 personnes, 3 tapas, 4 retrait, 5 coordonnées et envoi, 6 merci */
 var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0,PAUSE=false,FERME='',REFUS={}; /* 23/12 : jours et créneaux refusés par le serveur, oubliés au rechargement. 21/12 · Astra : PAUSE = commandes en pause chez Hirwin, vérifiée par chaque geste. 22/12 : FERME = le serveur vient de répondre « fermé » à l'envoi, le client reste devant sa commande et ce message */
 try{var g=JSON.parse(sessionStorage.getItem('eq-fetes')||'null');if(g&&g.menus&&g.menus.length&&g.menus.every(function(m){return (m.f===''||m.f==='C'||F[m.f])&&m.p>=1&&Array.isArray(m.t)&&m.t.every(function(k){return P[k]})&&m.q&&Object.keys(m.q).every(function(k){return P[k]})})){E=g;E.a=Math.max(0,Math.min(E.a|0,E.menus.length-1));E.e=history.state&&history.state.fc>0&&history.state.fc<6?history.state.fc:0;if(E.e>1&&!A().f)E.e=1;if(E.e===2&&A().f==='C')E.e=3}}catch(e){}
+function tard(j,h){return j==='2026-12-31'&&h>'18:00'} /* 23/12 : dernier retrait à 18 h le 31 (Hirwin), 19 h le 30 */
+var perdue=tard(E.jour,E.heure);if(perdue)E.heure='';
+function ferm(j,h){var f=j==='2026-12-31'?18:19,r=f*60-h.slice(0,2)*60-h.slice(3);return r===0?' (fermeture)':r>0&&r<60?' (on ferme à '+f+' h)':''}
 function garde(){try{sessionStorage.setItem('eq-fetes',JSON.stringify(E))}catch(e){}}
 
 function A(){return E.menus[E.a]}
@@ -109,8 +112,8 @@ function rendre(){
    x.checked=!c&&pris;x.disabled=c;l.classList.toggle('pris',pris);u.querySelector('output').textContent=q;u.classList.toggle('zero',!q);u.querySelector('[data-q="-1"]').disabled=!q;u.querySelector('[data-q="1"]').disabled=q>=MAX_Q});
   $$('[data-tout]').forEach(function(b){b.hidden=m.f!=='G';b.textContent=cles(b).every(function(k){return m.t.indexOf(k)>=0})?'Tout décocher':'Prendre les 6'});
   $$('[data-o]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===onglet)})}
- if(e===4){if(REFUS[E.jour+' '+E.heure])E.heure='';var plein=$$('[name="fc-jour"]').map(function(r){r.disabled=!!REFUS[r.value];r.checked=r.value===E.jour;return r.disabled}).every(Boolean);
-  [].forEach.call($('#fc-heure').options,function(o){o.disabled=!!REFUS[E.jour+' '+o.value]});$('#fc-heure').value=E.heure;$('#fc-bloc-heure').hidden=!E.jour;
+ if(e===4){if(REFUS[E.jour+' '+E.heure]||tard(E.jour,E.heure))E.heure='';if(perdue){perdue=false;if(E.jour==='2026-12-31'&&!E.heure)erreur('heure','Le 31, dernier retrait à 18 h. Choisissez une heure plus tôt.')}var plein=$$('[name="fc-jour"]').map(function(r){r.disabled=!!REFUS[r.value];r.checked=r.value===E.jour;return r.disabled}).every(Boolean);
+  [].forEach.call($('#fc-heure').options,function(o){o.disabled=!!REFUS[E.jour+' '+o.value]||tard(E.jour,o.value);if(o.value)o.textContent=hTxt(o.value)+(/fermeture/.test(ferm(E.jour,o.value))?' (fermeture)':'')});$('#fc-heure').value=E.heure;$('#fc-bloc-heure').hidden=!E.jour;
   if(plein)$('.fc-fente').hidden=true}
  if(e===5)ticket();
  etat();var s=$('#fc-suite');s.textContent=e===3&&mq?(c?'Ajoutez un tapa':mq>0?'Encore '+pl(mq,'tapa'):'Décochez '+pl(-mq,'tapa')):'Continuer';s.classList.toggle('attend',e===3&&mq!==0);s.setAttribute('aria-disabled',e===3&&mq!==0);
@@ -122,7 +125,7 @@ function cles(b){return [].map.call(b.closest('.fc-menu').querySelectorAll('li')
 function noms(x){return x.f==='C'?Object.keys(P).filter(function(k){return x.q[k]}).map(function(k){return x.q[k]+' × '+P[k][0]}):x.t.map(function(k){return P[k][0]})}
 function titre(x){return x.f==='C'?'À la carte':x.p+' × formule '+F[x.f].nom}
 function ticket(){var plusieurs=E.menus.length>1,carte=E.menus.some(function(x){return x.f==='C'});
- $('#fc-quand').innerHTML=E.jour&&E.heure?'<b>'+jTxt(E.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(E.heure)+'</b><button type="button" class="fc-lien" data-vers="4" aria-label="Changer le jour ou l\'heure">Changer</button>':'<b>Jour et heure du retrait</b><button type="button" class="fc-lien" data-vers="4">Choisir</button>';
+ $('#fc-quand').innerHTML=E.jour&&E.heure?'<b>'+jTxt(E.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(E.heure)+ferm(E.jour,E.heure)+'</b><button type="button" class="fc-lien" data-vers="4" aria-label="Changer le jour ou l\'heure">Changer</button>':'<b>Jour et heure du retrait</b><button type="button" class="fc-lien" data-vers="4">Choisir</button>';
  $('#fc-lignes').innerHTML=E.menus.map(function(x,i){if(!x.f)return '';var r=manque(x),n=noms(x);
   return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p>'+(n.length?'<p class="fc-l2">'+n.join(', ')+'</p>':'')+(r?'<p class="fc-l3">'+(r<0?'Il y a '+pl(-r,'tapa')+' de trop':x.f==='C'?'Aucun tapa choisi':'Il manque '+pl(r,'tapa'))+'</p>':'')
    +'<p class="fc-l4"><button type="button" class="fc-lien" data-modif="'+i+'" aria-label="Modifier : '+titre(x)+'">Modifier</button>'+(plusieurs?'<button type="button" class="fc-lien" data-retire="'+i+'" aria-label="Retirer : '+titre(x)+'">Retirer</button>':'')+'</p></div>'}).join('');
@@ -134,7 +137,7 @@ function refuse(){var s=$('.fc-suivi');s.classList.remove('non');void s.offsetWi
 Z.addEventListener('change',function(e){var t=e.target,m=A();
  if(t.type==='checkbox'){var i=m.t.indexOf(t.value);clearTimeout(tPlein);
   if(i>=0)m.t.splice(i,1);else if(m.t.length>=F[m.f].n){t.checked=false;refuse();etat('Déjà '+F[m.f].n+'. Décochez-en un pour changer.');tPlein=setTimeout(function(){etat()},3200);return}else m.t.push(t.value);rendre()}
- else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');erreur('heure');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
+ else if(t.name==='fc-jour'){E.jour=t.value;var trop=tard(E.jour,E.heure);erreur('jour');erreur('heure',trop?'Le 31, dernier retrait à 18 h. Choisissez une heure plus tôt.':'');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
 form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name);var w=Z.querySelector('[data-wa]');if(w)w.href=whatsapp()});
 GO.addEventListener('click',function(){if(PAUSE)return;if(E.e&&E.e!==6)return montrer(); /* 23/12 : commande commencée, on y revient sans changer d'étape */if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
@@ -160,7 +163,7 @@ function erreur(n,t){var p=$('#fc-e-'+n);if(!p)return;p.hidden=!t;p.textContent=
 var TELA='<a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>'; /* un numéro dans un message : il se touche et ne se coupe pas */
 function alerte(t,secours){var a=$('#fc-alerte'),vif=!!t;t=t||FERME; /* 23/12 : « fermé » ne s'efface plus */
  a.hidden=!t;a.innerHTML=t?'<p>'+esc(t).replace(TEL,TELA)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" data-wa target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(vif)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
-function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.email.value.trim()?'\nE-mail : '+form.email.value.trim():'')+(form.tel.value.trim()?'\nTéléphone : '+form.tel.value.trim():'')+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
+function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+ferm(E.jour,E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.email.value.trim()?'\nE-mail : '+form.email.value.trim():'')+(form.tel.value.trim()?'\nTéléphone : '+form.tel.value.trim():'')+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
 /* 21/12 · Astra : le message WhatsApp de secours est refait au clic et à chaque saisie, avec ce qui est écrit à ce moment-là */
 Z.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)a.href=whatsapp()},true);
 
@@ -196,7 +199,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
   if(r&&r.ferme){fermer(r.erreur||'Les commandes en ligne sont fermées.');alerte(FERME);var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
   if(r&&(r.champ==='jour'||r.champ==='heure')){var champ=r.champ,mot=r.erreur||(champ==='jour'?'Ce jour n\'est plus disponible. Veuillez en choisir un autre.':'Cette heure n\'est plus disponible. Veuillez en choisir une autre.');
    REFUS[champ==='jour'?d.jour:d.jour+' '+d.heure]=true;
-   if(!REFUS[d.jour]&&HEURES.every(function(x){return REFUS[d.jour+' '+x]})){REFUS[d.jour]=true;champ='jour';mot='Plus aucune heure n\'est disponible ce jour-là. Veuillez en choisir un autre.'}
+   if(!REFUS[d.jour]&&HEURES.every(function(x){return REFUS[d.jour+' '+x]||tard(d.jour,x)})){REFUS[d.jour]=true;champ='jour';mot='Plus aucune heure n\'est disponible ce jour-là. Veuillez en choisir un autre.'}
    if(REFUS[d.jour])E.jour='';E.heure='';garde();erreur('jour');erreur('heure');
    if(REFUS['2026-12-30']&&REFUS['2026-12-31']){fermer('Les 30 et 31 décembre ne sont plus disponibles en ligne.');aller(4);return} /* plus aucun jour : tout passe par téléphone */
    aller(4);erreur(champ,mot);return} /* 23/12 · Astra : la valeur refusée s'efface, le client en choisit une autre */
@@ -211,7 +214,7 @@ function joignable(){return new Promise(function(f){setTimeout(function(){f(fals
 function merci(d,r){
  $('#fc-merci').innerHTML='<svg class="fc-fait" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><h3 tabindex="-1">Merci '+esc(d.prenom)+', Hirwin a votre commande</h3>'
   +'<p>Il la relit et vous la confirme par e-mail à <b>'+esc(d.email)+'</b>.'+(r.accuse?' Le détail vient de vous être envoyé.':'')+'</p>'
-  +'<div class="fc-recap"><p class="fc-quand"><b>'+jTxt(d.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(d.heure)+'</b></p><p class="fc-l2">Rue du Collège 3, 5000 Namur</p>'+E.menus.map(function(x){return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p><p class="fc-l2">'+noms(x).join(', ')+'</p></div>'}).join('')+'<p class="fc-total"><span>Total</span><b>'+eur(r.total||total())+'</b></p>'+(r.ref?'<p class="fc-l2">Référence '+esc(r.ref)+'</p>':'')+'</div><button type="button" class="fc-lien" id="fc-fin">Revenir au menu des fêtes</button>';
+  +'<div class="fc-recap"><p class="fc-quand"><b>'+jTxt(d.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(d.heure)+ferm(d.jour,d.heure)+'</b></p><p class="fc-l2">Rue du Collège 3, 5000 Namur</p>'+E.menus.map(function(x){return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p><p class="fc-l2">'+noms(x).join(', ')+'</p></div>'}).join('')+'<p class="fc-total"><span>Total</span><b>'+eur(r.total||total())+'</b></p>'+(r.ref?'<p class="fc-l2">Référence '+esc(r.ref)+'</p>':'')+'</div><button type="button" class="fc-lien" id="fc-fin">Revenir au menu des fêtes</button>';
  /* 23/12 · Astra : commande envoyée = panier et formulaire vidés, aucun chemin ne la rouvre */
  UID={};E=vierge();E.e=6;onglet='c';form.reset();var h=history.state||{};history.replaceState({fc:6,i:POS,b:h.b},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
 

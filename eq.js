@@ -30,8 +30,8 @@ function lireFermes(v){var o={};String(v||'').split(',').forEach(function(x){var
 function midiDu(d){return (FS[cle(d)]||{}).midi?[]:plages(R['midi_'+d.getDay()])}
 function soirDu(d){return (FS[cle(d)]||{}).soir?[]:plages(R['soir_'+d.getDay()])}
 function servicesDu(d){return midiDu(d).concat(soirDu(d))}
-/* 23/12 : les 30 et 31, cuisine non-stop jusqu'à 19 h (Hirwin, 18/12) : affiché ainsi tant que leur soir est fermé ; les heures de réservation restent celles du midi */
-var JUSQUA={'2026-12-30':1140,'2026-12-31':1140};
+/* 23/12 : cuisine non-stop jusqu'à 19 h le 30 (Hirwin, 18/12) et 18 h le 31 (Hirwin, 23/12) : affiché ainsi tant que leur soir est fermé ; les heures de réservation restent celles du midi */
+var JUSQUA={'2026-12-30':1140,'2026-12-31':1080};
 function finDu(d){return !enConges(d)&&(FS[cle(d)]||{}).soir&&midiDu(d).length&&JUSQUA[cle(d)]||0}
 function midiVu(d){var m=enConges(d)?[]:midiDu(d),f=finDu(d);return f?[[m[0][0],f]]:m}
 function soirVu(d){return enConges(d)?[]:soirDu(d)}
