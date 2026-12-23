@@ -1073,18 +1073,18 @@ var env=!!b.dataset.envoi,auto=st==='payé'&&x.statut==='en attente du virement'
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ouvre-sec]');if(b){SEC=b.dataset.ouvreSec;montre('sec',true,{sec:SEC})}});
 
 /* Commandes du traiteur des fêtes (18/12/2026) */
-var CM=null,CMC=false,PASTC={'à confirmer':'att','confirmée':'env','refusée':'annul','annulée':'annul'};
+var CM=null,CMC=false,CMV=0,PASTC={'à confirmer':'att','confirmée':'env','refusée':'annul','annulée':'annul'};
 function cmVives(){return (CM?CM.commandes:[]).filter(function(x){return x.statut!=='refusée'&&x.statut!=='annulée'})}
 function badgeCmd(){if(!CM)return;var a=CM.commandes.filter(function(x){return x.statut==='à confirmer'}).length,v=cmVives().length,b=$('#t-cmd-n');b.hidden=!a;b.textContent=a;$('#t-cmd').hidden=CM.auj>'2027-01-05'&&!a;
  $('#t-cmd-txt').textContent=a?(a>1?a+' commandes à confirmer':'1 commande à confirmer'):v?(v>1?v+' commandes':'1 commande')+' pour le 30 et le 31':'Traiteur du 30 et du 31 décembre'}
-function chargerCmd(){CMC=true;return appel({op:'commandes'}).then(function(d){CMC=false;if(!d.ok)throw d;CM=d;badgeCmd();return d}).catch(function(e){CMC=false;throw e})}
+function chargerCmd(){var v=CMV;CMC=true;return appel({op:'commandes'}).then(function(d){CMC=false;if(!d.ok)throw d;if(v!==CMV)return chargerCmd();CM=d;badgeCmd();return d}).catch(function(e){CMC=false;throw e})}
 function ficheCmd(x){var tl=telLien(x.tel),st=x.statut,att=st==='à confirmer',conf=st==='confirmée',mail=conf||st==='refusée';
  return '<div class="fiche cm '+classe(st)+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+esc(x.ref)+'</small></b><span class="pastille p-'+(PASTC[st]||'att')+'">'+(att?'À confirmer':st.charAt(0).toUpperCase()+st.slice(1))+'</span></div>'
   +'<div class="qui">'+esc(x.prenom+' '+x.nom)+(tl?' · '+tl:'')+'</div><div class="petit">'+esc(x.email)+'</div>'
   +x.lignes.map(function(l){return '<div class="cm-l"><b><span>'+esc(l.titre)+'</span><span>'+l.prix+'&nbsp;€</span></b><i>'+l.tapas.map(esc).join(', ')+'</i></div>'}).join('')
   +'<div class="cm-l"><b><span>Total</span><span>'+x.total+'&nbsp;€</span></b></div>'+(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
   +(att?'<div class="act"><button type="button" class="oui" data-cs="confirmée">Confirmer</button><button type="button" class="non" data-cs="refusée">Refuser</button></div>'
-   :(mail&&x.mail!=='parti'?'<div class="cm-mail">Le mail au client n\'est pas parti.</div>':mail?'<div class="petit">Mail envoyé au client.</div>':'')+(mail?'<button type="button" class="lien-annul" data-cs="'+st+'" data-renvoi="1">Renvoyer le mail</button>':'')+(conf?'<button type="button" class="lien-annul" data-cs="annulée">Annuler cette commande</button>':'<button type="button" class="lien-annul" data-cs="à confirmer">Remettre à confirmer</button>'))+'</div>'}
+   :(mail&&x.mail!=='parti'?'<div class="cm-mail">Le mail au client n\'est pas parti.</div>':mail?'<div class="petit">Mail envoyé au client.</div>':st==='annulée'?'<div class="petit">L\'annulation n\'envoie pas de mail : prévenez '+esc(x.prenom)+'.</div>':'')+(mail?'<button type="button" class="lien-annul" data-cs="'+st+'" data-renvoi="1">Renvoyer le mail</button>':'')+(conf?'<button type="button" class="lien-annul" data-cs="annulée">Annuler cette commande</button>':'<button type="button" class="lien-annul" data-cs="à confirmer">Remettre à confirmer</button>'))+'</div>'}
 function prepCmd(l){var o={};l.forEach(function(x){x.menus.forEach(function(m){if(m.f==='C')for(var k in m.q)o[k]=(o[k]||0)+m.q[k];else m.t.forEach(function(k){o[k]=(o[k]||0)+m.p})})});
  return Object.keys(CM.plats).filter(function(k){return o[k]}).map(function(k){return '<li><span>'+esc(CM.plats[k])+'</span><b>'+o[k]+(o[k]>1?' portions':' portion')+'</b></li>'}).join('')}
 function dessinerCmd(){var z=$('#cm-liste');if(!CM){z.innerHTML='<div class="cl-sk"></div><div class="cl-sk"></div>';return}
@@ -1105,10 +1105,11 @@ $('#cm-liste').addEventListener('click',function(e){if(e.target.id==='cm-re'){re
  var b=e.target.closest('[data-cs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.cs,ren=!!b.dataset.renvoi,x=CM.commandes.filter(function(y){return y.n===n})[0];if(!x)return;
  if((st==='refusée'||st==='annulée'||ren)&&!b.classList.contains('sur')){b.dataset.t=b.textContent;b.classList.add('sur');b.textContent=ren?'Toucher pour renvoyer':st==='refusée'?'Toucher pour refuser':'Toucher pour annuler';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=b.dataset.t}},3500);return}
  fi.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
- appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren}).then(function(d){if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
-  if(!d.ok){dessinerCmd();toast(d.erreur||'Pas enregistré, réessayez.',true);return}
-  x.statut=d.statut;if(st==='confirmée'||st==='refusée')x.mail=d.mail?'parti':'erreur';dessinerCmd();badgeCmd();
-  toast(st==='annulée'?'Commande annulée. Prévenez '+x.prenom+' : aucun mail n\'est parti.':st==='à confirmer'?'Remise à confirmer.':d.mail?(ren?'Mail renvoyé à ':st==='confirmée'?'Confirmée. Mail envoyé à ':'Refusée. Mail envoyé à ')+x.prenom+'.':'C\'est noté, mais le mail n\'est pas parti : appelez '+x.prenom+'.',!d.mail&&(st==='confirmée'||st==='refusée'))})});
+ var mien=++CMV;appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren,vu:x.statut}).then(function(d){var seul=mien===CMV;CMV++;x=CM.commandes.filter(function(y){return y.ref===x.ref})[0]||x;if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
+  if(!seul){rendreCmd();return}
+  if(!d.ok){if(d.statut){x.statut=d.statut;x.mail=d.etatMail||'';badgeCmd()}dessinerCmd();toast(d.statut?'Commande de '+x.prenom+' déjà '+(d.statut==='à confirmer'?'remise à confirmer':d.statut)+' : aucun nouveau mail n\'est parti.':d.erreur||'Pas enregistré, réessayez.',true);return}
+  x.statut=d.statut;if(st==='confirmée'||st==='refusée')x.mail=d.etatMail||(d.mail?'parti':'erreur');dessinerCmd();badgeCmd();
+  toast(st==='annulée'?'Commande annulée. Prévenez '+x.prenom+' : l\'annulation n\'envoie pas de mail.':st==='à confirmer'?'Remise à confirmer.':d.mail?(ren?'Mail renvoyé à ':st==='confirmée'?'Confirmée. Mail envoyé à ':'Refusée. Mail envoyé à ')+x.prenom+'.':'C\'est noté, mais le mail n\'est pas parti : appelez '+x.prenom+'.',!d.mail&&(st==='confirmée'||st==='refusée'))})});
 
 /* Deux plats, deux voyages : chaque champ montre le texte actuel de la page en gris ; vide = texte d'origine */
 var PG=null,JV={voy1_releve:'',voy2_releve:''},PLATS_V=[['voyage-chaulafan'],['voyage-tiradito']];
