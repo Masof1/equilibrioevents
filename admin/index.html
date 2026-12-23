@@ -1073,7 +1073,7 @@ var env=!!b.dataset.envoi,auto=st==='payé'&&x.statut==='en attente du virement'
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ouvre-sec]');if(b){SEC=b.dataset.ouvreSec;montre('sec',true,{sec:SEC})}});
 
 /* Commandes du traiteur des fêtes (18/12/2026) */
-var CM=null,CMC=false,CMV=0,PASTC={'à confirmer':'att','confirmée':'env','refusée':'annul','annulée':'annul'};
+var CM=null,CMC=false,CMV=0,CMG={},PASTC={'à confirmer':'att','confirmée':'env','refusée':'annul','annulée':'annul'};
 function cmVives(){return (CM?CM.commandes:[]).filter(function(x){return x.statut!=='refusée'&&x.statut!=='annulée'})}
 function badgeCmd(){if(!CM)return;var a=CM.commandes.filter(function(x){return x.statut==='à confirmer'}).length,v=cmVives().length,b=$('#t-cmd-n');b.hidden=!a;b.textContent=a;$('#t-cmd').hidden=CM.auj>'2027-01-05'&&!a;
  $('#t-cmd-txt').textContent=a?(a>1?a+' commandes à confirmer':'1 commande à confirmer'):v?(v>1?v+' commandes':'1 commande')+' pour le 30 et le 31':'Traiteur du 30 et du 31 décembre'}
@@ -1105,7 +1105,7 @@ $('#cm-liste').addEventListener('click',function(e){if(e.target.id==='cm-re'){re
  var b=e.target.closest('[data-cs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.cs,ren=!!b.dataset.renvoi,x=CM.commandes.filter(function(y){return y.n===n})[0];if(!x)return;
  if((st==='refusée'||st==='annulée'||ren)&&!b.classList.contains('sur')){b.dataset.t=b.textContent;b.classList.add('sur');b.textContent=ren?'Toucher pour renvoyer':st==='refusée'?'Toucher pour refuser':'Toucher pour annuler';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=b.dataset.t}},3500);return}
  fi.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
- var mien=++CMV;appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren,vu:x.statut}).then(function(d){var seul=mien===CMV;CMV++;x=CM.commandes.filter(function(y){return y.ref===x.ref})[0]||x;if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
+ var mien=CMG[x.ref]=++CMV;appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren,vu:x.statut}).then(function(d){var seul=mien===CMG[x.ref];CMV++;x=CM.commandes.filter(function(y){return y.ref===x.ref})[0]||x;if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
   if(!seul){rendreCmd();return}
   if(!d.ok){if(d.statut){x.statut=d.statut;x.mail=d.etatMail||'';badgeCmd()}dessinerCmd();toast(d.statut?'Commande de '+x.prenom+' déjà '+(d.statut==='à confirmer'?'remise à confirmer':d.statut)+' : aucun nouveau mail n\'est parti.':d.erreur||'Pas enregistré, réessayez.',true);return}
   x.statut=d.statut;if(st==='confirmée'||st==='refusée')x.mail=d.etatMail||(d.mail?'parti':'erreur');dessinerCmd();badgeCmd();
