@@ -186,7 +186,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
  fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 500;return r.json().catch(function(x){throw x&&x.name==='AbortError'?x:500})}).then(function(r){clearTimeout(mi);occupe(false);
   if(r&&r.ok)return merci(d,r);
   if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées. Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);ok.style.display=$('#fc-mot').style.display='none';var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
-  if(r&&(r.champ==='jour'||r.champ==='heure')){aller(4);erreur(r.champ,r.erreur);return}
+  if(r&&(r.champ==='jour'||r.champ==='heure')){if(r.champ==='jour')E.jour='';E.heure='';garde();aller(4);erreur(r.champ,r.erreur);return} /* 23/12 · Astra : la valeur refusée s'efface, le client en choisit une autre */
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
  }).catch(function(x){clearTimeout(mi);(x===500?Promise.resolve(true):joignable()).then(function(net){occupe(false);
