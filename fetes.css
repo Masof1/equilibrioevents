@@ -14,6 +14,9 @@
 .fc-ferme{font-weight:700;font-size:var(--t-m)}
 .fc-cours .fetes-tete,.fc-cours .fetes-formules>:not(.fetes-aide),.fc-cours .fetes-cartes,.fc-cours .fetes-pied{display:none}
 .fc-cours .fetes-formules{display:block;order:2;grid-column:1/-1}
+/* 23/12 : commandes fermées ou en pause pendant la commande, la consigne téléphone reste au-dessus de chaque étape */
+#fetes.fc-cours.fc-pause:not([data-fc="6"]) .fetes-formules{order:0}
+#fetes.fc-cours.fc-pause:not([data-fc="6"]) .fetes-formules>.fc-go{display:block;text-align:center}
 
 /* ---------- La commande ---------- */
 #fetes-commande{grid-column:1/-1;min-width:0;background:var(--papier);color:var(--indigo);border:1.5px solid var(--trait);border-radius:18px;padding:22px 40px 40px;scroll-margin-top:calc(var(--fc-haut,0px) + 16px)}
@@ -81,6 +84,9 @@
 .fc-jours input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .fc-jours span{display:block;padding:18px 20px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--fc-bord);font-size:16px;line-height:1.35;transition:box-shadow .16s ease}
 .fc-jours b{display:block;font-size:var(--t-m)}
+.fc-jours input:disabled{cursor:default}
+.fc-jours input:disabled+span{opacity:.45;text-decoration:line-through}
+.fc-complet{margin-top:14px;max-width:620px}
 .fc-jours input[aria-invalid]+span{box-shadow:inset 0 0 0 2px var(--fc-err)}
 .fc-jours input:checked+span{box-shadow:inset 0 0 0 3px var(--magenta)}
 .fc-jours input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:3px}

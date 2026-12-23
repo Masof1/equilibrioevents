@@ -25,7 +25,7 @@ function hTxt(h){return h.replace(':00','\u00a0h').replace(':30','\u00a0h\u00a03
 function jTxt(j){return j==='2026-12-30'?'mercredi 30 décembre':'jeudi 31 décembre'}
 
 /* E.e : 0 = le menu, 1 formule, 2 personnes, 3 tapas, 4 retrait, 5 coordonnées et envoi, 6 merci */
-var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0,PAUSE=false,FERME=''; /* 21/12 · Astra : PAUSE = commandes en pause chez Hirwin, vérifiée par chaque geste. 22/12 : FERME = le serveur vient de répondre « fermé » à l'envoi, le client reste devant sa commande et ce message */
+var E=vierge(),envoi=false,UID={},tPlein=0,tLent=0,PAUSE=false,FERME='',REFUS={}; /* 23/12 : jours et créneaux refusés par le serveur, oubliés au rechargement. 21/12 · Astra : PAUSE = commandes en pause chez Hirwin, vérifiée par chaque geste. 22/12 : FERME = le serveur vient de répondre « fermé » à l'envoi, le client reste devant sa commande et ce message */
 try{var g=JSON.parse(sessionStorage.getItem('eq-fetes')||'null');if(g&&g.menus&&g.menus.length&&g.menus.every(function(m){return (m.f===''||m.f==='C'||F[m.f])&&m.p>=1&&Array.isArray(m.t)&&m.t.every(function(k){return P[k]})&&m.q&&Object.keys(m.q).every(function(k){return P[k]})})){E=g;E.a=Math.max(0,Math.min(E.a|0,E.menus.length-1));E.e=history.state&&history.state.fc>0&&history.state.fc<6?history.state.fc:0;if(E.e>1&&!A().f)E.e=1;if(E.e===2&&A().f==='C')E.e=3}}catch(e){}
 function garde(){try{sessionStorage.setItem('eq-fetes',JSON.stringify(E))}catch(e){}}
 
@@ -46,7 +46,7 @@ Z.innerHTML='<div class="fc-tete"><button type="button" class="fc-retour" data-r
  +'<div class="fc-etape" data-e="1"><h3 tabindex="-1" id="fc-t1">Quelle formule&nbsp;?</h3><div class="fc-tuiles">'+tuile('D','Découverte',eur(38)+'<small> par personne</small>','4 tapas au choix')+tuile('G','Gourmande',eur(50)+'<small> par personne</small>','6 tapas au choix')+tuile('C','À la carte','8 à 12&nbsp;€<small> le tapa</small>','Juste ce que vous voulez')+'</div></div>'
  +'<div class="fc-etape" data-e="2"><h3 tabindex="-1">Pour combien de personnes&nbsp;?</h3><p class="fc-sous" id="fc-s2"></p><div class="fc-pas fc-grand" role="group" aria-label="Nombre de personnes">'+pas('data-p="-1"',' id="fc-p" aria-live="polite"',['Une personne de moins','Une personne de plus'])+'</div></div>'
  +'<div class="fc-etape" data-e="3"><h3 tabindex="-1" id="fc-t3"></h3><p class="fc-sous" id="fc-s3"></p><div class="fc-onglets" role="group" aria-label="Menu affiché"><button type="button" data-o="c">Classique</button><button type="button" data-o="v">Végétarien</button></div><div class="fc-menus"></div><p class="fc-allerg">Allergènes&nbsp;: Hirwin au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p></div>'
- +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> chercher votre commande&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p>'
+ +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> chercher votre commande&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p><p class="fc-alerte fc-complet" id="fc-complet" role="alert" hidden>Ces deux jours ne sont plus disponibles en ligne. Appelez-nous au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p>'
  +'<div class="fc-ch fc-heure" id="fc-bloc-heure"><label for="fc-heure">Vers quelle heure&nbsp;?</label><select id="fc-heure">'+heures+'</select><p class="fc-err" id="fc-e-heure" hidden></p></div></div>'
  +'<div class="fc-etape" data-e="5"><h3 tabindex="-1">À quel nom&nbsp;?</h3><form id="fc-form" novalidate><div class="fc-champs">'
  +champ('prenom','Prénom','','maxlength="40" autocomplete="given-name"')+champ('nom','Nom','','maxlength="60" autocomplete="family-name"')
@@ -79,8 +79,8 @@ function aller(n,retour){var h=history.state||{},de=E.e,b=de&&h.b!=null?h.b:POS,
 /* commande vide ou finie : le menu, et les entrées de l'ancienne commande sont sautées */
 function auMenu(){var h=history.state||{};aller(0,true);if(h.b<POS)sauter(h.b-POS)}
 function suivante(){var m=A();if(E.e===1)return m.f==='C'?3:2;if(E.e===2)return 3;if(E.e===3)return E.jour&&E.heure?5:4;return 5}
-function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,h=(e?Z:S).getBoundingClientRect().top;
- if(h<70||h>innerHeight*.3)(e?Z:S).scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
+function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,v=e&&!FERME?Z:S,h=v.getBoundingClientRect().top; /* 23/12 : restaurant fermé, sa consigne (au-dessus de l'étape) reste à l'écran */
+ if(h<70||h>innerHeight*.3)v.scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
 addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i>POS;POS=s.i!=null?s.i:POS+1;saut=false;
  if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();return auMenu()}if(envoi)return;if(PAUSE){if(E.e)aller(0,true);return}
  if(n>3||n>1&&!A().f)nettoie();if(n>1&&!A().f)return auMenu();
@@ -109,7 +109,9 @@ function rendre(){
    x.checked=!c&&pris;x.disabled=c;l.classList.toggle('pris',pris);u.querySelector('output').textContent=q;u.classList.toggle('zero',!q);u.querySelector('[data-q="-1"]').disabled=!q;u.querySelector('[data-q="1"]').disabled=q>=MAX_Q});
   $$('[data-tout]').forEach(function(b){b.hidden=m.f!=='G';b.textContent=cles(b).every(function(k){return m.t.indexOf(k)>=0})?'Tout décocher':'Prendre les 6'});
   $$('[data-o]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===onglet)})}
- if(e===4){$$('[name="fc-jour"]').forEach(function(r){r.checked=r.value===E.jour});$('#fc-heure').value=E.heure;$('#fc-bloc-heure').hidden=!E.jour}
+ if(e===4){if(REFUS[E.jour+' '+E.heure])E.heure='';var plein=$$('[name="fc-jour"]').map(function(r){r.disabled=!!REFUS[r.value];r.checked=r.value===E.jour;return r.disabled}).every(Boolean);
+  [].forEach.call($('#fc-heure').options,function(o){o.disabled=!!REFUS[E.jour+' '+o.value]});$('#fc-heure').value=E.heure;$('#fc-bloc-heure').hidden=!E.jour;
+  $('#fc-complet').hidden=!plein;if(plein)$('.fc-fente').hidden=true}
  if(e===5)ticket();
  etat();var s=$('#fc-suite');s.textContent=e===3&&mq?(c?'Ajoutez un tapa':mq>0?'Encore '+pl(mq,'tapa'):'Décochez '+pl(-mq,'tapa')):'Continuer';s.classList.toggle('attend',e===3&&mq!==0);s.setAttribute('aria-disabled',e===3&&mq!==0);
  garde();suivre();
@@ -132,7 +134,7 @@ function refuse(){var s=$('.fc-suivi');s.classList.remove('non');void s.offsetWi
 Z.addEventListener('change',function(e){var t=e.target,m=A();
  if(t.type==='checkbox'){var i=m.t.indexOf(t.value);clearTimeout(tPlein);
   if(i>=0)m.t.splice(i,1);else if(m.t.length>=F[m.f].n){t.checked=false;refuse();etat('Déjà '+F[m.f].n+'. Décochez-en un pour changer.');tPlein=setTimeout(function(){etat()},3200);return}else m.t.push(t.value);rendre()}
- else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
+ else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');erreur('heure');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
 form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name);var w=Z.querySelector('[data-wa]');if(w)w.href=whatsapp()});
 GO.addEventListener('click',function(){if(PAUSE)return;if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
@@ -150,13 +152,14 @@ Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e
  else if(d.modif){E.a=+d.modif;E.mod={i:E.a,m:JSON.parse(JSON.stringify(A()))};aller(1)}
  else if(d.vers)aller(+d.vers);
  else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;alerte();rendre();var s=seul();if(s)alerte('La formule '+F[s].nom+' se prépare dès 2 personnes, il n\'en reste qu\'une. Appuyez sur « Modifier » pour en ajouter une.');Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
- else if(b.id==='fc-fin'){E=vierge();garde();form.note.value='';auMenu()}});
+ else if(b.id==='fc-fin'){E=vierge();garde();auMenu()}});
 function retour(){var h=history.state||{};if(h.i>h.b)sauter(-1);else{var o=ordre(),i=o.indexOf(E.e);aller(i>0?o[i-1]:0,true)}}
 
 /* ---------- Erreurs ---------- */
 function erreur(n,t){var p=$('#fc-e-'+n);if(!p)return;p.hidden=!t;p.textContent=t||'';(n==='jour'?$$('[name="fc-jour"]'):[$('#fc-'+n)]).forEach(function(x){if(t){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','fc-e-'+n)}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}})}
 var TELA='<a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>'; /* un numéro dans un message : il se touche et ne se coupe pas */
-function alerte(t,secours){var a=$('#fc-alerte');a.hidden=!t;a.innerHTML=t?'<p>'+esc(t).replace(TEL,TELA)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" data-wa target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(t)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
+function alerte(t,secours){var a=$('#fc-alerte'),vif=!!t;t=t||FERME; /* 23/12 : « fermé » ne s'efface plus */
+ a.hidden=!t;a.innerHTML=t?'<p>'+esc(t).replace(TEL,TELA)+'</p>'+(secours?'<p><a href="'+whatsapp()+'" data-wa target="_blank" rel="noopener">L\'envoyer par WhatsApp</a></p><p><a href="tel:+32493557727">Appeler le '+TEL.replace(/ /g,'&nbsp;')+'</a></p>':''):'';if(vif)a.scrollIntoView({behavior:calme()?'auto':'smooth',block:'center'})}
 function whatsapp(){return 'https://wa.me/32493557727?text='+encodeURIComponent('Bonjour, voici ma commande pour les fêtes :\n'+E.menus.map(function(m){return titre(m)+' : '+noms(m).join(', ')+' ('+prix(m)+' €)'}).join('\n')+'\nTotal : '+total()+' €\nRetrait : '+jTxt(E.jour)+' vers '+hTxt(E.heure)+'\n'+form.prenom.value.trim()+' '+form.nom.value.trim()+(form.email.value.trim()?'\nE-mail : '+form.email.value.trim():'')+(form.tel.value.trim()?'\nTéléphone : '+form.tel.value.trim():'')+(form.note.value.trim()?'\nRemarque : '+form.note.value.trim():''))}
 /* 21/12 · Astra : le message WhatsApp de secours est refait au clic et à chaque saisie, avec ce qui est écrit à ce moment-là */
 Z.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)a.href=whatsapp()},true);
@@ -185,8 +188,8 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
  occupe(true);var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},40000);
  fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 500;return r.json().catch(function(x){throw x&&x.name==='AbortError'?x:500})}).then(function(r){clearTimeout(mi);occupe(false);
   if(r&&r.ok)return merci(d,r);
-  if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées. Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);ok.style.display=$('#fc-mot').style.display='none';var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
-  if(r&&(r.champ==='jour'||r.champ==='heure')){if(r.champ==='jour')E.jour='';E.heure='';garde();aller(4);erreur(r.champ,r.erreur);return} /* 23/12 · Astra : la valeur refusée s'efface, le client en choisit une autre */
+  if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées.';if(FERME.indexOf(TEL)<0)FERME+=' Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);ok.style.display=$('#fc-mot').style.display='none';var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
+  if(r&&(r.champ==='jour'||r.champ==='heure')){REFUS[r.champ==='jour'?d.jour:d.jour+' '+d.heure]=true;if(r.champ==='jour')E.jour='';E.heure='';garde();aller(4);erreur(r.champ,r.erreur||(r.champ==='jour'?'Ce jour n\'est plus disponible.':'Cette heure n\'est plus disponible.')+' Veuillez en choisir '+(r.champ==='jour'?'un':'une')+' autre.');return} /* 23/12 · Astra : la valeur refusée s'efface, le client en choisit une autre */
   if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
  }).catch(function(x){clearTimeout(mi);(x===500?Promise.resolve(true):joignable()).then(function(net){occupe(false);
@@ -197,7 +200,8 @@ function merci(d,r){
  $('#fc-merci').innerHTML='<svg class="fc-fait" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l8 8 15-17"/></svg><h3 tabindex="-1">Merci '+esc(d.prenom)+', Hirwin a votre commande</h3>'
   +'<p>Il la relit et vous la confirme par e-mail à <b>'+esc(d.email)+'</b>.'+(r.accuse?' Le détail vient de vous être envoyé.':'')+'</p>'
   +'<div class="fc-recap"><p class="fc-quand"><b>'+jTxt(d.jour).replace(/^./,function(a){return a.toUpperCase()})+', vers '+hTxt(d.heure)+'</b></p><p class="fc-l2">Rue du Collège 3, 5000 Namur</p>'+E.menus.map(function(x){return '<div class="fc-l"><p class="fc-l1"><b>'+titre(x)+'</b><span>'+eur(prix(x))+'</span></p><p class="fc-l2">'+noms(x).join(', ')+'</p></div>'}).join('')+'<p class="fc-total"><span>Total</span><b>'+eur(r.total||total())+'</b></p>'+(r.ref?'<p class="fc-l2">Référence '+esc(r.ref)+'</p>':'')+'</div><button type="button" class="fc-lien" id="fc-fin">Revenir au menu des fêtes</button>';
- UID={};E.e=6;var h=history.state||{};history.replaceState({fc:6,i:POS,b:h.b},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
+ /* 23/12 · Astra : commande envoyée = panier et formulaire vidés, aucun chemin ne la rouvre */
+ UID={};E=vierge();E.e=6;onglet='c';form.reset();var h=history.state||{};history.replaceState({fc:6,i:POS,b:h.b},'');rendre();try{sessionStorage.removeItem('eq-fetes');sessionStorage.removeItem('eq-fetes-envoi')}catch(e){}montrer()}
 
 /* ---------- Ce qui flotte en bas de l'écran ----------
    Pendant la commande : la barre « 3 sur 6 · Continuer » tant que sa place n'est pas visible. Sur téléphone, au menu : le bouton « Commander » lui-même, quand il sort de l'écran.
