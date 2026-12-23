@@ -184,7 +184,7 @@ function resa(el){
   fetch(API,{method:'POST',body:JSON.stringify(corps),signal:ctl&&ctl.signal}).then(function(r){return r.json()}).then(function(d){clearTimeout(minu);S.envoi=false;
    if(d&&d.ok){S.ok=d;S.e=2;anim=true;rendu();if(history.state&&history.state.resa)history.replaceState(null,'');$('#k-merci').focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:reduit?'auto':'smooth'})}
    else{S.err=(d&&d.erreur)||'La demande n\'est pas partie.';rendu()}})
-  .catch(function(){clearTimeout(minu);S.envoi=false;S.err='La connexion a coupé, la demande n\'est pas partie. Réessayez ou appelez-nous.';rendu()});
+  .catch(function(){clearTimeout(minu);S.envoi=false;S.err='Nous n\'avons pas reçu de réponse : votre demande est peut-être arrivée. Avant de la renvoyer, appelez-nous.';rendu()});
  }
  el.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
   if(d.jour){S.date=lit(d.jour);if(S.heure&&(slots(S.date).indexOf(S.heure)<0||passe()))S.heure=null;if(S.heure)S.err0=''}

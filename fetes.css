@@ -86,7 +86,6 @@
 .fc-jours b{display:block;font-size:var(--t-m)}
 .fc-jours input:disabled{cursor:default}
 .fc-jours input:disabled+span{opacity:.45;text-decoration:line-through}
-.fc-complet{margin-top:14px;max-width:620px}
 .fc-jours input[aria-invalid]+span{box-shadow:inset 0 0 0 2px var(--fc-err)}
 .fc-jours input:checked+span{box-shadow:inset 0 0 0 3px var(--magenta)}
 .fc-jours input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:3px}

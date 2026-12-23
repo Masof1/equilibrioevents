@@ -40,13 +40,13 @@ function minP(){return E.menus.some(function(m,i){return i!==E.a&&m.f===A().f})?
 /* ---------- Construction ---------- */
 function tuile(f,nom,p,det){return '<button type="button" class="fc-tuile" data-f="'+f+'"><span class="t-nom">'+nom+'</span><span class="t-prix">'+p+'</span><span class="t-det">'+det+'</span></button>'}
 function pas(a,ap,lab){return '<button type="button" '+a+' aria-label="'+lab[0]+'">−</button><output'+ap+'></output><button type="button" '+a.replace('"-1"','"1"')+' aria-label="'+lab[1]+'">+</button>'}
-var heures='<option value="">Choisir l\'heure</option>';for(var h=600;h<=1140;h+=30){var hh=('0'+Math.floor(h/60)).slice(-2)+':'+(h%60?'30':'00');heures+='<option value="'+hh+'">'+hTxt(hh)+'</option>'}
+var HEURES=[],heures='<option value="">Choisir l\'heure</option>';for(var h=600;h<=1140;h+=30){var hh=('0'+Math.floor(h/60)).slice(-2)+':'+(h%60?'30':'00');HEURES.push(hh);heures+='<option value="'+hh+'">'+hTxt(hh)+'</option>'}
 function champ(n,lab,aide,attrs,large,zone){return '<div class="fc-ch'+(large?' large':'')+'"><label for="fc-'+n+'">'+lab+(aide?' <small>'+aide+'</small>':'')+'</label>'+(zone?'<textarea id="fc-'+n+'" name="'+n+'" rows="2" '+attrs+'></textarea>':'<input id="fc-'+n+'" name="'+n+'" '+attrs+'>')+'<p class="fc-err" id="fc-e-'+n+'" hidden></p></div>'}
 Z.innerHTML='<div class="fc-tete"><button type="button" class="fc-retour" data-retour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>Retour</button><p class="fc-rang" id="fc-rang"></p><div class="fc-jauge" aria-hidden="true"><i></i></div></div>'
  +'<div class="fc-etape" data-e="1"><h3 tabindex="-1" id="fc-t1">Quelle formule&nbsp;?</h3><div class="fc-tuiles">'+tuile('D','Découverte',eur(38)+'<small> par personne</small>','4 tapas au choix')+tuile('G','Gourmande',eur(50)+'<small> par personne</small>','6 tapas au choix')+tuile('C','À la carte','8 à 12&nbsp;€<small> le tapa</small>','Juste ce que vous voulez')+'</div></div>'
  +'<div class="fc-etape" data-e="2"><h3 tabindex="-1">Pour combien de personnes&nbsp;?</h3><p class="fc-sous" id="fc-s2"></p><div class="fc-pas fc-grand" role="group" aria-label="Nombre de personnes">'+pas('data-p="-1"',' id="fc-p" aria-live="polite"',['Une personne de moins','Une personne de plus'])+'</div></div>'
  +'<div class="fc-etape" data-e="3"><h3 tabindex="-1" id="fc-t3"></h3><p class="fc-sous" id="fc-s3"></p><div class="fc-onglets" role="group" aria-label="Menu affiché"><button type="button" data-o="c">Classique</button><button type="button" data-o="v">Végétarien</button></div><div class="fc-menus"></div><p class="fc-allerg">Allergènes&nbsp;: Hirwin au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p></div>'
- +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> chercher votre commande&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p><p class="fc-alerte fc-complet" id="fc-complet" role="alert" hidden>Ces deux jours ne sont plus disponibles en ligne. Appelez-nous au <a href="tel:+32493557727">'+TEL.replace(/ /g,'&nbsp;')+'</a>.</p>'
+ +'<div class="fc-etape" data-e="4"><h3 tabindex="-1">Quand <span class="fc-lie">venez-vous</span> chercher votre commande&nbsp;?</h3><p class="fc-sous">Au restaurant, rue du Collège 3 à Namur.</p><div class="fc-jours" role="radiogroup" aria-label="Jour du retrait"><label><input type="radio" name="fc-jour" value="2026-12-30"><span><b>Mercredi 30</b>décembre</span></label><label><input type="radio" name="fc-jour" value="2026-12-31"><span><b>Jeudi 31</b>décembre</span></label></div><p class="fc-err" id="fc-e-jour" hidden></p>'
  +'<div class="fc-ch fc-heure" id="fc-bloc-heure"><label for="fc-heure">Vers quelle heure&nbsp;?</label><select id="fc-heure">'+heures+'</select><p class="fc-err" id="fc-e-heure" hidden></p></div></div>'
  +'<div class="fc-etape" data-e="5"><h3 tabindex="-1">À quel nom&nbsp;?</h3><form id="fc-form" novalidate><div class="fc-champs">'
  +champ('prenom','Prénom','','maxlength="40" autocomplete="given-name"')+champ('nom','Nom','','maxlength="60" autocomplete="family-name"')
@@ -111,7 +111,7 @@ function rendre(){
   $$('[data-o]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===onglet)})}
  if(e===4){if(REFUS[E.jour+' '+E.heure])E.heure='';var plein=$$('[name="fc-jour"]').map(function(r){r.disabled=!!REFUS[r.value];r.checked=r.value===E.jour;return r.disabled}).every(Boolean);
   [].forEach.call($('#fc-heure').options,function(o){o.disabled=!!REFUS[E.jour+' '+o.value]});$('#fc-heure').value=E.heure;$('#fc-bloc-heure').hidden=!E.jour;
-  $('#fc-complet').hidden=!plein;if(plein)$('.fc-fente').hidden=true}
+  if(plein)$('.fc-fente').hidden=true}
  if(e===5)ticket();
  etat();var s=$('#fc-suite');s.textContent=e===3&&mq?(c?'Ajoutez un tapa':mq>0?'Encore '+pl(mq,'tapa'):'Décochez '+pl(-mq,'tapa')):'Continuer';s.classList.toggle('attend',e===3&&mq!==0);s.setAttribute('aria-disabled',e===3&&mq!==0);
  garde();suivre();
@@ -137,7 +137,7 @@ Z.addEventListener('change',function(e){var t=e.target,m=A();
  else if(t.name==='fc-jour'){E.jour=t.value;erreur('jour');erreur('heure');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
 form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name);var w=Z.querySelector('[data-wa]');if(w)w.href=whatsapp()});
-GO.addEventListener('click',function(){if(PAUSE)return;if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
+GO.addEventListener('click',function(){if(PAUSE)return;if(E.e&&E.e!==6)return montrer(); /* 23/12 : commande commencée, on y revient sans changer d'étape */if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
 Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||envoi||saut)return;if(PAUSE){if(E.e)aller(0,true);return}var m=A(),d=b.dataset;
  if('retour' in d)retour();
  else if(d.f){m.f=d.f;onglet='c';if(m.f!=='C'&&m.p<minP())m.p=minP();$$('.fc-tuile').forEach(function(x){x.classList.toggle('sel',x===b)});aller(suivante())}
@@ -183,17 +183,29 @@ form.addEventListener('submit',function(e){e.preventDefault();if(envoi||saut)ret
  if(!E.jour||!E.heure)return aller(4);
  var d={type:'commande',menus:E.menus.map(function(m){return m.f==='C'?{f:'C',q:m.q}:{f:m.f,p:m.p,t:m.t}}),jour:E.jour,heure:E.heure,prenom:v('prenom'),nom:v('nom'),email:v('email'),tel:v('tel'),note:v('note'),site:form.site.value};
  /* même commande renvoyée (coupure, page rechargée) : même numéro d'envoi, le serveur n'en garde qu'une. Seule une empreinte est gardée, pas les données. La provenance n'y entre pas (22/12 : activer « ne pas me suivre » entre deux envois changeait le numéro, donc commande en double) */
- var sig=empreinte(JSON.stringify(d));try{if(!UID.id)UID=JSON.parse(sessionStorage.getItem('eq-fetes-envoi')||'{}')}catch(x){}if(UID.sig!==sig)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;d.src=window.eqSource?window.eqSource():null;try{sessionStorage.setItem('eq-fetes-envoi',JSON.stringify(UID))}catch(x){}
+ var sig=empreinte(JSON.stringify(d));try{if(!UID.id)UID=JSON.parse(sessionStorage.getItem('eq-fetes-envoi')||'{}')}catch(x){}if(UID.sig!==sig&&!UID.doute)UID={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};d.uid=UID.id;d.src=window.eqSource?window.eqSource():null;
+ /* 23/12 · Astra : envoi resté sans réponse = peut-être reçu. Le serveur répond « ok » à un numéro déjà reçu sans lire le nouveau contenu, et l'oublie après 6 h :
+    on ne renvoie donc que la même commande, dans les 5 h ; sinon, on appelle */
+ if(UID.doute&&(UID.sig!==sig||Date.now()-UID.t>18e6))return alerte('Votre première commande est peut-être arrivée, et une modification envoyée d\'ici pourrait être ignorée. Appelez-nous au '+TEL+' : nous vérifions avec vous.');
  if(navigator.onLine===false)return alerte('Vous n\'êtes pas connecté à internet. Votre commande reste ici : réessayez dès que le réseau revient.');
+ var doutait=UID.doute;UID.t=UID.t||Date.now();note(true);
  occupe(true);var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},40000);
  fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw 500;return r.json().catch(function(x){throw x&&x.name==='AbortError'?x:500})}).then(function(r){clearTimeout(mi);occupe(false);
   if(r&&r.ok)return merci(d,r);
-  if(r&&r.ferme){FERME=r.erreur||'Les commandes en ligne sont fermées.';if(FERME.indexOf(TEL)<0)FERME+=' Appelez-nous au '+TEL+'.';parTelephone(FERME);alerte(FERME);ok.style.display=$('#fc-mot').style.display='none';var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
-  if(r&&(r.champ==='jour'||r.champ==='heure')){REFUS[r.champ==='jour'?d.jour:d.jour+' '+d.heure]=true;if(r.champ==='jour')E.jour='';E.heure='';garde();aller(4);erreur(r.champ,r.erreur||(r.champ==='jour'?'Ce jour n\'est plus disponible.':'Cette heure n\'est plus disponible.')+' Veuillez en choisir '+(r.champ==='jour'?'un':'une')+' autre.');return} /* 23/12 · Astra : la valeur refusée s'efface, le client en choisit une autre */
-  if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur);$('#fc-'+r.champ).focus();return}
+  note(r&&r.champ?false:doutait); /* refus d'une valeur : rien n'a été enregistré */
+  if(r&&r.ferme){fermer(r.erreur||'Les commandes en ligne sont fermées.');alerte(FERME);var tl=$('#fc-alerte a');if(tl)tl.focus({preventScroll:true});return} /* pause ou clôture décidée pendant la visite */
+  if(r&&(r.champ==='jour'||r.champ==='heure')){var champ=r.champ,mot=r.erreur||(champ==='jour'?'Ce jour n\'est plus disponible. Veuillez en choisir un autre.':'Cette heure n\'est plus disponible. Veuillez en choisir une autre.');
+   REFUS[champ==='jour'?d.jour:d.jour+' '+d.heure]=true;
+   if(!REFUS[d.jour]&&HEURES.every(function(x){return REFUS[d.jour+' '+x]})){REFUS[d.jour]=true;champ='jour';mot='Plus aucune heure n\'est disponible ce jour-là. Veuillez en choisir un autre.'}
+   if(REFUS[d.jour])E.jour='';E.heure='';garde();erreur('jour');erreur('heure');
+   if(REFUS['2026-12-30']&&REFUS['2026-12-31']){fermer('Les 30 et 31 décembre ne sont plus disponibles en ligne.');aller(4);return} /* plus aucun jour : tout passe par téléphone */
+   aller(4);erreur(champ,mot);return} /* 23/12 · Astra : la valeur refusée s'efface, le client en choisit une autre */
+  if(r&&r.champ&&$('#fc-e-'+r.champ)){erreur(r.champ,r.erreur||'Veuillez vérifier ce champ.');$('#fc-'+r.champ).focus();return}
   alerte((r&&r.erreur)||'Petit souci de notre côté. Votre commande reste ici : réessayez dans une minute.',!(r&&r.ferme));ok.focus({preventScroll:true})
  }).catch(function(x){clearTimeout(mi);(x===500?Promise.resolve(true):joignable()).then(function(net){occupe(false);
-  alerte(net?'Notre service de commande ne répond pas. Votre commande reste ici : réessayez dans une minute, elle ne partira pas deux fois.':'La connexion a coupé. Votre commande reste ici. Appuyez à nouveau sur « Envoyer ma commande » : elle ne partira pas deux fois.',true);ok.focus({preventScroll:true})})})});
+  alerte((net?'Notre service de commande ne répond pas.':'La connexion a coupé.')+' Votre commande est peut-être arrivée. Renvoyez-la sans rien changer (elle ne sera pas enregistrée deux fois), ou appelez-nous au '+TEL+' pour vérifier.',true);ok.focus({preventScroll:true})})})});
+function fermer(mot){FERME=mot.indexOf(TEL)<0?mot+' Appelez-nous au '+TEL+'.':mot;parTelephone(FERME);ok.style.display=$('#fc-mot').style.display='none'}
+function note(doute){UID.doute=!!doute;try{sessionStorage.setItem('eq-fetes-envoi',JSON.stringify(UID))}catch(x){}}
 /* Le navigateur cache les erreurs de Google (elles ressemblent à une coupure) : si notre site, lui, répond, la panne est de notre côté */
 function joignable(){return new Promise(function(f){setTimeout(function(){f(false)},4000);fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(){f(true)},function(){f(false)})})}
 function merci(d,r){
