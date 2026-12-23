@@ -178,7 +178,9 @@ function resa(el){
  function rendu(){var af=document.activeElement,da=af&&el.contains(af)&&af.dataset||{},ou=da.jour?'[data-jour="'+da.jour+'"]':da.heure?'[data-heure="'+da.heure+'"]':da.pas?'[data-pas="'+da.pas+'"]':'';var sx=(el.querySelector('.k-defile')||{}).scrollLeft;el.innerHTML='<div class="k-corps">'+etapes()+corps()+'</div><aside class="k-resume" aria-live="polite">'+resume()+'</aside>';var d2=el.querySelector('.k-defile');if(d2&&sx)d2.scrollLeft=sx;anim=false;if(ou){var rf=el.querySelector(ou);if(rf&&rf.disabled)rf=el.querySelector('[data-pas]:not([disabled])');if(rf)rf.focus({preventScroll:true})}}
  function envoyer(){
   if(S.f.site)return;
-  if(passe()){S.heure=null;S.err0='Cette heure est passée entre-temps : choisissez-en une autre.';if(history.state&&history.state.resa){history.back();return}S.e=0;rendu();return}S.envoi=true;S.err='';rendu();
+  if(passe()){S.heure=null;S.err0='Cette heure est passée entre-temps : choisissez-en une autre.';if(history.state&&history.state.resa){history.back();return}S.e=0;rendu();return}
+  if(navigator.onLine===false){S.err='Vous n\'êtes pas connecté à internet : rien n\'est parti. Réessayez dès que le réseau revient.';rendu();return} /* 23/12 : hors ligne, on sait que rien n'est parti */
+  S.envoi=true;S.err='';rendu();
   var corps={type:'resa',jour:cle(S.date),heure:S.heure,couverts:S.n,prenom:S.f.prenom,nom:S.f.nom,tel:S.f.tel,email:S.f.email,note:S.f.note||'',sans_nouvelles:!!S.f.sans_nouvelles,site:S.f.site||'',src:window.eqSource&&eqSource()};
   var ctl=window.AbortController?new AbortController():null,minu=setTimeout(function(){if(ctl)ctl.abort()},25000);
   fetch(API,{method:'POST',body:JSON.stringify(corps),signal:ctl&&ctl.signal}).then(function(r){return r.json()}).then(function(d){clearTimeout(minu);S.envoi=false;
