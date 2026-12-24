@@ -656,10 +656,10 @@ function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="sq
  if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+mailBloc(x,true)+'</div>'}).join('');
  z.innerHTML=h}
 /* RSV : un geste enregistré pendant la lecture rend cette lecture périmée, on relit (comme CMV pour les commandes) */
-var RSV=0,RSG=0;function chargerResas(){var v=RSV;return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;if(v!==RSV)return chargerResas();RS=d;badgeResas();return d})}
+var RSV=0,RSG=0,RSQ=0,RSL=0;function chargerResas(){var v=RSV,q=++RSQ;return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;if(v!==RSV)return chargerResas();if(q<RSL)return RS;RSL=q;RS=d;badgeResas();return d})}
 function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, votre suivi'}
-/* la lecture d'ouverture n'efface pas un geste en route ou un bouton « Toucher pour… » */
-function resasLibre(){if(RSG)return;if(document.querySelector('#r-liste .sur'))return setTimeout(resasLibre,1000);dessinerResas()}
+/* la lecture d'ouverture ne redessine pas pendant qu'un geste part : sa réponse redessine. Un bouton « Toucher pour… » est désarmé : la liste a pu changer. */
+function resasLibre(){if(!RSG)dessinerResas()}
 function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();rendreSuivi();
  dessinerResas();chargerResas().then(resasLibre).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
 $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
@@ -1084,7 +1084,7 @@ var CM=null,CMC=false,CMV=0,CMG={},PASTC={'à confirmer':'att','confirmée':'env
 function cmVives(){return (CM?CM.commandes:[]).filter(function(x){return x.statut!=='refusée'&&x.statut!=='annulée'})}
 function badgeCmd(){if(!CM)return;var a=CM.commandes.filter(function(x){return x.statut==='à confirmer'}).length,v=cmVives().length,b=$('#t-cmd-n');b.hidden=!a;b.textContent=a;$('#t-cmd').hidden=CM.auj>'2027-01-05'&&!a;
  $('#t-cmd-txt').textContent=a?(a>1?a+' commandes à confirmer':'1 commande à confirmer'):v?(v>1?v+' commandes':'1 commande')+' pour le 30 et le 31':'Traiteur du 30 et du 31 décembre'}
-function chargerCmd(){var v=CMV;CMC=true;return appel({op:'commandes'}).then(function(d){CMC=false;if(!d.ok)throw d;if(v!==CMV)return chargerCmd();CM=d;badgeCmd();return d}).catch(function(e){CMC=false;throw e})}
+var CMQ=0,CML=0;function chargerCmd(){var v=CMV,q=++CMQ;CMC=true;return appel({op:'commandes'}).then(function(d){CMC=false;if(!d.ok)throw d;if(v!==CMV)return chargerCmd();if(q<CML)return CM;CML=q;CM=d;badgeCmd();return d}).catch(function(e){CMC=false;throw e})}
 function ficheCmd(x){var tl=telLien(x.tel),st=x.statut,att=st==='à confirmer',conf=st==='confirmée',mail=conf||st==='refusée';
  return '<div class="fiche cm '+classe(st)+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+esc(x.ref)+'</small></b><span class="pastille p-'+(PASTC[st]||'att')+'">'+(att?'À confirmer':st.charAt(0).toUpperCase()+st.slice(1))+'</span></div>'
   +'<div class="qui">'+esc(x.prenom+' '+x.nom)+(tl?' · '+tl:'')+'</div><div class="petit">'+esc(x.email)+'</div>'
