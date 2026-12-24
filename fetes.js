@@ -92,8 +92,8 @@ addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i
 
 /* ---------- Rendu ---------- */
 /* un menu ajouté puis abandonné disparaît */
-/* 21/12 · Astra : une formule modifiée puis abandonnée (laissée vide ou incomplète) reprend son état d'avant au lieu de disparaître */
-function rends(){var o=E.mod;if(!o)return;E.mod=null;var x=E.menus[o.i];if(x&&manque(x))E.menus[o.i]=o.m}
+/* 21/12 · Astra : une formule modifiée puis abandonnée reprend son état d'avant ; 24/12 : même si elle est complète (76 € devenait 114 €). Validée à l'étape 3 = gardée. */
+function rends(){var o=E.mod;if(!o)return;E.mod=null;if(E.menus[o.i])E.menus[o.i]=o.m}
 function nettoie(){rends();if(E.menus.length<2)return;var a=A();E.menus=E.menus.filter(function(x){return x.f&&nb(x)});if(!E.menus.length)E.menus=[neuf()];E.a=Math.max(0,E.menus.indexOf(a))}
 function rendre(){
  if(E.e===5||E.e===4)nettoie();
@@ -148,7 +148,7 @@ Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e
  else if(d.q){var n=Math.max(0,Math.min(MAX_Q,(m.q[d.k]||0)+ +d.q));if(n)m.q[d.k]=n;else delete m.q[d.k];rendre();if(b.disabled)b.parentNode.querySelector('button:not(:disabled)').focus({preventScroll:true})}
  else if('tout' in d){var ks=cles(b);m.t=ks.every(function(k){return m.t.indexOf(k)>=0})?[]:ks;rendre()}
  else if(d.o){onglet=d.o;rendre()}
- else if(b.id==='fc-suite'){if(E.e===3&&manque(m))return refuse();
+ else if(b.id==='fc-suite'){if(E.e===3){if(manque(m))return refuse();E.mod=null}
   if(E.e===4){if(!E.jour){erreur('jour','Choisissez le mercredi 30 ou le jeudi 31.');return refuse()}if(!E.heure){erreur('heure','Choisissez une heure, même à peu près.');$('#fc-heure').focus();return refuse()}}
   aller(suivante())}
  else if('ajout' in d){var x=neuf();x.f=d.ajout;if(!x.f)x.p=1;E.menus.push(x);E.a=E.menus.length-1;onglet='c';aller(x.f?3:1)}

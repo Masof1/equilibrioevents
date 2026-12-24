@@ -599,6 +599,13 @@ function entrer(){var b=$('#entrer'),v=$('#pin').value.replace(/\D/g,'');if(v.le
 $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')entrer()});
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
+/* 24/12 : une demande arrivée pendant que l'espace est ouvert s'affiche sans rien toucher. Jamais pendant un geste (bouton en attente ou à confirmer). */
+var RELU=Date.now();function relire(){if(!D||document.hidden||Date.now()-RELU<20000)return;var v=function(id){return $('#p-'+id).classList.contains('vis')},rien=function(){},
+  geste=function(id){return document.querySelector('#'+id+' .sur, #'+id+' button:disabled')};
+ if(v('accueil')){RELU=Date.now();chargerResas().catch(rien);if(!BNC)chargerBons().catch(rien);if(!CMC)chargerCmd().catch(rien)}
+ else if(v('resas')&&!geste('r-liste')){RELU=Date.now();chargerResas().then(function(){if(!geste('r-liste'))dessinerResas()}).catch(rien)}
+ else if(v('commandes')&&!CMC&&!geste('cm-liste')){RELU=Date.now();chargerCmd().then(function(){if(!geste('cm-liste'))dessinerCmd()}).catch(rien)}}
+document.addEventListener('visibilitychange',relire);addEventListener('focus',relire);setInterval(function(){if(Date.now()-RELU>=115000)relire()},30000);
 function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();if(!BN&&!BNC)chargerBons().catch(function(){});else badgeBons();if(!CM&&!CMC)chargerCmd().catch(function(){});else badgeCmd();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
  var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'';var sf=lireSf().filter(function(x){return x.k>=auj});if(sf.length){t.classList.add('etat');x.textContent+=(actif?' · ':'')+fr(sf[0].k)+' '+motSf(sf[0])+(sf.length>1?' +'+(sf.length-1):'')}else if(!actif)x.textContent='Fermer un jour, un midi ou un soir'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
@@ -651,7 +658,8 @@ function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="sq
  var passees=RS.resas.filter(function(x){return x.jour<auj}).slice(-10).reverse();
  if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+mailBloc(x,true)+'</div>'}).join('');
  z.innerHTML=h}
-function chargerResas(){return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;RS=d;badgeResas();return d})}
+/* RSV : un geste enregistré pendant la lecture rend cette lecture périmée, on relit (comme CMV pour les commandes) */
+var RSV=0;function chargerResas(){var v=RSV;return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;if(v!==RSV)return chargerResas();RS=d;badgeResas();return d})}
 function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, votre suivi'}
 function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();rendreSuivi();
  dessinerResas();chargerResas().then(dessinerResas).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
@@ -659,7 +667,7 @@ $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data
  if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
  f.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
  appel({op:'statut',ligne:n,statut:st,recue:x.recue}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);dessinerResas();return}
-  x.statut=st;x.mail=(st==='confirmée'||st==='refusée')?{quand:nowStr(),res:d.mail?'parti':'erreur',type:st==='confirmée'?'confirmation':'refus'}:null;dessinerResas();badgeResas();
+  x=RS.resas.filter(function(y){return y.n===n&&y.recue===x.recue})[0]||x;RSV++;x.statut=st;x.mail=(st==='confirmée'||st==='refusée')?{quand:nowStr(),res:d.mail?'parti':'erreur',type:st==='confirmée'?'confirmation':'refus'}:null;dessinerResas();badgeResas();
   if((st==='confirmée'||st==='refusée')&&!d.mail)toast((st==='confirmée'?'Confirmée':'Refusée')+', mais le mail n\'est pas parti. Touchez « Renvoyer le mail » sous la demande.',true);else toast(st==='confirmée'?'Confirmée. '+x.prenom+' a reçu un mail.':st==='refusée'?'Refusée. Un mail est parti chez '+x.prenom+'.':'Annulée : la table est libérée.')})});
 $('#r-avis').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{avis_auto:on?'oui':'non'},on?'Mail merci du lendemain activé (réservations et jeu).':'Mail merci du lendemain arrêté (réservations et jeu).').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#j-toujours').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtToujours(on);enregistrer(null,{jeu_toujours:on?'oui':'non'},on?'Le jeu est en ligne toute l\'année.':'Le jeu revient aux congés seulement.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
@@ -1093,7 +1101,7 @@ function dessinerCmd(){var z=$('#cm-liste');if(!CM){z.innerHTML='<div class="cl-
  z.innerHTML=['2026-12-30','2026-12-31'].map(function(j){var l=CM.commandes.filter(function(x){return x.jour===j}).sort(function(a,b){var m=function(x){return x.statut==='refusée'||x.statut==='annulée'?1:0};return m(a)-m(b)||(a.heure<b.heure?-1:a.heure>b.heure?1:a.n-b.n)}),v=l.filter(vivante),conf=v.filter(function(x){return x.statut==='confirmée'});
   if(!l.length)return '<h2 class="cm-jour">'+(j==='2026-12-30'?'Mercredi 30':'Jeudi 31')+'</h2><p class="cm-sous">Aucune commande pour ce jour.</p>';
   return '<h2 class="cm-jour">'+(j==='2026-12-30'?'Mercredi 30':'Jeudi 31')+'</h2><p class="cm-sous">'+v.length+(v.length>1?' commandes':' commande')+' · '+v.reduce(function(s,x){return s+x.total},0)+'&nbsp;€'+(conf.length<v.length?' · '+(v.length-conf.length)+' à confirmer':'')+'</p>'
-   +(v.length?'<details class="cm-prep" data-j="'+j+'"'+(ouverts[j]?' open':'')+'><summary>À préparer en tout</summary><ul>'+prepCmd(v)+'</ul></details>':'')+l.map(ficheCmd).join('')}).join('')}
+   +(conf.length?'<details class="cm-prep" data-j="'+j+'"'+(ouverts[j]?' open':'')+'><summary>À préparer (commandes confirmées)</summary><ul>'+prepCmd(conf)+'</ul></details>':'')+l.map(ficheCmd).join('')}).join('')}
 function txtCmd(on){$('#cm-actif-txt').textContent=on?'Allumé : on peut commander sur le site jusqu\'au 28 décembre.':'En pause : le site demande d\'appeler.'}
 function rendreCmd(){var on=D.reglages.fetes_actif!=='non';$('#cm-actif').setAttribute('aria-checked',on);txtCmd(on);$('#cm-paie').value=D.reglages.fetes_paiement||'';dessinerCmd();
  chargerCmd().then(dessinerCmd).catch(function(e){if(CM){toast((e&&e.erreur)||'Liste pas à jour : vérifiez la connexion.',true);return}
