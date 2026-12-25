@@ -217,6 +217,7 @@ details.pl .tete-pl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12
 .j-act{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .j-res .petit-l{display:block;font-size:13.5px;font-weight:700;margin-top:6px;opacity:.85}
 .lien-mini.bas{display:block;margin:14px auto 0;min-height:44px}
+#sortir{margin-top:22px;padding:0 16px;font-size:15px;color:var(--doux);text-decoration:underline;text-underline-offset:3px}#sortir.sur{color:var(--magenta-f)}
 @media (min-width:480px){.slots{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Banc du 03/12 : aucun mot ne sort de l'écran, champ fautif signalé, compteur sous chaque texte */
@@ -354,6 +355,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
    <button class="tuile large jeu" data-ouvre="jeu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><div><b>Le jeu</b><span style="display:block;color:#3b3550">Vérifier un code, cadeaux, équipe</span></div></button>
    <button class="tuile large clients" data-ouvre="clients" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><div><b>Vos clients<span class="badge" id="t-cl-n" hidden></span></b><span id="t-cl-txt" style="display:block;color:#3b3550">Les e-mails laissés pour jouer</span></div></button>
   </div>
+  <button type="button" class="lien-mini bas" id="sortir">Se déconnecter</button>
  </section>
 
  <!-- Carte -->
@@ -638,7 +640,7 @@ function titreJour(k,auj){var e=ecart(k,auj),n=nomJour(k);return e===0?'Aujourd\
 function heureH(h){var p=String(h).split(':');return (+p[0])+' h'+(p[1]&&p[1]!=='00'?' '+p[1]:'')}
 function classe(st){return {'confirmée':'confirmee','refusée':'refusee','annulée':'annulee'}[st]||''}
 function fiche(x){var tel=String(x.tel).replace(/[^\d+]/g,''),c=classe(x.statut);
- return '<div class="fiche '+c+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+x.couverts+' pers.</small></b><span class="pastille '+c+'">'+esc(x.statut)+'</span></div>'
+ return '<div class="fiche '+c+'" data-n="'+x.n+'" data-recue="'+esc(x.recue)+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+x.couverts+' pers.</small></b><span class="pastille '+c+'">'+esc(x.statut)+'</span></div>'
  +'<div class="qui">'+esc(x.prenom+' '+x.nom)+(tel?' · <a href="tel:'+esc(tel)+'">'+esc(x.tel)+'</a>':(x.email?' · <a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':''))+'</div>'
  +(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
  +(x.statut==='à confirmer'?'<div class="act"><button type="button" class="oui" data-st="confirmée">Confirmer</button><button type="button" class="non" data-st="refusée">Refuser</button></div><div class="petit">Le client reçoit un mail dès que vous touchez.</div>'
@@ -662,7 +664,7 @@ function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.j
 function resasLibre(){if(!RSG)dessinerResas()}
 function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();rendreSuivi();
  dessinerResas();chargerResas().then(resasLibre).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
-$('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
+$('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n&&String(y.recue)===f.dataset.recue})[0];if(!x){rendreResas();return}
  if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
  f.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
  RSG++;appel({op:'statut',ligne:n,statut:st,recue:x.recue}).then(function(d){RSG--;return d},function(e){RSG--;throw e}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);dessinerResas();return}
@@ -773,6 +775,9 @@ $('#carte-apercu').addEventListener('click',function(e){var b=e.target.closest('
 $('#photos-grille').addEventListener('click',function(e){var b=e.target.closest('[data-retirer]');if(!b)return;
  if(!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Retirer ?';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent='×'}},3500);return}
  b.disabled=true;b.innerHTML='<span class="tourne"></span>';appel({op:'retirer',dossier:'photos',id:b.dataset.retirer}).then(function(d){if(!d.ok){toast(d.erreur||'Pas retirée.',true);b.disabled=false;b.textContent='×';return}D.photos=D.photos.filter(function(f){return f.id!==b.dataset.retirer});rendre('vie');toast('Photo retirée du site (gardée dans le Drive).')})});
+/* 25/12 : se déconnecter de cet appareil, en deux touchers. On recharge : plus rien des clients ne reste à l'écran ni en mémoire. */
+var tSo;$('#sortir').onclick=function(){var b=this;if(!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Toucher pour confirmer';clearTimeout(tSo);tSo=setTimeout(function(){b.classList.remove('sur');b.textContent='Se déconnecter'},3500);return}
+ clearTimeout(tSo);b.disabled=true;deconnexion();location.replace(location.pathname)};
 function deconnexion(){localStorage.removeItem('eq-pin');localStorage.removeItem('eq-jeton');PIN='';JETON='';D=null;montre('connexion',false)}
 
 /* ===== Photos du site, rangées par section (lues dans la page du site : img[data-slot]) ===== */
@@ -1003,7 +1008,7 @@ function mailBloc(x,passee){var st=x.statut;if(st!=='confirmée'&&st!=='refusée
  else h+='<button type="button" class="btn-s creux" data-renvoi="1">Renvoyer le mail</button>';
  return '<div class="mst '+k+'">'+h+'</div>'}
 $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-renvoi],[data-renvoi-ok],[data-renvoi-non]');if(!b||!RS)return;
- var f=b.closest('.fiche'),n=+f.dataset.n,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
+ var f=b.closest('.fiche'),n=+f.dataset.n,x=RS.resas.filter(function(y){return y.n===n&&String(y.recue)===f.dataset.recue})[0];if(!x){rendreResas();return}
  if(b.hasAttribute('data-renvoi')){RM.conf[n]=1;delete RM.err[n];dessinerResas();var o=document.querySelector('#r-liste .fiche[data-n="'+n+'"] [data-renvoi-ok]');if(o)o.focus({preventScroll:true});return}
  if(b.hasAttribute('data-renvoi-non')){delete RM.conf[n];dessinerResas();return}
  delete RM.conf[n];RM.env[n]=1;delete RM.err[n];dessinerResas();
@@ -1086,7 +1091,7 @@ function badgeCmd(){if(!CM)return;var a=CM.commandes.filter(function(x){return x
  $('#t-cmd-txt').textContent=a?(a>1?a+' commandes à confirmer':'1 commande à confirmer'):v?(v>1?v+' commandes':'1 commande')+' pour le 30 et le 31':'Traiteur du 30 et du 31 décembre'}
 var CMQ=0,CML=0;function chargerCmd(){var v=CMV,q=++CMQ;CMC=true;return appel({op:'commandes'}).then(function(d){CMC=false;if(!d.ok)throw d;if(v!==CMV)return chargerCmd();if(q<CML)return CM;CML=q;CM=d;badgeCmd();return d}).catch(function(e){CMC=false;throw e})}
 function ficheCmd(x){var tl=telLien(x.tel),st=x.statut,att=st==='à confirmer',conf=st==='confirmée',mail=conf||st==='refusée';
- return '<div class="fiche cm '+classe(st)+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+esc(x.ref)+'</small></b><span class="pastille p-'+(PASTC[st]||'att')+'">'+(att?'À confirmer':st.charAt(0).toUpperCase()+st.slice(1))+'</span></div>'
+ return '<div class="fiche cm '+classe(st)+'" data-n="'+x.n+'" data-ref="'+esc(x.ref)+'" data-vu="'+esc(st)+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+esc(x.ref)+'</small></b><span class="pastille p-'+(PASTC[st]||'att')+'">'+(att?'À confirmer':st.charAt(0).toUpperCase()+st.slice(1))+'</span></div>'
   +'<div class="qui">'+esc(x.prenom+' '+x.nom)+(tl?' · '+tl:'')+'</div><div class="petit">'+esc(x.email)+'</div>'
   +x.lignes.map(function(l){return '<div class="cm-l"><b><span>'+esc(l.titre)+'</span><span>'+l.prix+'&nbsp;€</span></b><i>'+l.tapas.map(esc).join(', ')+'</i></div>'}).join('')
   +'<div class="cm-l"><b><span>Total</span><span>'+x.total+'&nbsp;€</span></b></div>'+(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
@@ -1103,17 +1108,24 @@ function dessinerCmd(){var z=$('#cm-liste');if(!CM){z.innerHTML='<div class="cl-
    +(v.length?'<details class="cm-prep" data-j="'+j+'"'+(ouverts[j]?' open':'')+'><summary>À préparer</summary>'+(conf.length?'<ul data-prep="conf">'+prepCmd(conf)+'</ul>':'<p class="cm-sous">Aucune commande confirmée pour ce jour.</p>')
     +(conf.length<v.length?'<p class="cm-sous">Si vous confirmez aussi '+(v.length-conf.length>1?'les '+(v.length-conf.length)+' en attente':'celle en attente')+' :</p><ul data-prep="tout">'+prepCmd(v)+'</ul>':'')+'</details>':'')+l.map(ficheCmd).join('')}).join('')}
 function txtCmd(on){$('#cm-actif-txt').textContent=on?'Allumé : on peut commander sur le site jusqu\'au 28 décembre.':'En pause : le site demande d\'appeler.'}
-function rendreCmd(){var on=D.reglages.fetes_actif!=='non';$('#cm-actif').setAttribute('aria-checked',on);txtCmd(on);$('#cm-paie').value=D.reglages.fetes_paiement||'';dessinerCmd();
+function rendreCmd(){if(ACV==='doute')relireActif();else if(!ACV)voirActif();$('#cm-paie').value=D.reglages.fetes_paiement||'';dessinerCmd();
  chargerCmd().then(dessinerCmd).catch(function(e){if(CM){toast((e&&e.erreur)||'Liste pas à jour : vérifiez la connexion.',true);return}
   $('#cm-liste').innerHTML='<div class="cl-err">'+esc((e&&e.erreur)||'La liste n\'a pas pu s\'ouvrir. Vérifiez la connexion.')+'<button type="button" id="cm-re">Réessayer</button></div>'})}
-$('#cm-actif').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtCmd(on);
- enregistrer(null,{fetes_actif:on?'oui':'non'},on?'On peut commander sur le site.':'Commandes en pause sur le site.').then(function(k){if(!k){b.setAttribute('aria-checked',!on);txtCmd(!on)}})};
+/* 25/12 : l'interrupteur dit ce que le serveur a enregistré. ACV : 'envoi' = un ordre est en route, l'écran attend sa réponse ; 'doute' = réponse et relecture perdues, on relit à la prochaine ouverture */
+var ACV='';
+function voirActif(){var b=$('#cm-actif'),on=D.reglages.fetes_actif!=='non';b.disabled=false;b.setAttribute('aria-checked',on);txtCmd(on)}
+function relireActif(voulu){var b=$('#cm-actif');ACV='envoi';b.disabled=true;$('#cm-actif-txt').textContent='Vérification…';
+ return appel({op:'lire'}).then(function(d){if(!D){ACV='';b.disabled=false;return}
+  if(d.ok&&d.reglages){ACV='';D.reglages.fetes_actif=d.reglages.fetes_actif;voirActif();var v=d.reglages.fetes_actif!=='non';if(voulu!==undefined)toast(v===voulu?(v?'On peut commander sur le site.':'Commandes en pause sur le site.'):'Pas enregistré. Touchez à nouveau l\'interrupteur.',v!==voulu);return}
+  ACV='doute';b.disabled=false;b.setAttribute('aria-checked',D.reglages.fetes_actif!=='non');$('#cm-actif-txt').textContent='Pas sûr que ce soit enregistré. Vérifiez le réseau, puis rouvrez cette page.'})}
+$('#cm-actif').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';ACV='envoi';b.setAttribute('aria-checked',on);txtCmd(on);b.disabled=true;
+ enregistrer(null,{fetes_actif:on?'oui':'non'},on?'On peut commander sur le site.':'Commandes en pause sur le site.').then(function(k){if(!D){ACV='';b.disabled=false;return}if(k){ACV='';voirActif()}else relireActif(on)})};
 $('#cm-paie').onchange=function(){var s=this,av=D.reglages.fetes_paiement||'';enregistrer(null,{fetes_paiement:s.value},s.value?'C\'est noté, les clients le voient.':'Plus rien n\'est écrit sur le paiement.').then(function(k){if(!k)s.value=av})};
 $('#cm-liste').addEventListener('click',function(e){if(e.target.id==='cm-re'){rendreCmd();return}
- var b=e.target.closest('[data-cs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.cs,ren=!!b.dataset.renvoi,x=CM.commandes.filter(function(y){return y.n===n})[0];if(!x)return;
+ var b=e.target.closest('[data-cs]');if(!b||b.disabled)return;var fi=b.closest('.fiche'),n=+fi.dataset.n,st=b.dataset.cs,ren=!!b.dataset.renvoi,x=CM.commandes.filter(function(y){return y.ref===fi.dataset.ref})[0];if(!x){rendreCmd();return} /* 25/12 : la commande qu'on lit, jamais une autre passée sur la même ligne de la feuille */n=x.n;
  if((st==='refusée'||st==='annulée'||ren)&&!b.classList.contains('sur')){b.dataset.t=b.textContent;b.classList.add('sur');b.textContent=ren?'Toucher pour renvoyer':st==='refusée'?'Toucher pour refuser':'Toucher pour annuler';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=b.dataset.t}},3500);return}
  fi.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
- var mien=CMG[x.ref]=++CMV;appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren,vu:x.statut}).then(function(d){var seul=mien===CMG[x.ref];CMV++;x=CM.commandes.filter(function(y){return y.ref===x.ref})[0]||x;if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
+ var mien=CMG[x.ref]=++CMV;appel({op:'commande-statut',ligne:n,ref:x.ref,statut:st,renvoi:ren,vu:fi.dataset.vu}).then(function(d){var seul=mien===CMG[x.ref];CMV++;x=CM.commandes.filter(function(y){return y.ref===x.ref})[0]||x;if(d.code){toast(d.erreur||'Reconnectez-vous.',true);deconnexion();return}
   if(!seul){rendreCmd();return}
   if(!d.ok){if(d.statut){x.statut=d.statut;x.mail=d.etatMail||'';badgeCmd()}dessinerCmd();toast(d.statut?'Commande de '+x.prenom+' déjà '+(d.statut==='à confirmer'?'remise à confirmer':d.statut)+' : aucun nouveau mail n\'est parti.':d.erreur||'Pas enregistré, réessayez.',true);return}
   x.statut=d.statut;if(st==='confirmée'||st==='refusée')x.mail=d.etatMail||(d.mail?'parti':'erreur');dessinerCmd();badgeCmd();
