@@ -84,8 +84,9 @@ function auMenu(){var h=history.state||{};aller(0,true);if(h.b<POS)sauter(h.b-PO
 function suivante(){var m=A();if(E.e===1)return m.f==='C'?3:2;if(E.e===2)return 3;if(E.e===3)return E.jour&&E.heure?5:4;return 5}
 function montrer(){var e=E.e,t=e?Z.querySelector('[data-e="'+e+'"] h3'):GO,v=e&&!FERME?Z:S,h=v.getBoundingClientRect().top; /* 23/12 : restaurant fermé, sa consigne (au-dessus de l'étape) reste à l'écran */
  if(h<70||h>innerHeight*.3)v.scrollIntoView({behavior:'auto',block:'start'});if(t)t.focus({preventScroll:true})}
-addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i>POS;POS=s.i!=null?s.i:POS+1;saut=false;
+addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,k=s.i-POS,avance=k>0;POS=s.i!=null?s.i:POS+1;saut=false;
  if(n===E.e)return;if(E.e===6||n===6){E=vierge();garde();return auMenu()}if(envoi)return;if(PAUSE){if(E.e)aller(0,true);return}
+ if(avance&&s.d!=null&&n>0&&n<4&&!E.mod)return sauter(-k); /* « Suivant » vers un détour fini ou abandonné : on reste, sinon il réécrirait une autre formule */
  if(n>3||n>1&&!A().f)nettoie();if(n>1&&!A().f)return auMenu();
  if(n===2&&A().f==='C')return sauter(avance&&E.e?1:-1); /* à la carte : pas de question sur les personnes ; au menu, les rangs d'avant un rechargement ne comptent plus : on recule */
  aller(n,true)});
@@ -93,7 +94,7 @@ addEventListener('popstate',function(ev){var s=ev.state||{},n=s.fc||0,avance=s.i
 /* ---------- Rendu ---------- */
 /* un menu ajouté puis abandonné disparaît */
 /* 21/12 · Astra : une formule modifiée puis abandonnée reprend son état d'avant ; 24/12 : même si elle est complète (76 € devenait 114 €). Validée à l'étape 3 = gardée. */
-function rends(){var o=E.mod;if(!o)return;E.mod=null;if(E.menus[o.i])E.menus[o.i]=o.m}
+function rends(){var o=E.mod;if(!o)return;E.mod=null;if(!E.menus[o.i])return;if(o.m)E.menus[o.i]=o.m;else if(E.menus.length>1){E.menus.splice(o.i,1);E.a=0}} /* o.m vide = formule ajoutée puis abandonnée : retirée */
 function nettoie(){rends();if(E.menus.length<2)return;var a=A();E.menus=E.menus.filter(function(x){return x.f&&nb(x)});if(!E.menus.length)E.menus=[neuf()];E.a=Math.max(0,E.menus.indexOf(a))}
 function rendre(){
  if(E.e===5||E.e===4)nettoie();
@@ -140,7 +141,7 @@ Z.addEventListener('change',function(e){var t=e.target,m=A();
  else if(t.name==='fc-jour'){E.jour=t.value;var trop=tard(E.jour,E.heure);erreur('jour');erreur('heure',trop?'Le 31, dernier retrait à 18 h. Choisissez une heure plus tôt.':'');rendre();var b=$('#fc-bloc-heure'),r=b.getBoundingClientRect();if(r.bottom>innerHeight-100)b.scrollIntoView({behavior:calme()?'auto':'smooth',block:innerHeight<500?'start':'center'})}
  else if(t.id==='fc-heure'){E.heure=t.value;erreur('heure');garde()}});
 form.addEventListener('input',function(e){if(e.target.name)erreur(e.target.name);var w=Z.querySelector('[data-wa]');if(w)w.href=whatsapp()});
-GO.addEventListener('click',function(){if(PAUSE)return;if(E.e&&E.e!==6)return montrer(); /* 23/12 : commande commencée, on y revient sans changer d'étape */if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
+GO.addEventListener('click',function(){if(PAUSE)return;if(E.e&&E.e!==6)return montrer(); /* 23/12 : commande commencée, on y revient sans changer d'étape */rends(); /* page quittée en plein détour : il est abandonné */if(E.menus.length===1&&!A().f)E.a=0;aller(E.menus.every(function(m){return !manque(m)})?(E.jour&&E.heure?5:4):1)});
 Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||envoi||saut)return;if(PAUSE){if(E.e)aller(0,true);return}var m=A(),d=b.dataset;
  if('retour' in d)retour();
  else if(d.f){m.f=d.f;onglet='c';if(m.f!=='C'&&m.p<minP())m.p=minP();$$('.fc-tuile').forEach(function(x){x.classList.toggle('sel',x===b)});aller(suivante())}
@@ -151,7 +152,7 @@ Z.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e
  else if(b.id==='fc-suite'){if(E.e===3){if(manque(m))return refuse();E.mod=null}
   if(E.e===4){if(!E.jour){erreur('jour','Choisissez le mercredi 30 ou le jeudi 31.');return refuse()}if(!E.heure){erreur('heure','Choisissez une heure, même à peu près.');$('#fc-heure').focus();return refuse()}}
   aller(suivante())}
- else if('ajout' in d){var x=neuf();x.f=d.ajout;if(!x.f)x.p=1;E.menus.push(x);E.a=E.menus.length-1;onglet='c';aller(x.f?3:1)}
+ else if('ajout' in d){var x=neuf();x.f=d.ajout;if(!x.f)x.p=1;E.menus.push(x);E.a=E.menus.length-1;E.mod={i:E.a};onglet='c';aller(x.f?3:1)}
  else if(d.modif){E.a=+d.modif;E.mod={i:E.a,m:JSON.parse(JSON.stringify(A()))};aller(1)}
  else if(d.vers)aller(+d.vers);
  else if(d.retire){E.menus.splice(+d.retire,1);E.a=0;alerte();rendre();var s=seul();if(s)alerte('La formule '+F[s].nom+' se prépare dès 2 personnes, il n\'en reste qu\'une. Appuyez sur « Modifier » pour en ajouter une.');Z.querySelector('[data-e="5"] h3').focus({preventScroll:true})}
