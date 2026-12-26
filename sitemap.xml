@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://equilibrioevents.com/</loc></url>
-  <url><loc>https://equilibrioevents.com/carte/</loc></url>
+  <url><loc>https://equilibrioevents.com/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://equilibrioevents.com/carte/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://equilibrioevents.com/carte/deux-voyages/</loc></url>
   <url><loc>https://equilibrioevents.com/carte/nos-produits/</loc></url>
-  <url><loc>https://equilibrioevents.com/restaurant/</loc></url>
-  <url><loc>https://equilibrioevents.com/traiteur/</loc></url>
+  <url><loc>https://equilibrioevents.com/restaurant/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://equilibrioevents.com/traiteur/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://equilibrioevents.com/traiteur/fetes/</loc></url>
+  <url><loc>https://equilibrioevents.com/questions/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://equilibrioevents.com/reserver/</loc></url>
-  <url><loc>https://equilibrioevents.com/bons-cadeaux/</loc></url>
+  <url><loc>https://equilibrioevents.com/bons-cadeaux/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://equilibrioevents.com/mentions-legales.html</loc></url>
   <url><loc>https://equilibrioevents.com/confidentialite.html</loc></url>
 </urlset>
