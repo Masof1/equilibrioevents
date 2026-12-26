@@ -109,6 +109,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
 .jauge i{display:block;height:8px;border-radius:8px;background:var(--sable);overflow:hidden}
 .jauge i em{display:block;height:100%;background:var(--vert);border-radius:8px;transition:width .5s cubic-bezier(.16,1,.3,1)}
 .jauge.pleine i em{background:var(--magenta)}
+.jauge{display:flex;flex-direction:column}.jauge i{margin-top:auto}.jauge b small.pr{display:block;margin-top:3px}
 .fiche{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;gap:6px}
 .fiche.refusee,.fiche.annulee{opacity:.55}
 .fiche .l1{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -176,6 +177,13 @@ h2.sous{font:800 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.12em;text-t
 .btn-s.creux{background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1.5px var(--trait)}
 .btn-s.sur{background:#8a0b3c;color:#fff;box-shadow:none}
 .btn-s[disabled]{opacity:.55;pointer-events:none}
+/* 26/12 : jour complet */
+.cp{display:grid;gap:12px;border:1px solid var(--trait);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--papier)}
+.cp p{margin:0}.cp p b{display:block;font-weight:800;font-size:15.5px}.cp p span{display:block;color:var(--doux);font-size:14px;line-height:1.4;margin-top:2px}
+.cp.on{background:var(--sable);border-color:transparent}.cp.on p b{font-size:17px}.cp.on p span{color:var(--indigo)}
+.cp-b{display:flex;flex-wrap:wrap;gap:8px}.cp-b .btn-s{flex:1 1 40%;background:#fff}
+.cp-l .btn-s{width:auto;flex:none;padding:0 16px}
+details.pl.cp-autre{margin-bottom:24px}details.pl.cp-autre .corps{padding-top:16px}.cp-autre .cp{border:0;padding:0;margin:14px 0 0;background:none}.cp-autre summary b{padding-left:6px}
 .note-s{font-size:13.5px;color:var(--doux);line-height:1.45;margin:-4px 0 14px}
 .expl{display:grid;gap:4px}
 .expl+.expl{margin-top:16px;padding-top:16px;border-top:1px solid var(--trait)}
@@ -418,7 +426,7 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
   <button class="btn mag" type="button" id="c-ok">Activer les congés</button>
   <button class="btn creux" type="button" id="c-stop">Pas de congés (tout rouvrir)</button>
   <h2 class="sous" style="margin-top:32px">Fermer juste le midi ou le soir</h2>
-  <p class="aide">L'autre service reste ouvert. Le site l'affiche et ne prend plus de réservation pour le service fermé.</p>
+  <p class="aide">L'autre service reste ouvert. Le site l'affiche et ne prend plus de réservation pour le service fermé. Ouvert mais complet&nbsp;? C'est dans Réservations.</p>
   <div id="s-liste"></div>
   <div class="carte">
    <label class="ch">Quel jour ?<input type="date" id="s-jour"></label>
@@ -434,7 +442,13 @@ details.pl .vo-rel{padding:6px 0 4px;border-top:1px solid var(--trait);margin-to
  <!-- Réservations -->
  <section class="panneau" id="p-resas">
   <h1>Réservations</h1>
-  <p class="aide">Chaque demande attend votre réponse&nbsp;: le client n'a encore rien reçu. Touchez «&nbsp;Confirmer&nbsp;» et il reçoit son mail de confirmation&nbsp;; «&nbsp;Refuser&nbsp;», un mail qui dit que c'est complet. Les demandes arrivent aussi sur equilibriobe@gmail.com.</p>
+  <p class="aide">«&nbsp;Confirmer&nbsp;» ou «&nbsp;Refuser&nbsp;»&nbsp;: le client reçoit le mail aussitôt.</p>
+  <div id="cp-liste" aria-live="polite"></div>
+  <details class="pl cp-autre" id="cp-autre"><summary><b>Mettre un jour « Complet »</b><i aria-hidden="true">›</i></summary><div class="corps">
+   <label class="ch">Quel jour ?<input type="date" id="cp-jour"></label>
+   <p class="note-s" id="cp-note" role="status" style="margin:0" hidden></p>
+   <div id="cp-choix"></div>
+  </div></details>
   <div id="r-liste"></div>
   <!-- formulaire-0512 -->
   <h2 class="sous">Votre suivi</h2>
@@ -646,30 +660,67 @@ function fiche(x){var tel=String(x.tel).replace(/[^\d+]/g,''),c=classe(x.statut)
  +(x.statut==='à confirmer'?'<div class="act"><button type="button" class="oui" data-st="confirmée">Confirmer</button><button type="button" class="non" data-st="refusée">Refuser</button></div><div class="petit">Le client reçoit un mail dès que vous touchez.</div>'
   :'')+mailBloc(x)+(x.statut==='confirmée'?'<button type="button" class="lien-annul" data-st="annulée">Le client a annulé</button>':'')
  +(x.avis?'<div class="petit">Mail d\'avis envoyé le '+esc(x.avis.slice(8,10)+'/'+x.avis.slice(5,7))+'</div>':'')+'</div>'}
-function jauge(nom,l){var pris=l.filter(vivante).reduce(function(s,x){return s+tablesDe(x)},0),T=nbTables(),libres=Math.max(0,T-pris),pc=Math.min(100,Math.round(pris/T*100));
+function jauge(nom,l,k,cp){var s=nom.toLowerCase(),n=l.filter(vivante).reduce(function(a,x){return a+tablesDe(x)},0),pr=n?'<small class="pr">'+n+(n>1?' tables prises':' table prise')+'</small>':'';var ouv=ouvertsLe(k).indexOf(s)>=0;if(ouv&&cp&&cp[s])return '<div class="jauge pleine"><span>'+nom+'</span><b>Complet'+pr+'</b><i><em style="width:100%"></em></i></div>';if(!ouv)return '<div class="jauge"><span>'+nom+'</span><b>Fermé'+pr+'</b></div>';var pris=l.filter(vivante).reduce(function(s,x){return s+tablesDe(x)},0),T=nbTables(),libres=Math.max(0,T-pris),pc=Math.min(100,Math.round(pris/T*100));
  return '<div class="jauge'+(libres===0?' pleine':'')+'"><span>'+nom+'</span><b>'+libres+' <small>tables libres sur '+T+'</small></b><i><em style="width:'+pc+'%"></em></i></div>'}
 function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="squelette"></div>';return}
  var auj=RS.auj,av=RS.resas.filter(function(x){return x.jour>=auj}).sort(function(a,b){return (a.jour+a.heure)<(b.jour+b.heure)?-1:1}),jours={};
- av.forEach(function(x){(jours[x.jour]=jours[x.jour]||[]).push(x)});
+ av.forEach(function(x){(jours[x.jour]=jours[x.jour]||[]).push(x)});var cp=lireCp();
  var h=Object.keys(jours).map(function(k){var l=jours[k],mi=l.filter(function(x){return x.heure<'16:00'}),so=l.filter(function(x){return x.heure>='16:00'});
-  var nv=l.filter(vivante).length,e=ecart(k,auj);return '<section class="r-jour"><h2><small>'+(e<=1?esc(nomJour(k))+' · ':'')+nv+' réservation'+(nv>1?'s':'')+'</small>'+titreJour(k,auj)+'</h2><div class="jauges">'+jauge('Midi',mi)+jauge('Soir',so)+'</div>'+l.map(fiche).join('')+'</section>'}).join('');
+  var nv=l.filter(vivante).length,e=ecart(k,auj);return '<section class="r-jour"><h2><small>'+(e<=1?esc(nomJour(k))+' · ':'')+nv+' réservation'+(nv>1?'s':'')+'</small>'+titreJour(k,auj)+'</h2><div class="jauges">'+jauge('Midi',mi,k,cp[k])+jauge('Soir',so,k,cp[k])+'</div>'+blocCp(k,l)+l.map(fiche).join('')+'</section>'}).join('');
  if(!h)h='<div class="vide">Aucune réservation à venir pour l\'instant.<br>Les nouvelles demandes s\'afficheront ici.</div>';
  var passees=RS.resas.filter(function(x){return x.jour<auj}).slice(-10).reverse();
  if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+mailBloc(x,true)+'</div>'}).join('');
- z.innerHTML=h}
+ z.innerHTML=h;dessinerCp()}
 /* RSV : un geste enregistré pendant la lecture rend cette lecture périmée, on relit (comme CMV pour les commandes) */
-var RSV=0,RSG=0,RSQ=0,RSL=0;function chargerResas(){var v=RSV,q=++RSQ;return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;if(v!==RSV)return chargerResas();if(q<RSL)return RS;RSL=q;RS=d;badgeResas();return d})}
-function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, votre suivi'}
+var RSV=0,RSG=0,RSQ=0,RSL=0;function chargerResas(){var v=RSV,q=++RSQ;return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;if(v!==RSV)return chargerResas();if(q<RSL)return RS;RSL=q;RS=d;datesCp(d.dates);badgeResas();return d})}
+function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;var cp=D?Object.keys(lireCp()).filter(motCp).sort():[];$('#t-resas-txt').textContent=(n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):cp.length?'':'Accepter, refuser, votre suivi')+(cp.length?(n?' · complet':'Complet')+' le '+fr(cp[0])+(cp.length>1?' +'+(cp.length-1):''):'')}
 /* la lecture d'ouverture ne redessine pas pendant qu'un geste part : sa réponse redessine. Un bouton « Toucher pour… » est désarmé : la liste a pu changer. */
 function resasLibre(){if(!RSG)dessinerResas()}
-function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();rendreSuivi();
+function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();rendreSuivi();dessinerCp();
  dessinerResas();chargerResas().then(resasLibre).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
 $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n&&String(y.recue)===f.dataset.recue})[0];if(!x){rendreResas();return}
  if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
  f.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
  RSG++;appel({op:'statut',ligne:n,statut:st,recue:x.recue}).then(function(d){RSG--;return d},function(e){RSG--;throw e}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);dessinerResas();return}
   x=RS.resas.filter(function(y){return y.n===n&&y.recue===x.recue})[0]||x;RSV++;x.statut=st;x.mail=(st==='confirmée'||st==='refusée')?{quand:nowStr(),res:d.mail?'parti':'erreur',type:st==='confirmée'?'confirmation':'refus'}:null;dessinerResas();badgeResas();
-  if((st==='confirmée'||st==='refusée')&&!d.mail)toast((st==='confirmée'?'Confirmée':'Refusée')+', mais le mail n\'est pas parti. Touchez « Renvoyer le mail » sous la demande.',true);else toast(st==='confirmée'?'Confirmée. '+x.prenom+' a reçu un mail.':st==='refusée'?'Refusée. Un mail est parti chez '+x.prenom+'.':'Annulée : la table est libérée.')})});
+  if((st==='confirmée'||st==='refusée')&&!d.mail)toast((st==='confirmée'?'Confirmée':'Refusée')+', mais le mail n\'est pas parti. Touchez « Renvoyer le mail » sous la demande.',true);else toast(st==='confirmée'?'Confirmée. '+x.prenom+' a reçu un mail.':st==='refusée'?'Refusée. Un mail est parti chez '+x.prenom+'.':'Annulée : la table est libérée.'+((lireCp()[x.jour]||{})[x.heure<'16:00'?'midi':'soir']?' Ce jour reste « Complet » sur le site.':''))})});
+/* Jour complet (26/12) : réglage services_complets « 2026-12-29:soir,… ». Ouvert, réservations gardées, plus aucune nouvelle demande de table. L'écriture est faite par le serveur (op « complet »), un jour à la fois. */
+function lireCp(){var o={};String((D&&D.reglages.services_complets)||'').split(',').forEach(function(x){var m=x.trim().match(/^(\d{4}-\d{2}-\d{2}):(midi|soir)$/);if(m&&m[1]>=aujIso())(o[m[1]]=o[m[1]]||{})[m[2]]=true});return o}
+function etatJour(k){var r=D.reglages,f=lireSf().filter(function(x){return x.k===k})[0]||{},cg=r.conges_debut&&r.conges_fin&&k>=r.conges_debut&&k<=r.conges_fin,h=cg?[]:['midi','soir'].filter(function(s){return habituel(k,s)});return {ouverts:h.filter(function(s){return !f[s]}),fermes:h.filter(function(s){return f[s]})}}
+function ouvertsLe(k){return etatJour(k).ouverts}
+function motCp(k){var o=ouvertsLe(k),c=lireCp()[k]||{},p=o.filter(function(s){return c[s]});return !p.length?'':p.length>1?'Complet midi et soir':'Complet le '+p[0]}
+function maj(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function boutonCp(k,s,on,txt,ferme){return '<button type="button" class="btn-s creux" data-cp="'+k+'" data-cp-s="'+s+'" data-cp-on="'+(on?1:'')+'"'+(ferme?' data-cp-f="1"':'')+'>'+txt+'</button>'}
+/* l : les réservations du jour (écran Réservations) ; sans l : jour choisi à la main */
+function blocCp(k,l){var e=etatJour(k),o=e.ouverts,c=lireCp()[k]||{},p=o.filter(function(s){return c[s]}),q=o.filter(function(s){return !c[s]}),att=(l||[]).filter(function(x){return x.statut==='à confirmer'}).length,b='';
+ /* un service coupé en « fermé » : proposé s'il a des réservations (il est plein, pas fermé) ou si le jour est choisi à la main */
+ var f=e.fermes.filter(function(s){return !l||l.some(function(x){return vivante(x)&&(x.heure<'16:00'?'midi':'soir')===s})});
+ var bf=f.length?'<div class="cp"><p><b>'+(f.length>1?'Midi et soir sont marqués':'Le '+f[0]+' est marqué')+' « fermé »</b><span>Vous ouvrez, mais c\'est plein ? Vos clients verront « Complet ».</span></p><div class="cp-b">'+f.map(function(s){return boutonCp(k,s,1,f.length>1?maj(s)+' : passer à « Complet »':'Passer de « fermé » à « Complet »',1)}).join('')+'</div></div>':'';
+ if(!o.length)return bf;
+ if(!p.length)return '<div class="cp"><p><b>Plus de place ?</b><span>Vos réservations restent.</span></p><div class="cp-b">'+(o.length>1?boutonCp(k,'midi',1,'Midi complet')+boutonCp(k,'soir',1,'Soir complet')+boutonCp(k,'midi soir',1,'Midi et soir complets'):boutonCp(k,o[0],1,'Mettre « Complet »'))+'</div></div>'+bf;
+ b=q.length?boutonCp(k,q[0],1,q[0]==='midi'?'Midi complet aussi':'Soir complet aussi'):'';b+=p.length>1?boutonCp(k,'midi',0,'Rouvrir le midi')+boutonCp(k,'soir',0,'Rouvrir le soir')+boutonCp(k,'midi soir',0,'Rouvrir les deux'):boutonCp(k,p[0],0,'Retirer « Complet »');
+ return '<div class="cp on"><p><b>'+motCp(k)+'</b><span>'+(att?(att>1?att+' demandes attendent':'1 demande attend')+' votre réponse.':'Vos réservations restent.')+'</span></p><div class="cp-b">'+b+'</div></div>'+bf}
+function dessinerCp(){var l=Object.keys(lireCp()).filter(function(k){return motCp(k)&&!(RS&&RS.resas.some(function(x){return x.jour===k}))}).sort();$('#cp-liste').innerHTML=l.map(function(k){return '<div class="carte cp-l"><div class="reglage"><div><b>'+jourLong(k)+'</b><span>'+motCp(k)+'</span></div>'+boutonCp(k,'midi soir',0,'Retirer')+'</div></div>'}).join('');choisirCp()}
+function choisirCp(){var j=$('#cp-jour'),k=j.value,n=$('#cp-note'),t='',e=k?etatJour(k):null;j.min=aujIso();
+ if(k&&k<aujIso())t='Ce jour est déjà passé.';else if(k&&!e.ouverts.length&&!e.fermes.length)t='Vous êtes fermé ce jour-là : le site ne prend déjà aucune demande.';
+ n.textContent=t;n.hidden=!t;$('#cp-choix').innerHTML=k&&!t?blocCp(k):''}
+$('#cp-jour').addEventListener('change',choisirCp);$('#cp-jour').addEventListener('input',choisirCp);
+function datesCp(r){if(r)['services_complets','services_fermes','conges_debut','conges_fin'].forEach(function(x){if(x in r)D.reglages[x]=r[x]||''})}
+var CPB=false;
+$('#p-resas').addEventListener('click',function(e){var b=e.target.closest('[data-cp]');if(!b||b.disabled)return;if(CPB){toast('Un enregistrement est en cours : attendez un instant.',true);return}
+ var k=b.dataset.cp,l=b.dataset.cpS.split(' '),on=!!b.dataset.cpOn,zone=b.closest('#r-liste')?'#r-liste':b.closest('#cp-choix')?'#cp-choix':'#p-resas';
+ /* rouvrir se touche deux fois, comme « Refuser » : un geste perdu ne remet pas de tables en vente */
+ if(!on&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent='Toucher pour rouvrir';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
+ CPB=true;occupe(b,true,on?'On bloque…':'On rouvre…');RSG++;
+ function fin(t,err){CPB=false;RSG--;RSV++;dessinerCp();dessinerResas();badgeResas();etatTuiles();if(t)toast(t,err);var f=$(zone+' [data-cp="'+k+'"]');if(f)f.focus({preventScroll:true})}
+ appel({op:'complet',jour:k,services:l,on:on,ferme:!!b.dataset.cpF}).then(function(r){
+  if(r.ok&&r.reglages){datesCp(r.reglages);fin(jourLong(k)+(l.length>1?'':', '+l[0])+(on?' : complet.':' : le site reprend les demandes.'));return}
+  if(r.code){fin(r.erreur,true);deconnexion();return}
+  if(r.erreur==='Action inconnue.'){fin('Pas enregistré : le site n\'est pas encore prêt pour « Complet ». Prévenez MFgraphic.',true);return}
+  if(r.reglages){datesCp(r.reglages);fin(r.erreur,true);return}
+  /* pas de réponse : l'ordre est peut-être passé quand même. On relit avant de dire quoi que ce soit. */
+  return appel({op:'lire'}).then(function(d){if(!d.ok||!d.reglages){fin('Pas de connexion : impossible de savoir si c\'est enregistré. Rouvrez Réservations dès que le réseau revient.',true);return}
+   datesCp(d.reglages);var c=lireCp()[k]||{},fait=l.every(function(s){return !!c[s]===on});fin(fait?jourLong(k)+(on?' : complet.':' : le site reprend les demandes.'):'Pas enregistré : réessayez.',!fait)})})});
 $('#r-avis').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{avis_auto:on?'oui':'non'},on?'Mail merci du lendemain activé (réservations et jeu).':'Mail merci du lendemain arrêté (réservations et jeu).').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#j-toujours').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtToujours(on);enregistrer(null,{jeu_toujours:on?'oui':'non'},on?'Le jeu est en ligne toute l\'année.':'Le jeu revient aux congés seulement.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#r-voir').onclick=function(){var a=$('#r-apercu'),v=!a.classList.contains('vis');a.classList.toggle('vis',v);this.textContent=v?'Cacher le mail':'Voir le mail'};
@@ -687,7 +738,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-basc
 /* Enregistrer des réglages */
 function enregistrer(b,obj,msg){occupe(b,true);return appel({op:'enregistrer',reglages:obj}).then(function(d){occupe(b,false);if(d.ok){var v=d.valeurs||obj;for(var k in obj)D.reglages[k]=(k in v)?v[k]:obj[k];etatTuiles();toast(msg||'Enregistré. Le site est à jour.');return true}toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.champ)montrerChamp(d.champ);if(d.code)deconnexion();return false})}
 /* Règles de saisie (banc du 03/12) : mêmes limites que le serveur, refus poli avant l'envoi */
-var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',services_fermes:'#s-jour',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3',bons_iban:'#b-iban',bons_titulaire:'#b-tit',voy_intro:'#v-voy_intro',voy_chef_titre:'#v-voy_chef_titre',voy_chef_texte:'#v-voy_chef_texte'};
+var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',services_fermes:'#s-jour',services_complets:'#cp-jour',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3',bons_iban:'#b-iban',bons_titulaire:'#b-tit',voy_intro:'#v-voy_intro',voy_chef_titre:'#v-voy_chef_titre',voy_chef_texte:'#v-voy_chef_texte'};
 for(var p_=1;p_<=2;p_++)['nom','prix','sous','trajet','an','hist','ici'].forEach(function(c){CHAMP_DE['voy'+p_+'_'+c]='#v-voy'+p_+'_'+c});
 for(var i_=1;i_<=4;i_++){CHAMP_DE['carte_n'+i_+'_titre']='#n'+i_+'-t';CHAMP_DE['carte_n'+i_+'_texte']='#n'+i_+'-x'}
 function montrerChamp(k){var e=CHAMP_DE[k]&&$(CHAMP_DE[k]);if(e){var dt=e.closest('details');if(dt)dt.open=true}if(!e||!e.offsetParent)return;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'})}
@@ -745,10 +796,10 @@ function relireR(b,suite){if(SFB){toast('Un enregistrement est en cours : attend
 $('#s-ok').onclick=function(){var k=$('#s-jour').value;if(!k){toast('Choisissez le jour.',true);$('#s-jour').focus();return}
  var x={k:k,midi:!SFV.midi&&!!habituel(k,'midi'),soir:!SFV.soir&&!!habituel(k,'soir')},l=lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()}),avant=lireSf().some(function(y){return y.k===k});
  var bt=this;relireR(bt,function(){if(!x.midi&&!x.soir&&!avant){toast('Éteignez d\'abord le midi ou le soir, celui que vous voulez fermer.',true);return}l=lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()});if(x.midi||x.soir)l.push(x);l.sort(function(a,b){return a.k<b.k?-1:1});
- return enregistrer(bt,{services_fermes:ecrireSf(l)},jourLong(k)+' : '+(x.midi||x.soir?motSf(x):'tout est ouvert')+'. Le site est à jour.').then(function(ok){if(ok)rendreSf()})})};
+ return enregistrer(bt,{services_fermes:ecrireSf(l)},jourLong(k)+' : '+(x.midi||x.soir?motSf(x):lireCp()[k]?'ouvert, mais toujours « Complet » (Réservations)':'tout est ouvert')+'. Le site est à jour.').then(function(ok){if(ok)rendreSf()})})};
 $('#s-liste').addEventListener('click',function(e){var b=e.target.closest('[data-rouvrir]');if(!b||b.disabled)return;var k=b.dataset.rouvrir;
- relireR(b,function(){var r=D.reglages,cg=r.conges_debut&&k>=r.conges_debut&&k<=r.conges_fin;return enregistrer(b,{services_fermes:ecrireSf(lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()}))},jourLong(k)+(cg?' : toujours fermé, ce jour est dans vos congés.':' : rouvert comme d\'habitude.')).then(function(ok){if(ok)rendreSf()})})});
-$('#c-stop').onclick=function(){var b=this;relireR(b,function(){return enregistrer(b,{conges_debut:'',conges_fin:'',conges_message:''},lireSf().filter(function(x){return x.k>=aujIso()}).length?'Congés retirés. Les midis et soirs fermés, plus bas, restent fermés.':'Congés retirés. Tout est rouvert.').then(function(){rendre('conges')})})};
+ relireR(b,function(){var r=D.reglages,cg=r.conges_debut&&k>=r.conges_debut&&k<=r.conges_fin;return enregistrer(b,{services_fermes:ecrireSf(lireSf().filter(function(y){return y.k!==k&&y.k>=aujIso()}))},jourLong(k)+(cg?' : toujours fermé, ce jour est dans vos congés.':lireCp()[k]?' : rouvert, mais toujours « Complet » (Réservations).':' : rouvert comme d\'habitude.')).then(function(ok){if(ok)rendreSf()})})});
+$('#c-stop').onclick=function(){var b=this;relireR(b,function(){return enregistrer(b,{conges_debut:'',conges_fin:'',conges_message:''},lireSf().filter(function(x){return x.k>=aujIso()}).length?'Congés retirés. Les midis et soirs fermés, plus bas, restent fermés.':Object.keys(lireCp()).length?'Congés retirés. Les jours « Complet » le restent (Réservations).':'Congés retirés. Tout est rouvert.').then(function(){rendre('conges')})})};
 $('#l-ok').onclick=function(){var ig=$('#l-ig').value.trim(),fb=$('#l-fb').value.trim();function ok(u){return !u||/^https:\/\/(www\.|m\.|web\.)?(instagram|facebook)\.com\/[^\s<>"]*$/.test(u)}if(!ok(ig)||!ok(fb)){toast('Collez le lien complet, qui commence par https://',true);return}
  if(ig.length>300||fb.length>300){toast('Ce lien est trop long : copiez seulement l\'adresse de la page, sans la fin.',true);return}ig=ig.split('?')[0];
  if(!textesOk('#p-liens'))return;

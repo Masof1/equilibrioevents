@@ -1340,3 +1340,19 @@ html.js body:not(.pg) .nv-plan{display:none}
 @media (hover:hover) and (pointer:fine){.eq-coord .eq-itin:hover svg{transform:translateX(3px)}}
 @media (max-width:640px){.statut2{display:flex;align-items:flex-start;border-radius:14px;line-height:1.4}.statut2 i{flex:none;margin-top:.45em}}
 @media (max-width:640px){#avis{overflow-x:clip}#avis #k-avis{margin-inline:calc(50% - 50vw)}#avis .k-source{padding-inline:18px}}
+
+/* 26/12 : jour complet (ouvert, plus de nouvelle table) : la case se touche et propose les dates proches */
+.k-jour.cp{border-style:dashed;border-color:rgba(28,26,55,.34)}
+.k-jour.cp i{font-weight:700}
+.k-jour.cp:not([aria-pressed="true"]) i{color:var(--k-accent)}
+.k-jour.cp[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);border-style:solid;color:#fff}
+.k-complet{margin-top:18px;padding:20px;border-radius:16px;background:var(--sable)}
+.k-complet h3{margin:0;font-size:var(--t22);line-height:1.2}
+.k-complet h3:focus{outline:none}
+.k-complet>p{margin:8px 0 0;font-size:16px;line-height:1.5}
+.k-complet>.k-lab{margin:18px 0 10px}
+.k-autres{display:grid;gap:8px}
+.k-autres .k-puce{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:#fff;text-align:left}
+.k-autres .k-puce b{font-weight:700}
+.k-autres .k-puce span{color:var(--k-doux);font-size:15px;white-space:nowrap}
+.k-reste{margin:18px 0 0;font-size:16px;font-weight:600;color:var(--indigo)}

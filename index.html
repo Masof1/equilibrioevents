@@ -19,7 +19,7 @@
 <link rel="icon" href="img/logo-equilibrio.png">
 <link rel="preload" as="image" href="img/v2/arche-bol.webp" imagesrcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" imagesizes="(max-width:640px) 62vw, 30vw">
 <!-- v2 du 01/12/2026 : photos du Drive partagé par Equilibrio (photographes du restaurant ; jamais le dossier du 25 janvier). Réglages lus sur le serveur Google Apps Script du site (eq.js). Noms de plats : uniquement ceux que citent les avis Google (cités mot pour mot). « Restaurant · Traiteur » : lu sur la vitrine (photo de la façade). Plan : Google Maps intégré (01/12/2026). -->
-<link rel="stylesheet" href="_kit/site.css?v=2212-menu">
+<link rel="stylesheet" href="_kit/site.css?v=2912">
 <script>document.documentElement.classList.add('js');/* ancres parties dans une sous-page (réseaux, e-mails, QR) : on y emmène, étiquettes de suivi gardées */
 (function(){function va(h){var v={'reserver':'reserver/','fetes':'traiteur/fetes/','fetes-commande':'traiteur/fetes/#fetes-commande','regime':'carte/#regime','voyages':'carte/deux-voyages/','ceviche-tiradito':'carte/deux-voyages/#ceviche-tiradito','origines':'carte/nos-produits/'}[h]||(/^f-[a-z]+$/.test(h)?'carte/nos-produits/#'+h:'');
 if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}}
@@ -168,7 +168,7 @@ va(location.hash.slice(1));addEventListener('hashchange',function(){va(location.
 <div class="k-barre" role="navigation" aria-label="Actions rapides"><a class="kb-a" href="reserver/">Réserver une table</a><a class="kb-tel" href="tel:+32493557727" aria-label="Appeler Equilibrio, 0493 55 77 27"><svg><use href="#i-tel"/></svg></a></div>
 <script src="eq-source.js?v=2212" defer></script>
 <script src="parcours.js?v=1812" defer></script>
-<script src="eq.js?v=2512" defer></script>
+<script src="eq.js?v=2912" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'',avis:[
