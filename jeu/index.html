@@ -269,30 +269,22 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr-msg.info{color:var(--indigo);background:var(--sable);border-radius:18px;padding:12px 14px;font-weight:600}
 .inscr-msg.info b{color:var(--magenta-f)}
 .inscr-msg button{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:800;color:var(--magenta-f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
-.inscr-case{display:flex;gap:12px;align-items:flex-start;margin:14px -8px 0;padding:10px 8px;border-radius:18px;cursor:pointer;font-size:16px;line-height:1.4;color:var(--indigo);transition:background .15s}
-.inscr-case:active{background:rgba(28,26,55,.05)}
-.inscr-case input{flex:none;width:24px;height:24px;margin:0;border-radius:4px;border:2px solid rgba(28,26,55,.35);background:#fff;-webkit-appearance:none;appearance:none;display:grid;place-items:center;transition:background .15s,border-color .15s;cursor:pointer}
-.inscr-case input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
-.inscr-case input:checked{background:var(--magenta);border-color:var(--magenta)}
-.inscr-case input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
-.inscr-case input:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
-.inscr-case b{font-weight:800}
-.inscr-case small{display:block;margin-top:2px;font-size:13px;color:var(--doux)}
 .inscr .gros{margin-top:16px}
 .inscr .gros svg{width:20px;height:20px}
 .inscr .gros[disabled]{opacity:.75;cursor:progress}
+#inscr-ok{padding:8px 16px;text-align:center;line-height:1.3}
 .inscr-tourne{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:inscr-t .7s linear infinite}
 @keyframes inscr-t{to{transform:rotate(360deg)}}
-.inscr-mention{margin:14px 2px 0;font-size:13px;line-height:1.5;color:var(--doux);text-align:center}
+.inscr-mention{margin:14px 2px 0;font-size:15px;line-height:1.45;color:var(--indigo);text-align:center;text-wrap:balance}
 .inscr-mention a{color:var(--indigo);font-weight:700;text-underline-offset:2px}
 .inscr .pot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .inscr-pour{display:block;margin-top:6px;font-size:13px}
 .inscr-pour b{color:var(--indigo);overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}.inscr-case input::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}}
 /* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
 </style>
 <link rel="stylesheet" href="../_kit/nav.css?v=2212-menu">
-<style>.inscr-ch2{margin-top:16px}.inscr-anniv{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.inscr-anniv legend{padding:0}.inscr-anniv small{font-weight:500;color:var(--doux);margin-left:6px}.inscr-anniv select{min-height:52px;min-width:0;border:2px solid rgba(28,26,55,.22);border-radius:16px;background:#fff;color:var(--indigo);font:600 16px/1.2 inherit;font-family:inherit;padding:0 14px}.inscr-case{border:2px solid rgba(28,26,55,.16);padding:13px 14px!important;margin:18px 0 0!important;background:#fff}.inscr-case:has(input:checked){border-color:var(--magenta)}</style>
+<style>.inscr-ch2{margin-top:16px}.inscr-anniv{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.inscr-anniv legend{padding:0}.inscr-anniv small{font-weight:500;color:var(--doux);margin-left:6px}.inscr-anniv select{min-height:52px;min-width:0;border:2px solid rgba(28,26,55,.22);border-radius:16px;background:#fff;color:var(--indigo);font:600 16px/1.2 inherit;font-family:inherit;padding:0 14px}</style>
 </head>
 <body>
 <header class="nv"><div class="nv-in">
@@ -327,17 +319,16 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 <section class="inscr" id="inscr" aria-labelledby="inscr-t">
  <form id="inscr-f" novalidate>
   <h2 id="inscr-t" tabindex="-1">Qui joue&nbsp;?</h2>
-  <p class="inscr-sous">Votre cadeau sera gardé à votre nom.</p>
+  <p class="inscr-sous" id="inscr-un">Un seul cadeau par adresse.</p>
   <label class="inscr-ch" for="inscr-prenom">Votre prénom</label>
   <input id="inscr-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="40" enterkeyhint="next" aria-describedby="inscr-msg-p">
   <p class="inscr-msg" id="inscr-msg-p" role="alert"></p>
   <label class="inscr-ch inscr-ch2" for="inscr-mail">Votre e-mail</label>
   <input id="inscr-mail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder="prenom@gmail.com" enterkeyhint="go" aria-describedby="inscr-msg">
   <p class="inscr-msg" id="inscr-msg" role="alert" aria-live="assertive"></p>
-  <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Prévenez-moi des nouveautés</b></span></label>
   <input class="pot" name="site" id="inscr-pot" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="gros" type="submit" id="inscr-ok"><span>Jouer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p class="inscr-mention"><span id="inscr-un">Un seul cadeau par adresse.</span> <a href="../confidentialite.html#jeu">Vos données</a></p>
+  <button class="gros" type="submit" id="inscr-ok" aria-describedby="inscr-accord"><span>Jouer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <p class="inscr-mention" id="inscr-accord">En jouant, vous acceptez de recevoir nos offres par e-mail. <a href="../confidentialite.html#jeu">Conditions</a></p>
  </form>
 </section>
 
@@ -817,8 +808,8 @@ function dejaIns(d){var L=lit(d.lim);if(!L)return esc(d.erreur||'Cette adresse a
  return 'Cette adresse a déjà son cadeau, valable '+(tot?'du <b>'+esc(dateCourte(PDU))+'</b> au <b>':'jusqu\'au <b>')+esc(dateCourte(L))+'</b>. Il est sur le téléphone où vous avez joué&nbsp;: '+(tot?'gardez-le pour votre visite.':'montrez-le à votre prochaine visite.')+' Nouvelle partie possible dès le '+esc(dateCourte(plus(L,1)))+'. Ticket perdu&nbsp;? Donnez cette adresse au restaurant, votre code y est gardé.'}
 function qui(){return {prenom:$('#inscr-prenom').value.trim(),anniversaire:''}}
 $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=qui();
- $('#inscr-msg-p').textContent=Q.prenom?'':'Écrivez votre prénom pour jouer.';if(!Q.prenom){$('#inscr-prenom').focus();return}
- var m=$('#inscr-mail'),v=m.value.trim().toLowerCase(),nouv=$('#inscr-nouv').checked;m.value=v;
+ $('#inscr-msg-p').textContent=Q.prenom?'':'Écrivez votre prénom pour jouer.';$('#inscr-prenom').setAttribute('aria-invalid',Q.prenom?'false':'true');if(!Q.prenom){$('#inscr-prenom').focus();return}
+ var m=$('#inscr-mail'),v=m.value.trim().toLowerCase(),nouv=true;m.value=v;
  if(!v){msgIns('Écrivez votre e-mail pour jouer.');m.focus();return}
  if(!mailOk(v)){msgIns('Cette adresse semble incomplète. Vérifiez-la, par exemple prenom@gmail.com.');m.focus();return}
  var dom=v.split('@')[1];
@@ -835,6 +826,7 @@ $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=q
   fini=true;clearTimeout(tm);attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:(d&&d.ok&&d.partie)||'',prenom:Q.prenom,anniversaire:Q.anniversaire});   // serveur occupé : on joue, l'adresse part avec le cadeau
  }).catch(secours);
 });
+$('#inscr-prenom').addEventListener('input',function(){if($('#inscr-msg-p').textContent){$('#inscr-msg-p').textContent='';this.setAttribute('aria-invalid','false')}});
 $('#inscr-mail').addEventListener('input',function(){if($('#inscr-msg').innerHTML){msgIns('');suggere=''}});
 function sauverTicket(t){try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
 function posterTicket(corps,tk){
