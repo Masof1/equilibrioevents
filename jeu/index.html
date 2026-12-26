@@ -279,6 +279,7 @@ body.porte #jeu,body.porte #plateau{display:none!important}
 .inscr-mention a{color:var(--indigo);font-weight:700;text-underline-offset:2px}
 .inscr .pot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .inscr-pour{display:block;margin-top:6px;font-size:13px}
+#regle .neuf{display:block;margin-bottom:6px;font-size:16px;color:#c8175d}
 .inscr-pour b{color:var(--indigo);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}}
 /* 18/12 : la barre du site remplace « Le site » */.barre-h{justify-content:flex-end}.barre-h .retour{display:none}
@@ -463,9 +464,9 @@ function lireConfig(d){
 }
 
 /* ---------- Congés : vrais (réglages d'Hirwin) ou aperçu ---------- */
-var CG=null;
+var CG=null,CGJ=0;
 function lireConges(){
- var r=(SITE&&SITE.reglages)||{},a=lit(r.conges_debut),b=lit(r.conges_fin),auj=jour0(new Date());
+ var r=(SITE&&SITE.reglages)||{},a=lit(r.conges_debut),b=lit(r.conges_fin),auj=jour0(new Date());CGJ=+auj;
  CG=a&&b&&b>=a?{a:a,b:b}:null;
  if(!(CG&&auj>=CG.a&&auj<=CG.b)&&(TJ_DEMO||r.jeu_toujours==='oui'))CG={a:auj,b:auj,toujours:true,demo:TJ_DEMO};
  if(DEMO){CG={a:auj,b:plus(auj,13),demo:true}}
@@ -473,7 +474,8 @@ function lireConges(){
  $('#ferme').textContent=CG&&!CG.toujours&&auj>=CG.a&&auj<=CG.b?'En congés jusqu\'au '+dateCourte(CG.b):'Le jeu de l\'équipe';
  $('#reserver').lastChild.textContent=enConges()?'Réserver pour notre retour':'Réserver une table';
 }
-function actif(){var auj=jour0(new Date());return !!(CG&&auj>=CG.a&&auj<=CG.b)}
+/* 26/12 : page ouverte avant minuit, partie finie après : le jour a changé, on relit la période */
+function actif(){var auj=jour0(new Date());if(CGJ&&CGJ!==+auj)lireConges();return !!(CG&&auj>=CG.a&&auj<=CG.b)}
 function enConges(){return actif()&&!CG.toujours}
 function quand(){return enConges()?'à notre retour':'à votre prochaine visite'}
 
@@ -599,7 +601,7 @@ function essayer(id,k){
   c.classList.add('dos-visible','trouve');c.setAttribute('aria-label',p.nom+' : '+P.nom+', trouvé');
   var reste=CFG.equipe.some(function(x){return x.plat===k&&!E.trouves[x.id]});
   if(!reste){var pl=document.querySelector('.plat[data-plat="'+k+'"]');pl.classList.add('pris');pl.disabled=true;setTimeout(function(){pl.hidden=true;hauteurPlateau()},reduit?0:480)}
-  var n=Object.keys(E.trouves).length;
+  var n=Object.keys(E.trouves).length;if(n===CFG.equipe.length)gagner();
   var sc=$$('#score i');if(sc[n-1])sc[n-1].classList.add('on');
   remettre();annonce('Bien vu : '+P.nom+' pour '+p.nom+'.');
   reaction('bravo',['Bien vu !','Exactement !','Bravo !','Parfait !'][(n-1)%4],esc(P.court)+', c\'est bien le préféré '+esc(p.de)+'.',1500);
@@ -640,25 +642,35 @@ $('#voile').addEventListener('click',fermerFeuille);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#feuille').classList.contains('vis'))fermerFeuille()});
 
 /* ---------- Fin et cadeau ---------- */
-function finir(){
- E.fini=true;clearInterval(minuteur);var s=temps();
- $('#plateau').classList.add('parti');cacherReac();
- var n=CFG.equipe.length,er=E.erreurs;
- var resume=n+' sur '+n+' en '+fmt(s)+(er===0?', sans une erreur.':er===1?', avec une seule erreur.':', avec '+er+' erreurs.');
- if(actif()){
-  var rang=rangDe(er),C=CFG.cadeaux[rang],auj=jour0(new Date()),lim=plus(auj,JEU.validite),reouv=enConges()?plus(CG.b,1):null;
+/* 26/12 : le cadeau est gardé et envoyé dès la dernière bonne réponse. Recharger ou quitter avant de fermer la fiche ne le perd plus */
+function gagner(){
+ if(E.gain)return;var n=CFG.equipe.length,er=E.erreurs,G=E.gain={resume:n+' sur '+n+' en '+fmt(temps())+(er===0?', sans une erreur.':er===1?', avec une seule erreur.':', avec '+er+' erreurs.')};
+ var dejaLa=actif()&&lireTicket();if(dejaLa&&(!INS||dejaLa.email===INS.email)){G.t=dejaLa;G.vieux=true;return}   // déjà gagné dans un autre onglet, même adresse
+ if(actif()||INS){   // inscrit = le cadeau est promis, même si la période se termine pendant la partie
+  var rang=rangDe(er),C=CFG.cadeaux[rang],auj=jour0(new Date()),lim=plus(auj,JEU.validite),reouv=enConges()?plus(CG.b,1):null,demo=!!(CG&&CG.demo);
   if(reouv&&plus(reouv,7)>lim)lim=plus(reouv,7); // congés longs : le cadeau reste utilisable au moins 7 jours après la réouverture
   if(perOuverte())lim=PAU;
-  var t={code:fabriquerCode(rang,lim,!!CG.demo),rang:rang,titre:C.titre,img:C.img,mot:C.mot,gagne:auj.toISOString(),lim:midi(lim),per:dePeriode(lim),reouv:reouv?reouv.toISOString():null,conges:enConges(),resume:resume,demo:!!CG.demo};
-  try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}
-  if(INS){t.email=INS.email;try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
-  ticket(t,true);envoyerTicket(t);
+  var t=G.t={code:fabriquerCode(rang,lim,demo),rang:rang,titre:C.titre,img:C.img,mot:C.mot,gagne:auj.toISOString(),lim:midi(lim),per:dePeriode(lim),reouv:reouv?reouv.toISOString():null,conges:enConges(),resume:G.resume,demo:demo};
+  if(INS)t.email=INS.email;
+  sauverTicket(t);envoyerTicket(t);
+ }
+}
+function finir(){
+ gagner();E.fini=true;clearInterval(minuteur);
+ $('#plateau').classList.add('parti');cacherReac();
+ var resume=E.gain.resume,t=E.gain.t;
+ if(t){
+  ticket(t,!E.gain.vieux);if(t.deja)refuser(t,t.deja);
+  else if(!E.gain.vieux&&!document.body.classList.contains('enreg')){t.vu=true;sauverTicket(t)}
  }else{
   $('#fin-titre').textContent='Bravo !';$('#resume').textContent=resume;
   var cad=$('#cadeau');cad.hidden=true;$('#agenda').hidden=true;
   $('#regle').textContent='Le cadeau se gagne quand le jeu est ouvert (pendant nos congés). En attendant, on vous garde une table.';
   $('#rejouer').hidden=false;appris();montrerFin();confettis();
  }
+}
+function majRegle(t){var L=new Date(t.lim),tot=!t.ancien&&dePeriode(L)&&tropTot();
+ $('#regle').innerHTML=(t.change?'<b class="neuf">Nouveau code : refaites votre capture d\'écran.</b> ':tot?'<b>Faites une capture d\'écran maintenant.</b> ':'')+'Montrez ce code '+(tot?'entre le <b>'+esc(JL[PDU.getDay()]+' '+dateCourte(PDU))+'</b> et le <b>':(enConges()&&CG.b<L?'à notre retour':'à votre prochaine visite')+', jusqu\'au <b>')+esc(dateLongue(L))+'</b>. Une fois par table'+(tot?'.':', une capture d\'écran suffit.')+(t.demo?' (Aperçu : code d\'essai.)':'')+(!t.email?'':t.refus?'<span class="inscr-pour">Nous n\'avons pas pu l\'enregistrer : montrez cette page au restaurant, ou appelez le 0493 55 77 27.</span>':t.attente?'<span class="inscr-pour">Pas encore enregistré pour <b>'+esc(t.email)+'</b>. Rouvrez cette page quand le réseau revient : si votre code change, elle vous le dira.</span>':'<span class="inscr-pour">Enregistré pour <b>'+esc(t.email)+'</b>.</span>');
 }
 function ticket(t,nouveau){
  var L=new Date(t.lim),G=new Date(t.gagne),cad=$('#cadeau'),tot=!t.ancien&&dePeriode(L)&&tropTot();
@@ -669,7 +681,7 @@ function ticket(t,nouveau){
  $('#c-sous').textContent=['Gagné du 1er coup','Gagné au 2e essai','Gagné au 3e essai ou plus'][t.rang]+', le '+dateCourte(G)+'.';
  $('#c-img').src=t.img||CFG.bravo;$('#c-mot').textContent=t.mot||'';$('#c-code').textContent=t.code;
  $('#c-date').innerHTML=(tot?'Valable du '+esc(dateCourte(PDU))+'<br><strong>au ':'Valable jusqu\'au<br><strong>')+esc(dateCourte(L)+' '+L.getFullYear())+'</strong>';
- $('#regle').innerHTML=(tot?'<b>Faites une capture d\'écran maintenant.</b> ':'')+'Montrez ce code '+(tot?'entre le <b>'+esc(JL[PDU.getDay()]+' '+dateCourte(PDU))+'</b> et le <b>':(enConges()&&CG.b<L?'à notre retour':'à votre prochaine visite')+', jusqu\'au <b>')+esc(dateLongue(L))+'</b>. Une fois par table'+(tot?'.':', une capture d\'écran suffit.')+(t.demo?' (Aperçu : code d\'essai.)':'')+(t.email?'<span class="inscr-pour">Enregistré pour <b>'+esc(t.email)+'</b>.</span>':'');
+ majRegle(t);
  cad.hidden=false;cad.classList.toggle('ouvert',!nouveau);
  cad.setAttribute('aria-label',nouveau?'Retourner la carte cadeau':'Votre cadeau : '+t.titre+', code '+t.code);
  var ag=$('#agenda');
@@ -787,7 +799,7 @@ $('#equipe').addEventListener('click',function(e){var c=e.target.closest('.carte
 
 /* ---------- Inscription par e-mail avant de jouer (04/12/2026) ----------
    Pas de cadeau en jeu = pas de formulaire. Serveur lent ou absent = on joue quand même : l'adresse part avec le cadeau. */
-var CLE_INS=APERCU?'eq-jeu-inscrit-apercu':'eq-jeu-inscrit',CLE_ATT='eq-jeu-attente',INS=null,suggere='';
+var CLE_INS=APERCU?'eq-jeu-inscrit-apercu':'eq-jeu-inscrit',CLE_ATT='eq-jeu-attente',INS=null,suggere='',tSug=0,POSTE=false;
 try{INS=JSON.parse(sessionStorage.getItem(CLE_INS)||'null')}catch(e){}
 var FAUTES={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmal.com':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.fr':'gmail.com','gmail.be':'gmail.com','gmaill.com':'gmail.com','gnail.com':'gmail.com','gmail.con':'gmail.com',
  'hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.co':'hotmail.com','hotnail.com':'hotmail.com','hotmail.con':'hotmail.com','hotmial.fr':'hotmail.fr','hotmal.fr':'hotmail.fr','hotmial.be':'hotmail.be',
@@ -813,7 +825,8 @@ $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=q
  if(!v){msgIns('Écrivez votre e-mail pour jouer.');m.focus();return}
  if(!mailOk(v)){msgIns('Cette adresse semble incomplète. Vérifiez-la, par exemple prenom@gmail.com.');m.focus();return}
  var dom=v.split('@')[1];
- if(FAUTES[dom]&&suggere!==v){suggere=v;var bon=v.split('@')[0]+'@'+FAUTES[dom];
+ if(FAUTES[dom]&&suggere===v&&Date.now()-tSug<900)return;   // double toucher : la correction reste proposée
+ if(FAUTES[dom]&&suggere!==v){suggere=v;tSug=Date.now();var bon=v.split('@')[0]+'@'+FAUTES[dom];
   msgIns('Vouliez-vous dire <b>'+esc(bon)+'</b>&nbsp;? <button type="button" id="inscr-corr">Oui, corriger</button>',true);
   $('#inscr-corr').onclick=function(){m.value=bon;suggere=bon;msgIns('');m.focus()};return}
  if(APERCU){ouvrirJeu({email:v,nouvelles:nouv,partie:'',demo:true});return}
@@ -828,31 +841,45 @@ $('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();var Q=q
 });
 $('#inscr-prenom').addEventListener('input',function(){if($('#inscr-msg-p').textContent){$('#inscr-msg-p').textContent='';this.setAttribute('aria-invalid','false')}});
 $('#inscr-mail').addEventListener('input',function(){if($('#inscr-msg').innerHTML){msgIns('');suggere=''}});
-function sauverTicket(t){try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
-function posterTicket(corps,tk){
- return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(d){
-  if(!d||!(d.ok||d.deja||d.definitif))return;   // serveur occupé : on réessaiera à la prochaine visite
+function sauverTicket(t){var a=lireTicket();if(a&&a.code!==t.code&&a.email&&t.email&&a.email!==t.email)return;   // deux joueurs sur le même téléphone : le premier ticket reste
+ try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
+/* 26/12 : l'écran dit ce que le serveur a répondu. Sans réponse : « pas encore enregistré », et on réessaie (retour du réseau, page rouverte) */
+function renvoyer(){var a=null;try{a=JSON.parse(localStorage.getItem(CLE_ATT)||'null')}catch(e){}if(a&&!APERCU&&!POSTE&&navigator.onLine!==false)posterTicket(a)}
+addEventListener('online',renvoyer);document.addEventListener('visibilitychange',function(){if(!document.hidden)renvoyer()});
+function refuser(t,d){t.deja=d;var a=lireTicket();if(a&&a.code===t.code)try{localStorage.removeItem(CLE_TICKET)}catch(e){}
+ if(tkVu(t))return;
+ $('#fin-titre').textContent='Votre cadeau vous attend déjà';$('#resume').textContent=t.resume||'';$('#cadeau').hidden=true;$('#cadeau').classList.add('ouvert');$('#agenda').hidden=true;$('#regle').innerHTML=dejaIns(d).replace('Il est sur le téléphone où vous avez joué','Il est sur le téléphone de votre première partie');annonce($('#regle').textContent)}
+function tkVu(t){return E.gain&&E.gain.t===t&&!E.fini}   // l'écran du cadeau n'est pas encore ouvert : finir() l'écrira
+function posterTicket(corps,tk){POSTE=true;var ctl=window.AbortController?new AbortController():null,mi=setTimeout(function(){if(ctl)ctl.abort()},25000);   // une requête suspendue n'empêche plus de réessayer
+ return fetch(API,{method:'POST',signal:ctl&&ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(d){
+  if(!d||!((d.ok&&d.code)||d.deja||d.definitif))return;   // serveur occupé : on réessaiera à la prochaine visite
   try{localStorage.removeItem(CLE_ATT)}catch(e){}
-  var t=tk||lireTicket();
-  if(d.ok&&d.code&&t&&t.code===corps.code&&d.code!==t.code){var ag=$('#agenda');ag.href=ag.href.split(t.code).join(d.code);t.code=d.code;sauverTicket(t);$('#c-code').textContent=d.code;var c=$('#cadeau');if(c.classList.contains('ouvert'))c.setAttribute('aria-label','Votre cadeau : '+t.titre+', code '+t.code)}
- }).catch(function(){});
+  var t=tk||(E.gain&&E.gain.t&&E.gain.t.code===corps.code?E.gain.t:lireTicket());if(!t||t.code!==corps.code)return;
+  if(d.deja)return refuser(t,d);
+  t.attente=false;t.refus=!d.ok;
+  if(d.ok&&d.code&&d.code!==t.code){t.change=!!t.vu;var ag=$('#agenda');ag.href=ag.href.split(t.code).join(d.code);t.code=d.code;$('#c-code').textContent=d.code;var c=$('#cadeau');if(c.classList.contains('ouvert'))c.setAttribute('aria-label','Votre cadeau : '+t.titre+', code '+t.code)}
+  sauverTicket(t);majRegle(t);
+ }).catch(function(){}).then(function(){clearTimeout(mi);POSTE=false});
 }
 function envoyerTicket(t){
  if(!INS)return;var o=INS;INS=null;try{sessionStorage.removeItem(CLE_INS)}catch(e){}
  if(o.demo||t.demo||APERCU)return;
  var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,prenom:o.prenom||'',anniversaire:o.anniversaire||'',code:t.code,src:window.eqSource&&eqSource()};
  try{localStorage.setItem(CLE_ATT,JSON.stringify(corps))}catch(e){}
- // le serveur peut donner un autre code (deux cadeaux n'ont jamais le même) : on montre le code une fois enregistré, 8 s au plus
- var vu=false,montrer=function(){if(vu)return;vu=true;document.body.classList.remove('enreg')};
- document.body.classList.add('enreg');setTimeout(montrer,8000);posterTicket(corps,t).then(montrer);
+ t.attente=true;sauverTicket(t);majRegle(t);
+ // le serveur peut donner un autre code (deux cadeaux n'ont jamais le même) : on montre le code une fois enregistré, 20 s au plus ; changé après, la page demande une nouvelle capture
+ var vu=false,montrer=function(){if(vu)return;vu=true;if(E.fini&&!t.deja){t.vu=true;sauverTicket(t)}document.body.classList.remove('enreg')};
+ document.body.classList.add('enreg');setTimeout(montrer,20000);posterTicket(corps,t).then(montrer);
 }
 
 /* ---------- Départ : ticket déjà gagné = on le montre, sinon une partie ---------- */
 CFG=lireConfig(SITE);lireConges();paliers();
 var T=lireTicket();
+if(T&&!APERCU)try{var ATT=JSON.parse(localStorage.getItem(CLE_ATT)||'null');if(ATT&&ATT.code===T.code)T.attente=true}catch(e){}
+if(T){T.vu=true;sauverTicket(T)}   // le code est montré tout de suite : s'il change ensuite, la page le dit
 if(T){$('#chrono').hidden=true;ticket(T,false);$('#jeu').hidden=true}
 else{construire();majPorte()}
-try{var ATT=JSON.parse(localStorage.getItem(CLE_ATT)||'null');if(ATT&&!APERCU)posterTicket(ATT)}catch(e){}
+renvoyer();
 fetch(API).then(function(r){return r.json()}).then(function(d){
  if(!d||!d.ok)return;try{localStorage.setItem('eq-site-v2',JSON.stringify(d))}catch(e){}
  SITE=d;var avant=CFG.cle,c2=lireConfig(d);lireConges();majPorte();

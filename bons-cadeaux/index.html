@@ -124,6 +124,7 @@ img{display:block;max-width:100%}
 .envoi p{font-size:13px;color:var(--doux);text-align:center}
 .erreur{display:none;background:#fff1ef;color:#9a2318;border-radius:18px;padding:12px 14px;font-size:16px;font-weight:600}
 .erreur.vis{display:block}
+.envoi .erreur{font-size:16px;color:#9a2318;text-align:left;margin-bottom:14px}.erreur a{color:inherit;white-space:nowrap}
 .pot{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .tourne{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:t .8s linear infinite}
 @keyframes t{to{transform:rotate(360deg)}}
@@ -138,9 +139,11 @@ img{display:block;max-width:100%}
 .merci .coche svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .merci h3{font:700 var(--t22)/1.15 Unbounded,"Unbounded R",system-ui,sans-serif;letter-spacing:-.02em}
 .merci p{color:#3b3550;margin-top:10px}
+.merci .m-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .vir{margin-top:20px;border-radius:18px;background:var(--creme);box-shadow:inset 0 0 0 1.5px var(--trait);overflow:hidden}
 .vir div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}
-.vir div+div{border-top:1px solid var(--trait)}
+.vir>div>div{display:block;padding:0}.vir>div>div+button{flex:none}.vir .insec{white-space:nowrap}
+.vir>div+div{border-top:1px solid var(--trait)}
 .vir dt{font-size:13px;color:var(--doux);font-weight:700}
 .vir dd{margin:2px 0 0;font-weight:800;font-size:var(--t18);word-break:break-word}
 .copier{flex:none;font:700 13px Manrope,"Manrope R",system-ui;border:0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(28,26,55,.2);color:var(--indigo);min-height:38px}
@@ -237,7 +240,7 @@ h1,h2{text-wrap:balance}
  <div class="titre"><h2 class="ub">Composez votre cadeau</h2></div>
  <div class="form-zone">
   <div class="carte-f">
-   <form id="f-bon" novalidate>
+   <form id="f-bon" method="post" novalidate>
     <div class="bloc-f">
      <h3><span>1</span>Le montant</h3>
      <fieldset class="montants"><legend>Montant du bon</legend>
@@ -276,7 +279,8 @@ h1,h2{text-wrap:balance}
     <p id="m-texte"></p>
     <dl class="vir" id="m-vir" hidden></dl>
     <p id="m-suite"></p>
-    <p style="margin-top:22px"><a class="btn creux petit" href="../">Retour au site</a></p>
+    <p data-conges hidden></p>
+    <p class="m-act"><a class="btn creux petit" href="../">Retour au site</a><button type="button" class="btn creux petit" id="m-autre">Offrir un autre bon</button></p>
    </div>
   </div>
   <aside class="apercu" aria-label="Aperçu de votre bon">
@@ -304,7 +308,7 @@ h1,h2{text-wrap:balance}
  <div class="titre"><h2 class="ub">Vos questions</h2></div>
  <div class="faq">
   <div><b>Comment l'utiliser&nbsp;?</b><p>Montrez-le à l'addition, imprimé ou sur le téléphone.</p></div>
-  <div><b>Quand vais-je recevoir le bon&nbsp;?</b><p>Dès réception du virement, sous un à deux jours ouvrables.</p></div>
+  <div><b>Quand vais-je recevoir le bon&nbsp;?</b><p>Dès réception du virement, sous un à deux jours ouvrables.<span data-conges hidden></span></p></div>
   <div><b>Je peux l'envoyer directement à la personne&nbsp;?</b><p>Oui&nbsp;: transférez l'e-mail ou imprimez le bon.</p></div>
   <div><b>Une autre question&nbsp;?</b><p>Appelez-nous au <a href="tel:+32493557727" style="white-space:nowrap">0493 55 77 27</a> ou écrivez-nous sur <a href="https://wa.me/32493557727" target="_blank" rel="noopener">WhatsApp</a>.</p></div>
  </div>
@@ -334,8 +338,11 @@ function apercu(){
 }
 f.addEventListener('input',function(e){if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');apercu()});
 f.addEventListener('change',apercu);apercu();
-function montrerErreur(t,champ){err.textContent=t;err.classList.add('vis');if(champ){var i=f.querySelector('[name="'+champ+'"]');if(i){i.setAttribute('aria-invalid','true');i.focus()}}}
-function occupe(o){envoi=o;btn.disabled=o;btn.innerHTML=o?'<span class="tourne" aria-hidden="true"></span>Envoi…':'Recevoir le numéro de compte'}
+/* le temps de la visite seulement (sessionStorage) */
+function lireS(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}}
+function garderS(k,v){try{if(v)sessionStorage.setItem(k,JSON.stringify(v));else sessionStorage.removeItem(k)}catch(e){}}
+function montrerErreur(t,champ){err.innerHTML=esc(t).replace('0493 55 77 27','<a href="tel:+32493557727">0493 55 77 27</a>');err.classList.add('vis');if(champ){var i=f.querySelector('[name="'+champ+'"]');if(i){i.setAttribute('aria-invalid','true');i.focus()}}}
+function occupe(o){envoi=o;Array.prototype.forEach.call(f.elements,function(x){x.disabled=o});btn.innerHTML=o?'<span class="tourne" aria-hidden="true"></span>Envoi…':'Recevoir le numéro de compte'}
 f.addEventListener('submit',function(e){
  e.preventDefault();if(envoi)return;err.classList.remove('vis');
  var d={type:'bon',montant:montant(),prenom:$('#b-prenom').value.trim(),nom:$('#b-nom').value.trim(),email:$('#b-email').value.trim(),tel:$('#b-tel').value.trim(),pour:$('#b-pour').value.trim(),mot:$('#b-mot').value.trim(),sans_nouvelles:$('#b-nouv').checked,site:f.site.value,src:window.eqSource&&eqSource()};
@@ -343,25 +350,34 @@ f.addEventListener('submit',function(e){
  if(!d.prenom)return montrerErreur('Indiquez votre prénom.','prenom');
  if(!d.nom)return montrerErreur('Indiquez votre nom.','nom');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))return montrerErreur('Cette adresse e-mail semble incorrecte : c\'est là que vous recevrez le bon.','email');
+ if(/@(gmial|gmai|gamil|gmal|gmaill|gnail|hotmial|hotmal|hotmai|hotnail|outlok|outloo|iclod|icoud)\.(com|fr|be)$|@(gmail|hotmail|outlook|icloud)\.(con|cm)$/i.test(d.email))return montrerErreur('Une faute de frappe après le @ ? Vérifiez : gmail.com, hotmail.com, outlook.com…','email');
  if(Array.from(d.mot).length>200)return montrerErreur('Votre petit mot : 200 signes au plus.','mot');
+ if(d.site){f.site.value='';return montrerErreur('Votre navigateur a rempli un champ caché, rien n\'est parti. Touchez le bouton encore une fois.')}
+ /* 26/12 : même demande renvoyée (coupure, page rechargée) = même numéro d'envoi, le serveur n'en garde qu'une. Seule une empreinte est gardée ici */
+ var c=[d.montant,d.prenom,d.nom,d.email,d.tel,d.pour,d.mot].join('|'),sig=0,i;for(i=0;i<c.length;i++)sig=(sig*31+c.charCodeAt(i))|0;
+ var U=lireS('eq-bon-envoi')||{};
+ if(navigator.onLine===false)return montrerErreur(U.sig?'Vous n\'êtes pas connecté à internet. Votre demande est peut-être arrivée tout à l\'heure : dès que le réseau revient, renvoyez-la sans rien changer.':'Vous n\'êtes pas connecté à internet : rien n\'est parti. Réessayez dès que le réseau revient.');
+ if(U.sig!==sig)U={sig:sig,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};garderS('eq-bon-envoi',U);d.uid=U.id;d.autre=AUTRE;
  occupe(true);
  var ctl=window.AbortController?new AbortController():null,minu=setTimeout(function(){if(ctl)ctl.abort()},25000);
- fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){return r.json()}).then(function(r){clearTimeout(minu);occupe(false);
-  if(!r||!r.ok)return montrerErreur((r&&r.erreur)||'Petit souci : réessayez dans une minute, ou appelez le 0493 55 77 27.',r&&r.champ);
-  merci(d,r)}).catch(function(){clearTimeout(minu);occupe(false);montrerErreur('La connexion a échoué. Vérifiez votre réseau et réessayez, ou appelez le 0493 55 77 27.')});
+ fetch(API,{method:'POST',body:JSON.stringify(d),signal:ctl&&ctl.signal}).then(function(r){return r.json()}).then(function(r){if(!r||typeof r.ok!=='boolean'||(r.ok&&!r.ref))throw 0;clearTimeout(minu);occupe(false);
+  if(!r.ok){garderS('eq-bon-envoi',null);return montrerErreur(r.erreur||'Petit souci : réessayez dans une minute, ou appelez le 0493 55 77 27.',r.champ)}
+  garderS('eq-bon-envoi',null);AUTRE=false;garderS('eq-bon-autre',null);garderS('eq-bon-recu',{t:Date.now(),d:{prenom:d.prenom,email:d.email,montant:d.montant,pour:d.pour,mot:d.mot},r:r});
+  merci(d,r)}).catch(function(){clearTimeout(minu);occupe(false);montrerErreur('Pas de réponse : votre demande est peut-être arrivée. Renvoyez-la sans rien changer, elle ne comptera qu\'une fois. Ou appelez le 0493 55 77 27.')});
 });
-function ligne(k,v,copie){return '<div><div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>'+(copie?'<button type="button" class="copier" data-copie="'+esc(copie)+'">Copier</button>':'')+'</div>'}
-function merci(d,r){
+function ligne(k,v,copie){return '<div><div><dt>'+k+'</dt><dd'+(k==='Communication'?' class="insec"':'')+'>'+esc(v)+'</dd></div>'+(copie?'<button type="button" class="copier" data-copie="'+esc(copie)+'">Copier</button>':'')+'</div>'}
+function merci(d,r,revu){
  f.hidden=true;var m=$('#b-merci');m.classList.add('vis');
  $('#m-titre').innerHTML='Merci '+esc(d.prenom)+'&nbsp;!';
  if(r.virement){var v=r.virement;
   $('#m-texte').innerHTML='Il reste le virement de <b>'+(v.montant||d.montant)+'&nbsp;€</b>&nbsp;:';
   var dl=$('#m-vir');dl.innerHTML=ligne('Montant',(v.montant||d.montant)+' €')+ligne('Compte (IBAN)',v.iban,v.iban.replace(/\s/g,''))+(v.titulaire?ligne('Au nom de',v.titulaire):'')+ligne('Communication',v.ref,v.ref);dl.hidden=false;
-  $('#m-suite').textContent='Le bon arrive par e-mail à '+d.email+' dès réception.';
+  $('#m-suite').textContent=(r.deja?'Vous aviez déjà demandé ce bon : c\'est le même virement, à faire une seule fois. ':revu?'Déjà versé ? Rien à refaire. ':'')+'Le bon arrive par e-mail à '+d.email+' dès réception du virement.'+(r.mail?' Ce compte et cette communication partent aussi par e-mail.':'');
  }else{
   $('#m-texte').innerHTML='Bon de <b>'+(r.montant||d.montant)+'&nbsp;€</b> demandé'+(r.ref?' (référence <b>'+esc(r.ref)+'</b>)':'')+'.';
-  $('#m-suite').textContent='Coordonnées du virement par e-mail à '+d.email+'.';
+  $('#m-suite').textContent=r.mail===false?'Pour le virement, appelez-nous au 0493 55 77 27.':'Coordonnées du virement par e-mail à '+d.email+'.';
  }
+ if(revu)return;
  m.focus();m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copie]');if(!b)return;
@@ -369,8 +385,16 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-copi
  var t=b.getAttribute('data-copie'),dit=function(x,ok){b.textContent=x;b.classList.toggle('ok',ok);clearTimeout(b._t);b._t=setTimeout(function(){b.textContent='Copier';b.classList.remove('ok')},ok?1800:4000)},
   fin=function(){dit('Copié',true)},rate=function(){var z=b.previousElementSibling,dd=z&&z.querySelector('dd');try{var g=getSelection(),r=document.createRange();r.selectNodeContents(dd||z);g.removeAllRanges();g.addRange(r)}catch(x){}dit('Sélectionné : copiez-le',false)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(fin,rate);else rate()});
+/* 26/12 : page rechargée ou rouverte pendant la visite : le compte et la communication sont toujours là */
+var AUTRE=!!lireS('eq-bon-autre'),RECU=lireS('eq-bon-recu');if(RECU&&RECU.d&&RECU.r&&RECU.r.ok&&Date.now()-RECU.t<864e5){var rm=f.querySelector('input[name=montant][value="'+RECU.d.montant+'"]');if(rm)rm.checked=true;$('#b-pour').value=RECU.d.pour||'';$('#b-mot').value=RECU.d.mot||'';apercu();merci(RECU.d,RECU.r,true)}   /* un jour au plus : jamais un virement réclamé la semaine d'après */
+$('#m-autre').addEventListener('click',function(){AUTRE=true;garderS('eq-bon-autre',1);garderS('eq-bon-recu',null);$('#b-merci').classList.remove('vis');$('#m-vir').hidden=true;f.hidden=false;$('#b-pour').value='';$('#b-mot').value='';apercu();f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+/* 26/12 : le délai annoncé tient compte des congés réglés par Hirwin, dès 5 jours avant */
+function conges(r){var MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],l=function(k){var m=String(r&&r[k]||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null},a=l('conges_debut'),b=l('conges_fin'),j=new Date(),t='';j.setHours(0,0,0,0);
+ if(a&&b&&b>=a&&j<=b&&(a-j)/864e5<=5.5){var n=function(d){return (d.getDate()===1?'1er':d.getDate())},mm=a.getMonth()===b.getMonth();t=+a===+b?'le '+n(a)+' '+MO[a.getMonth()]:'du '+n(a)+(mm?'':' '+MO[a.getMonth()])+' au '+n(b)+' '+MO[b.getMonth()];t=' Pendant nos congés, '+t+', cela peut prendre plus longtemps.'}
+ document.querySelectorAll('[data-conges]').forEach(function(z){z.textContent=t;z.hidden=!t})}
+try{conges((JSON.parse(localStorage.getItem('eq-site-v2')||'null')||{}).reglages)}catch(e){}
 /* Visuels des bons choisis par Hirwin (espace › Photos › Bons cadeaux) et bons en pause */
-fetch(API).then(function(r){return r.json()}).then(function(s){if(!s||!s.ok)return;var em=s.emplacements||{};
+fetch(API).then(function(r){return r.json()}).then(function(s){if(!s||!s.ok)return;conges(s.reglages);var em=s.emplacements||{};
  document.querySelectorAll('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(em[k]){var o=i.src;i.onerror=function(){i.onerror=null;i.src=o};i.src='https://lh3.googleusercontent.com/d/'+encodeURIComponent(em[k])+'=w1400'}});
  if(s.reglages&&s.reglages.bons_actif==='non'){btn.disabled=true;btn.textContent='Bons cadeaux en pause';montrerErreur('Les bons cadeaux sont en pause pour le moment : appelez-nous au 0493 55 77 27.')}
 }).catch(function(){});
